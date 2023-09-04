@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.staitech</groupId>
+        <artifactId>staitech-modules</artifactId>
+        <version>4.5.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>staitech-modules-job</artifactId>
+
+    <description>
+        staitech-modules-job定时任务
+    </description>
+
+    <dependencies>
+
+        <!-- SpringCloud Alibaba Nacos -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+        </dependency>
+
+        <!-- SpringCloud Alibaba Nacos Config -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        </dependency>
+
+        <!-- SpringCloud Alibaba Sentinel -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
+        </dependency>
+
+        <!-- SpringBoot Actuator -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Swagger UI -->
+        <dependency>
+            <groupId>io.springfox</groupId>
+            <artifactId>springfox-swagger-ui</artifactId>
+            <version>${swagger.fox.version}</version>
+        </dependency>
+
+        <!-- Quartz -->
+        <dependency>
+            <groupId>org.quartz-scheduler</groupId>
+            <artifactId>quartz</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.mchange</groupId>
+                    <artifactId>c3p0</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- Mysql Connector -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+        </dependency>
+
+        <!-- StAitech Anno Common Log -->
+        <dependency>
+            <groupId>cn.staitech</groupId>
+            <artifactId>staitech-common-log</artifactId>
+        </dependency>
+
+        <!-- StAitech Anno Common Swagger -->
+        <dependency>
+            <groupId>cn.staitech</groupId>
+            <artifactId>staitech-common-swagger</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <finalName>${project.artifactId}</finalName>
+
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!--配置测试开发生产环境-->
+    <profiles>
+        <profile>
+            <!--108线上测试环境-->
+            <id>public</id>
+            <!-- 加了这个，默认选中 -->
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <activatedProperties>public</activatedProperties>
+                <!-- public 对应的命名空间id 默认public 为空 -->
+                <nacosNamespace></nacosNamespace>
+                <nacosAddress>http://192.168.52.119:8848</nacosAddress>
+                <nacosGroup>DEFAULT_GROUP</nacosGroup>
+                <serverAddr>192.168.52.119:8848</serverAddr>
+            </properties>
+        </profile>
+        <profile>
+            <!--开发环境-->
+            <id>dev</id>
+            <properties>
+                <activatedProperties>dev</activatedProperties>
+                <!-- dev对应的命名空间id 默认public 为空 -->
+                <nacosNamespace>781e02d9-1721-4c78-9922-2bc05530c954</nacosNamespace>
+                <nacosAddress>http://127.0.0.1:8848</nacosAddress>
+                <nacosGroup>DEFAULT_GROUP</nacosGroup>
+                <serverAddr>127.0.0.1:8848</serverAddr>
+            </properties>
+        </profile>
+        <profile>
+            <!--108线上测试环境-->
+            <id>dev2</id>
+            <!-- 加了这个，默认选中 -->
+            <!--<activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>-->
+            <properties>
+                <activatedProperties>dev2</activatedProperties>
+                <nacosNamespace>1dbcf4e0-256a-43c7-bff2-3f29a9208440</nacosNamespace>
+                <nacosAddress>http://192.168.52.108:8848</nacosAddress>
+                <nacosGroup>DEFAULT_GROUP</nacosGroup>
+                <serverAddr>192.168.52.108:8848</serverAddr>
+            </properties>
+        </profile>
+        <profile>
+            <!--本地开发环境-->
+            <id>localdev2</id>
+            <properties>
+                <activatedProperties>localdev2</activatedProperties>
+                <!-- dev对应的命名空间id 默认public 为空 -->
+                <nacosNamespace>1dbcf4e0-256a-43c7-bff2-3f29a9208440</nacosNamespace>
+                <nacosAddress>http://127.0.0.1:8848</nacosAddress>
+                <nacosGroup>DEFAULT_GROUP</nacosGroup>
+                <serverAddr>127.0.0.1:8848</serverAddr>
+            </properties>
+        </profile>
+        <!--114测试环境-->
+        <profile>
+            <id>test2</id>
+            <properties>
+                <activatedProperties>test2</activatedProperties>
+                <nacosNamespace>467d32e4-daca-4a1a-93a3-198db7f0904f</nacosNamespace>
+                <nacosAddress>http://192.168.52.114:8848</nacosAddress>
+                <nacosGroup>DEFAULT_GROUP</nacosGroup>
+                <serverAddr>192.168.52.114:8848</serverAddr>
+            </properties>
+        </profile>
+
+        
+    </profiles>
+</project>
