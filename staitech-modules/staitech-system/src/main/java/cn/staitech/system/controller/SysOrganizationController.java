@@ -13,12 +13,15 @@ import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.text.ParseException;
 import java.util.*;
+
+import static cn.staitech.common.core.utils.SysRoleUtil.getOrganizationCode;
 
 /**
  * @author gjt
@@ -54,6 +57,11 @@ public class SysOrganizationController {
     public R<PageMaster<OrganizationSelectResVo>> selectList(@Validated @RequestBody OrganizationSelectVo req) {
         PageHelper.startPage(req.getPageNum(), req.getPageSize()).setReasonable(true);
         List<OrganizationSelectResVo> organizationList = organizationService.selectList(req);
+        if(!CollectionUtils.isEmpty(organizationList)){
+            for (int i=0;i<organizationList.size();i++) {
+                organizationList.get(i).setOrganizationCode(getOrganizationCode(((req.getPageNum()-1)* req.getPageSize())+i+1));
+            }
+        }
         PageMaster<OrganizationSelectResVo> pageMaster = new PageMaster<>(organizationList);
         return R.ok(pageMaster);
     }

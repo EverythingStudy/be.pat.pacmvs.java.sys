@@ -449,6 +449,7 @@ public class SysUserServiceImpl implements ISysUserService {
         }
         user.setCreateBy(SecurityUtils.getUserId());
         user.setPassword(SecurityUtils.encryptPassword(password));
+        //todo 机构内排序还是全局排序
         user.setUserCode(seqNo.incr(USER_CODE));
         // 新增用户信息
         int rows = sysUserExtMapper.insertUser(user);

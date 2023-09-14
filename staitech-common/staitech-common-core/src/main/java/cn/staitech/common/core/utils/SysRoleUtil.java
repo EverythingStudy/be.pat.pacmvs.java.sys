@@ -20,4 +20,10 @@ public class SysRoleUtil {
         String roleSort = letter + format;
         return roleSort;
     }
+
+    public static String getOrganizationCode(int i) {
+        String format = String.format("%02d", i);
+        String roleSort = "G" + format;
+        return roleSort;
+    }
 }

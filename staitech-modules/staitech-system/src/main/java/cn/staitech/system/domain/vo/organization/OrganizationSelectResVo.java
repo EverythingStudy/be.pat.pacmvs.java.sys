@@ -14,6 +14,9 @@ public class OrganizationSelectResVo {
     @ApiModelProperty(value = "机构id")
     private Long organizationId;
 
+    @ApiModelProperty(value = "机构编号")
+    private String organizationCode;
+
     @ApiModelProperty(value = "机构名称")
     private String organizationName;
 
