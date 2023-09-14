@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 import javax.annotation.Resource;
 import javax.validation.Validator;
 
+import cn.staitech.common.core.constant.CacheConstants;
 import cn.staitech.common.core.domain.PageResponse;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.core.utils.RSAUtils;
@@ -158,7 +159,7 @@ public class SysUserServiceImpl implements ISysUserService {
         SysUser sysUser = new SysUser();
         BeanUtils.copyBeanProp(sysUser, user);
         sysUser.setLoginOrganization(loginUser.getSysUser().getOrganizationId());
-        sysUser.setLoginRole(loginUser.getSysUser().getLoginRole());
+        sysUser.setLoginRole(SecurityUtils.getUserId());
         Map<String, Date> createTime = user.getCreateTime();
         if (!Objects.isNull(createTime)) {
             sysUser.setBeginTime(createTime.get("beginTime"));
@@ -440,10 +441,6 @@ public class SysUserServiceImpl implements ISysUserService {
         if (!checkOrganization(user)) {
             return R.fail("新增用户'" + user.getUserName() + "'失败，机构授权人数不足");
         }
-        if (StringUtils.isNotEmpty(user.getEmail()) && UserConstants.NOT_UNIQUE.equals(
-                checkEmailUnique(user))) {
-            return R.fail("新增用户'" + user.getUserName() + "'失败，邮箱账号已存在");
-        }
         if (!checkPwd(password)) {
             return R.fail("新增用户'" + user.getUserName() + "'密码格式异常");
         }
@@ -534,27 +531,17 @@ public class SysUserServiceImpl implements ISysUserService {
                 checkPhoneUnique(user))) {
             return R.fail("修改用户'" + user.getNickName() + "'失败，手机号码已存在");
         }
-        if (StringUtils.isNotEmpty(user.getEmail()) && UserConstants.NOT_UNIQUE.equals(
-                checkEmailUnique(user))) {
-            return R.fail("修改用户'" + user.getNickName() + "'失败，邮箱账号已存在");
-        }
         // 查询更新前的数据
         SysUser userBy = sysUserExtMapper.selectUserById(req.getUserId());
         user.setUpdateBy(SecurityUtils.getUserId());
-        if (!req.getOrganizationId() .equals( userBy.getOrganizationId())) {
+        if (!req.getOrganizationId().equals(userBy.getOrganizationId())) {
             if (!checkOrganization(user)) {
                 return R.fail("修改用户'" + user.getNickName() + "'失败，机构授权人数不足");
             }
         }
-        // 删除用户与角色关联
-        //userRoleMapper.deleteUserRoleByUserId(userId);
-        // 新增用户与角色管理
-        //insertUserRole(user);
-        // 删除用户与岗位关联
-        //userPostMapper.deleteUserPostByUserId(userId);
-        // 新增用户与岗位管理
-        //insertUserPost(user);
+
         int i = sysUserExtMapper.updateUser(user);
+
         if (req.getOrganizationId() != null) {
             // 更新修改之前的机构信息
             sysUserExtMapper.updateOrganizationNum(userBy.getOrganizationId());
@@ -643,15 +630,27 @@ public class SysUserServiceImpl implements ISysUserService {
      * @return 结果
      */
     @Override
-    public int updateUserStatusExt(ChangeStatusIn req) {
+    public R updateUserStatusExt(ChangeStatusIn req) {
         SysUser user = new SysUser();
         user.setUserId(req.getUserId());
         checkUserAllowed(user);
-        //userService.checkUserDataScope(user.getUserId());
         user.setStatus(req.getStatus());
         user.setUpdateBy(SecurityUtils.getUserId());
-        int i = sysUserExtMapper.updateUser(user);
-        return i;
+        SysUser sysUser = userMapper.selectById(req.getUserId());
+
+        int i = userMapper.updateUser(user);
+        //禁用时登陆人退出
+        if("1".equals(req.getStatus())){
+            String userName = sysUser.getUserName();
+            String cacheObject = redisService.getCacheObject(CacheConstants.LOGIN_TOKEN_KEY + userName);
+            if(StringUtils.isNotEmpty(cacheObject)){
+                redisService.deleteObject(cacheObject);
+                redisService.deleteObject(CacheConstants.LOGIN_TOKEN_KEY + userName);
+            }
+
+        }
+
+        return R.ok();
     }
 
     /**
@@ -680,27 +679,28 @@ public class SysUserServiceImpl implements ISysUserService {
     /**
      * 重置用户密码
      *
-     * @param user 用户信息
+     * @param userId 用户信息
      * @return 结果
      */
     @Override
-    public int resetPwd(SysUser user) {
-        return userMapper.updateUser(user);
-    }
+    public R resetPwd(Long userId) {
+        SysUser user = new SysUser();
 
-    /**
-     * 重置用户密码
-     *
-     * @param user 用户信息
-     * @return 结果
-     */
-    @Override
-    public int resetPwdExt(SysUser user) {
-        //userService.checkUserDataScope(user.getUserId());
+        user.setUserId(userId);
+        checkUserAllowed(user);
         user.setPassword(SecurityUtils.encryptPassword(SysProjectMenuConstant.INITIAL_PASSWORD));
         user.setLoginStatus(SysProjectMenuConstant.FIRST_LOGIN);
         user.setUpdateBy(SecurityUtils.getUserId());
-        return sysUserExtMapper.updateUserLoginStatus(user);
+        SysUser sysUser = userMapper.selectById(userId);
+        sysUserExtMapper.updateUserLoginStatus(user);
+        //重置后删除redis信息
+        String userName = sysUser.getUserName();
+        String cacheObject = redisService.getCacheObject(CacheConstants.LOGIN_TOKEN_KEY + userName);
+        if (StringUtils.isNotEmpty(cacheObject)) {
+            redisService.deleteObject(cacheObject);
+            redisService.deleteObject(CacheConstants.LOGIN_TOKEN_KEY + userName);
+        }
+        return R.ok();
 
     }
 
@@ -946,10 +946,20 @@ public class SysUserServiceImpl implements ISysUserService {
      */
     @Override
     public List<OrganizationListQueryOut> selectOrganizationList() {
-        SecurityUtils.getUserId();
+        /*SecurityUtils.getUserId();
 
         List<OrganizationListQueryOut> resp = sysUserExtMapper.selectOrganizationList(null);
-        return resp;
+        return resp;*/
+
+
+        Long userId = SecurityUtils.getUserId();
+        Long organizationId = SecurityUtils.getLoginUser().getSysUser().getOrganizationId();
+        if (SysUser.isAdmin(userId)) {
+            return sysUserExtMapper.selectOrganizationList(null);
+        } else {
+            return sysUserExtMapper.selectOrganizationList(organizationId);
+
+        }
 
     }
 

@@ -142,4 +142,6 @@ public interface SysUserMapper {
      * @return 结果
      */
      int countUserRoleByRoleId(Long roleId);
+
+    SysUser selectById (Long userId);
 }

@@ -277,6 +277,9 @@
                  join sys_organization_authorization a
                       on o.organization_id = a.organization_id
         where o.del_flag = '0'
+        <if test="organizationId !=null and organizationId != ''">
+            and o.organization_id = #{organizationId}
+        </if>
 
     </select>
 

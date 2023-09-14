@@ -241,7 +241,7 @@ public interface ISysUserService {
      * @param user 用户信息
      * @return 结果
      */
-    public int updateUserStatusExt(ChangeStatusIn user);
+    public R updateUserStatusExt(ChangeStatusIn user);
 
     /**
      * 修改用户基本信息
@@ -266,15 +266,8 @@ public interface ISysUserService {
      * @param user 用户信息
      * @return 结果
      */
-    public int resetPwd(SysUser user);
+    public R resetPwd(Long userId);
 
-    /**
-     * 重置用户密码
-     *
-     * @param user 用户信息
-     * @return 结果
-     */
-    public int resetPwdExt(SysUser user);
 
     /**
      * 重置用户密码
