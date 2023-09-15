@@ -56,6 +56,7 @@ import cn.staitech.system.service.ISysUserService;
 
 import static cn.staitech.common.core.constant.UserConstants.RSA_KEYS;
 import static cn.staitech.common.core.utils.RSAUtils.getStringByPrivateKey;
+import static cn.staitech.common.core.utils.SysRoleUtil.getUserCode;
 
 /**
  * 用户 业务层处理
@@ -172,6 +173,7 @@ public class SysUserServiceImpl implements ISysUserService {
         if (!CollectionUtils.isEmpty(sysUsers)) {
             sysUsers.forEach(e -> {
                 e.setPassword(null);
+                e.setUserCodeDesc(getUserCode(e.getUserCode()));
             });
         }
         resp.setTotal(page.getTotal());
@@ -450,7 +452,9 @@ public class SysUserServiceImpl implements ISysUserService {
         user.setCreateBy(SecurityUtils.getUserId());
         user.setPassword(SecurityUtils.encryptPassword(password));
         //todo 机构内排序还是全局排序
-        user.setUserCode(seqNo.incr(USER_CODE));
+        Integer userCode=sysUserExtMapper.selectUserCode();
+
+        user.setUserCode(userCode+1);
         // 新增用户信息
         int rows = sysUserExtMapper.insertUser(user);
         //修改机构授权人数

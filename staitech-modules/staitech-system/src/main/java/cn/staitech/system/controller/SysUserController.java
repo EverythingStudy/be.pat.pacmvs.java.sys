@@ -4,7 +4,6 @@ import cn.staitech.common.core.domain.PageResponse;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.core.utils.StringUtils;
 import cn.staitech.common.core.web.controller.BaseController;
-import cn.staitech.common.core.web.domain.AjaxResult;
 import cn.staitech.common.log.annotation.Log;
 import cn.staitech.common.log.enums.BusinessType;
 import cn.staitech.common.security.annotation.InnerAuth;
@@ -12,7 +11,6 @@ import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.api.domain.*;
 import cn.staitech.system.api.model.LoginUser;
-import cn.staitech.system.constant.SysProjectMenuConstant;
 import cn.staitech.system.domain.SysOrganizationAuthorization;
 import cn.staitech.system.domain.user.in.*;
 import cn.staitech.system.domain.user.out.OrganizationListQueryOut;
@@ -32,7 +30,6 @@ import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
  * 用户信息
@@ -49,13 +46,8 @@ public class SysUserController extends BaseController {
     private ISysUserService userService;
 
     @Autowired
-    private ISysRoleService roleService;
-
-    @Autowired
     private ISysPermissionService permissionService;
 
-    @Autowired
-    private ISysConfigService configService;
 
     @Resource
     private SysOrganizationService organizationService;

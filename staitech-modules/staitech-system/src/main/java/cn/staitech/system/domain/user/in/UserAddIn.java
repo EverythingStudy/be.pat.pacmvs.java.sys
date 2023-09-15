@@ -46,6 +46,8 @@ public class UserAddIn extends BaseEntity {
      * 用户账号
      */
     @ApiModelProperty(value = "部门名称")
+    @NotNull(message = "部门名称不能为空！")
+    @Length(max=15,message = "部门名称不能超过15个字！")
     private String dept;
 
     /**

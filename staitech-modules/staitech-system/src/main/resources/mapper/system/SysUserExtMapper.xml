@@ -184,7 +184,7 @@
                 #{userId,jdbcType=BIGINT},
             </if>
             <if test="userCode != null">
-                #{userCode,jdbcType=VARCHAR},
+                #{userCode,jdbcType=INTEGER},
             </if>
             <if test="roleId != null">
                 #{roleId,jdbcType=BIGINT},
@@ -312,6 +312,12 @@
                  left join tb_special_role sr
                            on sru.role_id = sr.role_id
         where sru.user_id = #{userId};
+    </select>
+
+    <select id="selectUserCode" resultType="java.lang.Integer">
+        select user_code
+        from sys_user
+        order by user_code desc limit 1
     </select>
 
 </mapper> 

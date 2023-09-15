@@ -26,4 +26,9 @@ public class SysRoleUtil {
         String roleSort = "G" + format;
         return roleSort;
     }
+
+    public static String getUserCode(int i) {
+        String format = String.format("%04d", i);
+        return format;
+    }
 }

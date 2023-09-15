@@ -26,7 +26,11 @@ public class SysUser extends BaseEntity {
     /** 用户编码 */
     @ApiModelProperty(value = "用户编码")
     //@Excel(name = "用户编码", cellType = ColumnType.STRING, prompt = "用户编码")
-    private String userCode;
+    private Integer userCode;
+
+    @ApiModelProperty(value = "用户编码展示字段")
+    //@Excel(name = "用户编码", cellType = ColumnType.STRING, prompt = "用户编码")
+    private String userCodeDesc;
     /**
      * 角色ID
      */
@@ -327,12 +331,20 @@ public class SysUser extends BaseEntity {
         this.roleId = roleId;
     }
 
-    public String getUserCode() {
+    public Integer getUserCode() {
         return userCode;
     }
 
-    public void setUserCode(String userCode) {
+    public void setUserCode(Integer userCode) {
         this.userCode = userCode;
+    }
+
+    public String getUserCodeDesc() {
+        return userCodeDesc;
+    }
+
+    public void setUserCodeDesc(String userCodeDesc) {
+        this.userCodeDesc = userCodeDesc;
     }
 
     public Long getOrganizationId() {

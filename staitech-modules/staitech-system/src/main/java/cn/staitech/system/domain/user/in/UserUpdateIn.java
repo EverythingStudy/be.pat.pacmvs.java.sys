@@ -37,7 +37,9 @@ public class UserUpdateIn {
     private Long organizationId;
 
     @ApiModelProperty(value = "部门名称")
-    @Size(min = 0, max = 15, message = "所属部门不能超过15个字符")
+    @Size(max = 15, message = "所属部门不能超过15个字符")
+    @NotNull(message = "部门名称不能为空！")
+    @Length(max=15,message = "所属部门不能超过15个字符！")
     private String dept;
 
     @ApiModelProperty(value = "用户邮箱")

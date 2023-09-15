@@ -32,7 +32,7 @@ public class SysUserExt extends BaseEntity
     /** 用户编码 */
     @ApiModelProperty(value = "用户编码")
     //@Excel(name = "用户编码", cellType = ColumnType.STRING, prompt = "用户编码")
-    private String userCode;
+    private Integer userCode;
 
 
 
@@ -331,11 +331,11 @@ public class SysUserExt extends BaseEntity
         this.roleId = roleId;
     }
 
-    public String getUserCode() {
+    public Integer getUserCode() {
         return userCode;
     }
 
-    public void setUserCode(String userCode) {
+    public void setUserCode(Integer userCode) {
         this.userCode = userCode;
     }
 

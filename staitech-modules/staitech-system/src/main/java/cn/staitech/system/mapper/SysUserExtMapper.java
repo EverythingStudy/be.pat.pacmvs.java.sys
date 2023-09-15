@@ -119,4 +119,6 @@ public interface SysUserExtMapper {
 
     List<SpecialRole> querySpecialRoleListByAdmin();
     List<SpecialRole> querySpecialRoleListByUserId( Long userId);
+
+    int selectUserCode();
 }
