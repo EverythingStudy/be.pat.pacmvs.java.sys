@@ -63,4 +63,8 @@ public class SysRoleUpdateVO implements Serializable {
     @ApiModelProperty(value = "角色描述")
     @Size(min = 0, max = 50, message = "角色描述长度过长")
     private String remark;
+
+    @ApiModelProperty(value = "系统管理级别：1：是0：否")
+    @NotBlank(message = "系统级别参数为空！")
+    private Integer roleLevel;
 }

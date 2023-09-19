@@ -43,6 +43,10 @@ public class SysRoleInsertVO implements Serializable {
     @Size(min = 0, max = 100, message = "权限标识长度不能超过100个字符")
     private String roleKey;
 
+    @ApiModelProperty(value = "系统管理级别：1：是0：否")
+    @NotBlank(message = "系统级别参数为空！")
+    private Integer roleLevel;
+
     /**
      * 功能权限
      */
