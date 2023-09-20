@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @desc
  */
 @Slf4j
-@Api(value = "phyon接口转发")
+@Api(value = "phyon接口转发",tags="phyon接口转发")
 @RestController
 @RequestMapping("/forward")
 public class ForwardController {
