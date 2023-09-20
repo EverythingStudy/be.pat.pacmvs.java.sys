@@ -150,9 +150,6 @@
                 <serverAddr>192.168.52.108:8848</serverAddr>
             </properties>
         </profile>
-    </profiles>
-        <!--配置profiles环境-->
-    <profiles>
         <profile>
             <!--114线测试环境-->
             <id>saastest</id>
@@ -168,5 +165,4 @@
             </properties>
         </profile>
     </profiles>
-
 </project>
