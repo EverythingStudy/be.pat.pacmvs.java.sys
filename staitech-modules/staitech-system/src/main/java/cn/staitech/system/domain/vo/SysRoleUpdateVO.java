@@ -65,6 +65,5 @@ public class SysRoleUpdateVO implements Serializable {
     private String remark;
 
     @ApiModelProperty(value = "系统管理级别：1：是0：否")
-    @NotBlank(message = "系统级别参数为空！")
     private Integer roleLevel;
 }

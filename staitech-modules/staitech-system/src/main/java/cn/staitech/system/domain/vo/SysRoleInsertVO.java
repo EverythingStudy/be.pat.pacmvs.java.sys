@@ -44,7 +44,6 @@ public class SysRoleInsertVO implements Serializable {
     private String roleKey;
 
     @ApiModelProperty(value = "系统管理级别：1：是0：否")
-    @NotBlank(message = "系统级别参数为空！")
     private Integer roleLevel;
 
     /**
