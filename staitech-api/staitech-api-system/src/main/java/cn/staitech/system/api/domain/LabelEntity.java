@@ -28,13 +28,14 @@ public class LabelEntity {
     @ApiModelProperty("原坐标点")
     private List<Integer> start_location;
 
-    @ApiModelProperty("分辨率")
-    private List<Integer> pixel_size;
+    @ApiModelProperty("右下角坐标")
+    private List<Integer> end_location;
 
     @ApiModelProperty("当前的用户，例如admin")
     private String user;
 
     @ApiModelProperty("当前图像的ID")
     private String imageId;
+
 
 }
