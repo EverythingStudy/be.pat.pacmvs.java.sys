@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.cloud.gateway.support.NotFoundException;
@@ -23,6 +24,11 @@ import java.util.List;
 public class ImageLoadBalancer {
     @Autowired
     private SlideServerProperties slideServerProperties;
+
+    @Value("${intelligentAnno:1}")
+    private String intelligentAnno;
+    @Value("${intelligentEvaluation:1}")
+    private String intelligentEvaluation;
     private static final Logger log = LoggerFactory.getLogger(ImageLoadBalancer.class);
     private DiscoveryClient discoveryClient;
 
@@ -57,6 +63,28 @@ public class ImageLoadBalancer {
 //        log.info("---------request:serviceId:{}  ,uri:{}  ,rawpath:{}  ,host{}  ,port:{}", serviceId, request.getURI(), request.getURI().getRawPath(), request.getURI().getHost(), request.getURI().getPort());
 
         String rawPath = request.getURI().getRawPath();
+
+        /**
+         * 20230915 需求为智能标注与智能评审负载分离，支持场景为两节点
+         */
+        if (serviceId.equals("staitech-anno")) {
+            if (rawPath.indexOf("intelligentEvaluation")>0) {
+                for (ServiceInstance instance : instances) {
+                    log.info("--------------uri:{}  ,host:{}  ,port:{}", instance.getUri(), instance.getHost(), instance.getPort());
+                    if (intelligentEvaluation.equals(instance.getHost())) {
+                        return instance;
+                    }
+                }
+            }
+            if (rawPath.indexOf("intelligentAnno")>0) {
+                for (ServiceInstance instance : instances) {
+                    log.info("--------------uri:{}  ,host:{}  ,port:{}", instance.getUri(), instance.getHost(), instance.getPort());
+                    if (intelligentAnno.equals(instance.getHost())) {
+                        return instance;
+                    }
+                }
+            }
+        }
 
         // 切片展示服务负载均衡 python-staitech-openslide
         if (serviceId.equals("python-staitech-openslide")) {
