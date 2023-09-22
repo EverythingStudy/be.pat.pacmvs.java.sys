@@ -55,10 +55,6 @@ public class SysPermissionServiceImpl implements ISysPermissionService {
         // 管理员拥有所有权限
         if (SysUser.isAdmin(userId)) {
             perms.add("*:*:*");
-        }
-        SysUser sysUser = sysUserExtMapper.selectUserById(userId);
-        if (sysUser.getRoleId() == 1) {
-            perms.add("*:*:*");
         } else {
             perms.addAll(menuService.selectMenuPermsByUserId(userId));
         }

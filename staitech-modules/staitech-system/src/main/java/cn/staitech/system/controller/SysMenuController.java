@@ -1,10 +1,12 @@
 package cn.staitech.system.controller;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import cn.staitech.common.core.domain.R;
+import cn.staitech.system.domain.vo.MenuTreeByUserIdOut;
+import cn.staitech.system.domain.vo.RoleMenuTreeSelectOut;
 import cn.staitech.system.domain.vo.RouterVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -29,9 +31,6 @@ import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.domain.SysMenu;
 import cn.staitech.system.service.ISysMenuService;
-import springfox.documentation.annotations.ApiIgnore;
-
-import static cn.staitech.system.constant.SysProjectMenuConstant.OPERATE_SUCCEED;
 
 /**
  * 菜单信息
@@ -52,9 +51,9 @@ public class SysMenuController extends BaseController {
      * @param menu
      * @return
      */
-    @ApiIgnore
     @RequiresPermissions("system:menu:list")
     @GetMapping("/list")
+    @ApiOperation(value = "获取菜单列表")
     public AjaxResult list(SysMenu menu) {
         Long userId = SecurityUtils.getUserId();
         List<SysMenu> menus = menuService.selectMenuList(menu, userId);
@@ -64,7 +63,7 @@ public class SysMenuController extends BaseController {
     /**
      * 根据菜单编号获取详细信息
      */
-    @ApiIgnore
+    @ApiOperation(value = "根据菜单编号获取详细信息")
     @RequiresPermissions("system:menu:query")
     @GetMapping(value = "/{menuId}")
     public AjaxResult getInfo(@PathVariable Long menuId) {
@@ -91,7 +90,7 @@ public class SysMenuController extends BaseController {
      * @param roleId
      * @return
      */
-    @ApiIgnore
+
     @ApiOperation(value = "加载对应角色菜单列表树", notes = "YangLei")
     @GetMapping(value = "/roleMenuTreeselects/{roleId}")
     public AjaxResult roleMenuTreeSelects(@PathVariable("roleId") Long roleId) {
@@ -117,24 +116,26 @@ public class SysMenuController extends BaseController {
      */
     @ApiOperation(value = "获取角色菜单列表树", notes = "YangLei")
     @GetMapping(value = "/roleMenuTreeSelect/{roleId}")
-    public R<Object> roleMenuTreeSelect(@PathVariable("roleId") Long roleId) {
+    public R<RoleMenuTreeSelectOut> roleMenuTreeSelect(@PathVariable("roleId") Long roleId) {
         Long userId = SecurityUtils.getUserId();
-        List<SysMenu> menus = menuService.selectMenuList(1L);
-        R<Object> ok = R.ok();
-        HashMap hashMap = new HashMap();
-        hashMap.put("checkedKeys", menuService.selectMenuListByRoleId(roleId));
-        hashMap.put("menus", menuService.buildMenuTreeSelect(menus));
-        ok.setData(hashMap);
-        ok.setMsg(OPERATE_SUCCEED);
-        return ok;
+        // todo 用不用过滤当前用户权限
+        List<SysMenu> menus = menuService.selectMenuList(userId);
+        RoleMenuTreeSelectOut hashMap = new RoleMenuTreeSelectOut();
+
+        hashMap.setCheckedKeys(menuService.selectMenuListByRoleId(roleId));
+
+        hashMap.setMenus(menuService.buildMenuTreeSelect(menus));
+        List<SysMenu> collect = menuService.selectMenuTree(userId).stream().filter(menu -> menu.getIsFunctionalModules().equals("0")).collect(Collectors.toList());
+        hashMap.setSysMenuList(collect);
+        return R.ok(hashMap);
     }
 
     /**
      * 新增菜单
      */
-    @ApiIgnore
+    @ApiOperation(value = "新增菜单")
     @RequiresPermissions("system:menu:add")
-    @Log(title = "系统管理", menu = "系统管理", subMenu = "菜单管理", businessType = BusinessType.INSERT)
+    // @Log(title = "系统管理", menu = "系统管理", subMenu = "菜单管理", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@Validated @RequestBody SysMenu menu) {
         if (UserConstants.NOT_UNIQUE.equals(menuService.checkMenuNameUnique(menu))) {
@@ -149,9 +150,10 @@ public class SysMenuController extends BaseController {
     /**
      * 修改菜单
      */
-    @ApiIgnore
+
+    @ApiOperation(value = "修改菜单")
     @RequiresPermissions("system:menu:edit")
-    @Log(title = "系统管理", menu = "系统管理", subMenu = "菜单管理", businessType = BusinessType.UPDATE)
+    //@Log(title = "系统管理", menu = "系统管理", subMenu = "菜单管理", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@Validated @RequestBody SysMenu menu) {
         if (UserConstants.NOT_UNIQUE.equals(menuService.checkMenuNameUnique(menu))) {
@@ -171,7 +173,8 @@ public class SysMenuController extends BaseController {
     /**
      * 删除菜单
      */
-    @ApiIgnore
+
+    @ApiOperation(value = "删除菜单")
     @RequiresPermissions("system:menu:remove")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "菜单管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{menuId}")
@@ -205,10 +208,24 @@ public class SysMenuController extends BaseController {
      * @return
      */
     @ApiOperation(value = "获取菜单列表", notes = "YangLei")
-    @GetMapping("getList")
+    @GetMapping("/getList")
     public R<List<SysMenu>> getList() {
         Long userId = SecurityUtils.getUserId();
         List<SysMenu> menus = menuService.selectMenuTreeByUserId(userId);
         return R.ok(menus);
+    }
+
+
+    /**
+     * 获取菜单列表
+     *
+     * @return
+     */
+    @ApiOperation(value = "获取菜单列表-功能模块", notes = "wudi")
+    @GetMapping("/getListExt")
+    public R<MenuTreeByUserIdOut> getListExt() {
+        Long userId = SecurityUtils.getUserId();
+        MenuTreeByUserIdOut resp = menuService.selectMenuTreeByUserIdExt(userId);
+        return R.ok(resp);
     }
 }

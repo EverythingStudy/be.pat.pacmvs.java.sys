@@ -6,6 +6,7 @@ import lombok.Data;
 import org.hibernate.validator.constraints.Length;
 
 import javax.validation.constraints.Email;
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
@@ -48,6 +49,9 @@ public class UserUpdateIn {
     private String email;
 
     @ApiModelProperty(value = "系统角色id")
-    @NotNull(message = "系统角色id不能为空")
     private Long roleId;
+
+    @NotNull(message = "角色组不能为空！")
+    @ApiModelProperty(value = "角色组")
+    private Long[] roleIds;
 }

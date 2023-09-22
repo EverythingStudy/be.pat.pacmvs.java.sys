@@ -12,7 +12,7 @@ public class UserQeuryOut {
     @ApiModelProperty("用户数据")
     private SysUser userInfo;
     @ApiModelProperty("角色")
-    private Long roleIds;
+    private List<Long> roleIds;
 
     public List<SysRole> getRoles() {
         return roles;
@@ -31,11 +31,11 @@ public class UserQeuryOut {
         this.userInfo.setPassword(null);
     }
 
-    public Long getRoleIds() {
+    public List<Long> getRoleIds() {
         return roleIds;
     }
 
-    public void setRoleIds(Long roleIds) {
+    public void setRoleIds(List<Long> roleIds) {
         this.roleIds = roleIds;
     }
 }

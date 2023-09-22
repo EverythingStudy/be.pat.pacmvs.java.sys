@@ -20,7 +20,6 @@ import cn.staitech.common.core.utils.RSAUtils;
 import cn.staitech.common.core.utils.bean.BeanUtils;
 import cn.staitech.common.redis.service.RedisService;
 import cn.staitech.common.security.service.TokenService;
-import cn.staitech.system.api.domain.SpecialRole;
 import cn.staitech.system.api.domain.SysUserExt;
 import cn.staitech.system.api.model.LoginUser;
 import cn.staitech.system.constant.SysProjectMenuConstant;
@@ -43,7 +42,6 @@ import cn.staitech.common.core.constant.UserConstants;
 import cn.staitech.common.core.exception.ServiceException;
 import cn.staitech.common.core.utils.SpringUtils;
 import cn.staitech.common.core.utils.StringUtils;
-import cn.staitech.common.core.utils.bean.BeanValidators;
 import cn.staitech.common.datascope.annotation.DataScope;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.api.domain.SysRole;
@@ -87,14 +85,10 @@ public class SysUserServiceImpl implements ISysUserService {
     @Autowired
     private SysUserPostMapper userPostMapper;
 
-    @Autowired
-    private ISysConfigService configService;
 
     @Autowired
     protected Validator validator;
 
-    @Autowired
-    private SeqNo seqNo;
 
     @Autowired
     private RedisService redisService;
@@ -173,7 +167,11 @@ public class SysUserServiceImpl implements ISysUserService {
         if (!CollectionUtils.isEmpty(sysUsers)) {
             sysUsers.forEach(e -> {
                 e.setPassword(null);
+                List<SysRole> sysRoles = roleMapper.selectRolePermissionByUserId(e.getUserId());
+                List<Long> collect = sysRoles.stream().map(e1 -> e1.getRoleId()).collect(Collectors.toList());
+                e.setRoleIds(collect.stream().toArray(Long[]::new));
                 e.setUserCodeDesc(getUserCode(e.getUserCode()));
+                e.setRoles(sysRoles);
             });
         }
         resp.setTotal(page.getTotal());
@@ -236,6 +234,7 @@ public class SysUserServiceImpl implements ISysUserService {
      */
     @Override
     public SysUser selectUserById(Long userId) {
+
         return sysUserExtMapper.selectUserById(userId);
     }
 
@@ -459,6 +458,12 @@ public class SysUserServiceImpl implements ISysUserService {
         int rows = sysUserExtMapper.insertUser(user);
         //修改机构授权人数
         sysUserExtMapper.updateOrganizationNum(user.getOrganizationId());
+
+        // 新增用户与角色管理
+        insertUserRole(user);
+
+
+
         return R.ok(rows);
     }
 
@@ -546,6 +551,12 @@ public class SysUserServiceImpl implements ISysUserService {
         }
 
         int i = sysUserExtMapper.updateUser(user);
+
+        // 删除用户与角色关联
+        userRoleMapper.deleteUserRoleByUserId(req.getUserId());
+
+        // 新增用户与角色管理
+        insertUserRole(user);
 
         if (req.getOrganizationId() != null) {
             // 更新修改之前的机构信息
@@ -887,62 +898,6 @@ public class SysUserServiceImpl implements ISysUserService {
         return res;
     }
 
-    /**
-     * 导入用户数据
-     *
-     * @param userList        用户数据列表
-     * @param isUpdateSupport 是否更新支持，如果已存在，则进行更新数据
-     * @param operId          操作用户Id
-     * @return 结果
-     */
-    @Override
-    public String importUser(List<SysUser> userList, Boolean isUpdateSupport, Long operId) {
-
-
-        if (StringUtils.isNull(userList) || userList.size() == 0) {
-            throw new ServiceException("导入用户数据不能为空！");
-        }
-        int successNum = 0;
-        int failureNum = 0;
-        StringBuilder successMsg = new StringBuilder();
-        StringBuilder failureMsg = new StringBuilder();
-        String password = configService.selectConfigByKey("sys.user.initPassword");
-        for (SysUser user : userList) {
-            try {
-                // 验证是否存在这个用户
-                SysUser u = userMapper.selectUserByUserName(user.getUserName());
-                if (StringUtils.isNull(u)) {
-                    BeanValidators.validateWithException(validator, user);
-                    user.setPassword(SecurityUtils.encryptPassword(password));
-                    user.setCreateBy(operId);
-                    this.insertUser(user);
-                    successNum++;
-                    successMsg.append("<br/>" + successNum + "、账号 " + user.getUserName() + " 导入成功");
-                } else if (isUpdateSupport) {
-                    BeanValidators.validateWithException(validator, user);
-                    user.setUpdateBy(operId);
-                    this.updateUser(user);
-                    successNum++;
-                    successMsg.append("<br/>" + successNum + "、账号 " + user.getUserName() + " 更新成功");
-                } else {
-                    failureNum++;
-                    failureMsg.append("<br/>" + failureNum + "、账号 " + user.getUserName() + " 已存在");
-                }
-            } catch (Exception e) {
-                failureNum++;
-                String msg = "<br/>" + failureNum + "、账号 " + user.getUserName() + " 导入失败：";
-                failureMsg.append(msg + e.getMessage());
-                log.error(msg, e);
-            }
-        }
-        if (failureNum > 0) {
-            failureMsg.insert(0, "很抱歉，导入失败！共 " + failureNum + " 条数据格式不正确，错误如下：");
-            throw new ServiceException(failureMsg.toString());
-        } else {
-            successMsg.insert(0, "恭喜您，数据已全部导入成功！共 " + successNum + " 条，数据如下：");
-        }
-        return successMsg.toString();
-    }
 
     /**
      * 机构列表
@@ -987,37 +942,16 @@ public class SysUserServiceImpl implements ISysUserService {
         return resp;
     }
 
+
+    /**
+     * 查用户角色
+     * @param userId
+     * @return
+     */
     @Override
-    public List<SpecialRole> getSpecial(Long userId) {
-        final List<SpecialRole> specialRoles = new ArrayList<>();
-        if (SysUser.isAdmin(userId)) {
-            List<SpecialRole> specialRoles1 = sysUserExtMapper.querySpecialRoleListByAdmin();
-            specialRoles.addAll(specialRoles1);
-            specialRoles.forEach(s -> {
-                Set set = new HashSet();
-                set.add("*:*:*");
-                s.setSpecialPermissions(set);
-            });
-        } else {
-            List<SpecialRole> specialRoles1 = sysUserExtMapper.querySpecialRoleListByUserId(userId);
-            if (CollectionUtils.isEmpty(specialRoles1)) {
-                return specialRoles;
-            } else {
-                Map<Long, List<SpecialRole>> collect = specialRoles1.stream().collect(Collectors.groupingBy(SpecialRole::getSpecialId));
+    public List<Long> selectRoleByUser(Long userId) {
+       return roleMapper.selectRoleByUser(userId );
 
-                collect.forEach((k, v) -> {
-                    SpecialRole specialRole = new SpecialRole();
-                    specialRole.setSpecialId(k);
-                    specialRole.setRoleId(v.get(0).getRoleId());
-                    Set<String> result = v.stream().map(role -> role.getPerms()).collect(Collectors.toSet());
-                    specialRole.setSpecialPermissions(result);
-                    specialRoles.add(specialRole);
-                });
-            }
-
-
-        }
-        return specialRoles;
     }
 
     private boolean checkPwd(String pwd) {

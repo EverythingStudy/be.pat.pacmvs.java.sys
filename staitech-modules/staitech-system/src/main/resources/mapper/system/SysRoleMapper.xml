@@ -36,6 +36,7 @@
                         r.create_time,
                         r.remark
         from sys_role r
+                 left join sys_user_role ur on ur.role_id = r.role_id
                  left join sys_user u on u.role_id = r.role_id
     </sql>
 
@@ -62,9 +63,9 @@
         order by r.role_sort
     </select>
 
-    <select id="selectRolePermissionByUserId" parameterType="Long" resultMap="SysRoleResult">
+    <select id="selectRolePermissionByUserId" parameterType="java.lang.Long" resultMap="SysRoleResult">
         <include refid="selectRoleVo"/>
-        WHERE r.del_flag = '0' and u.user_id = #{userId}
+        WHERE r.del_flag = '0' and ur.user_id = #{userId}
     </select>
 
     <select id="selectRoleAll" resultMap="SysRoleResult">
@@ -152,5 +153,10 @@
             #{roleId}
         </foreach>
     </delete>
+    <select id="selectRoleByUser" resultType="java.lang.Long">
+        select role_id
+        from sys_user_role
+        where user_id = #{userId}
+    </select>
 
 </mapper> 

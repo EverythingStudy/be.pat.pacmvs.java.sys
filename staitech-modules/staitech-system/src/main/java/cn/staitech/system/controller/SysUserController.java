@@ -52,6 +52,9 @@ public class SysUserController extends BaseController {
     @Resource
     private SysOrganizationService organizationService;
 
+    @Resource
+    private ISysRoleService iSysRoleService;
+
 
     /**
      * 获取用户列表
@@ -134,8 +137,9 @@ public class SysUserController extends BaseController {
         UserQeuryOut resp = new UserQeuryOut();
         if (StringUtils.isNotNull(userId)) {
             SysUser sysUser = userService.selectUserById(userId);
+            List<Long> longs = userService.selectRoleByUser(userId);
+            sysUser.setRoleIds(longs.stream().toArray(Long[]::new));
             resp.setUserInfo(sysUser);
-            resp.setRoleIds(sysUser.getRoleId());
         }
         return R.ok(resp);
     }

@@ -82,6 +82,9 @@ public class SysMenu extends BaseEntity
     @ApiModelProperty(value = "菜单图标")
     private String icon;
 
+    @ApiModelProperty(value = "功能模块标识 0:是功能模块；1：不是功能模块")
+    private String isFunctionalModules;
+
     /** 子菜单 */
     private List<SysMenu> children = new ArrayList<SysMenu>();
 
@@ -251,7 +254,15 @@ public class SysMenu extends BaseEntity
     {
         this.children = children;
     }
-    
+
+    public String getIsFunctionalModules() {
+        return isFunctionalModules;
+    }
+
+    public void setIsFunctionalModules(String isFunctionalModules) {
+        this.isFunctionalModules = isFunctionalModules;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)

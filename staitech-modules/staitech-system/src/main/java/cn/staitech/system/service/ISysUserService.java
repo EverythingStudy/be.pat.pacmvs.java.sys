@@ -303,15 +303,6 @@ public interface ISysUserService {
      */
     public int deleteUserByIds(Long[] userIds);
 
-    /**
-     * 导入用户数据
-     *
-     * @param userList        用户数据列表
-     * @param isUpdateSupport 是否更新支持，如果已存在，则进行更新数据
-     * @param operId          操作用户
-     * @return 结果
-     */
-    public String importUser(List<SysUser> userList, Boolean isUpdateSupport, Long operId);
 
     /**
      * @return 机构列表
@@ -325,10 +316,11 @@ public interface ISysUserService {
      */
     UserInfoGetOut getInfo();
 
+
     /**
-     *
+     * 查用户角色
      * @param userId
-     * @return 用户专题权限信息
+     * @return
      */
-    List<SpecialRole>  getSpecial(Long userId);
+    List<Long> selectRoleByUser(Long userId);
 }

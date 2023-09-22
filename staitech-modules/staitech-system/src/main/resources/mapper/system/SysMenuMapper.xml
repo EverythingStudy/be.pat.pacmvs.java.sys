@@ -25,6 +25,8 @@
         <result property="updateTime" column="update_time"/>
         <result property="updateBy" column="update_by"/>
         <result property="remark" column="remark"/>
+        <result property="isFunctionalModules" column="is_functional_modules"/>
+
     </resultMap>
 
     <sql id="selectMenuVo">
@@ -77,6 +79,7 @@
                         m.menu_type,
                         m.icon,
                         m.order_num,
+                        m.is_functional_modules,
                         m.create_time
         from sys_menu m
         where m.menu_type in ('M', 'C', 'F')
@@ -119,7 +122,7 @@
         order by m.parent_id, m.order_num
     </select>
 
-    <select id="selectMenuTreeByUserId" parameterType="Long" resultMap="SysMenuResult">
+    <select id="selectMenuTreeByUserId" parameterType="java.lang.Long" resultMap="SysMenuResult">
         SELECT DISTINCT m.menu_id,
                         m.parent_id,
                         m.menu_name,
@@ -134,20 +137,21 @@
                         m.menu_type,
                         m.icon,
                         m.order_num,
+                        m.is_functional_modules,
                         m.create_time
-        FROM sys_menu m
-                 LEFT JOIN sys_role_menu rm ON rm.menu_id = m.menu_id
-                 LEFT JOIN sys_user u ON u.role_id = rm.role_id
-                 LEFT JOIN sys_role r ON r.role_id = u.role_id
-        WHERE u.user_id = #{userId}
-          AND m.menu_type IN ('M', 'C', 'F')
-          AND m.STATUS = 0
-          AND r.STATUS = 0
-        ORDER BY m.parent_id,
-                 m.order_num
+        from sys_menu m
+                 left join sys_role_menu rm on m.menu_id = rm.menu_id
+                 left join sys_user_role ur on rm.role_id = ur.role_id
+                 left join sys_role ro on ur.role_id = ro.role_id
+                 left join sys_user u on ur.user_id = u.user_id
+        where u.user_id = #{userId}
+          and m.menu_type in ('M', 'C')
+          and m.status = 0
+          AND ro.status = 0
+        order by m.parent_id, m.order_num
     </select>
 
-    <select id="selectMenuListByRoleId" resultType="Long">
+    <select id="selectMenuListByRoleId" resultType="java.lang.Long">
         select m.menu_id
         from sys_menu m
         left join sys_role_menu rm on m.menu_id = rm.menu_id
@@ -166,11 +170,11 @@
                  left join sys_user_role ur on rm.role_id = ur.role_id
     </select>
 
-    <select id="selectMenuPermsByUserId" parameterType="Long" resultType="String">
+    <select id="selectMenuPermsByUserId" parameterType="java.lang.Long" resultType="java.lang.String">
         select distinct m.perms
         from sys_menu m
                  left join sys_role_menu rm on m.menu_id = rm.menu_id
-                 left join sys_user ur on rm.role_id = ur.role_id
+                 left join sys_user_role ur on rm.role_id = ur.role_id
                  left join sys_role r on r.role_id = ur.role_id
         where m.status = '0'
           and r.status = '0'
@@ -277,6 +281,7 @@
                         m.menu_type,
                         m.icon,
                         m.order_num,
+                        m.is_functional_modules,
                         m.create_time
         from sys_menu m
         where m.menu_type in ('M', 'C')
@@ -299,15 +304,17 @@
                         m.menu_type,
                         m.icon,
                         m.order_num,
+                        m.is_functional_modules,
                         m.create_time
-        FROM sys_menu m
-                 LEFT JOIN sys_role_menu rm ON rm.menu_id = m.menu_id
-                 LEFT JOIN sys_user u ON u.role_id = rm.role_id
-                 LEFT JOIN sys_role r ON r.role_id = u.role_id
+        from sys_menu m
+                 left join sys_role_menu rm on m.menu_id = rm.menu_id
+                 left join sys_user_role ur on rm.role_id = ur.role_id
+                 left join sys_role ro on ur.role_id = ro.role_id
+                 left join sys_user u on ur.user_id = u.user_id
         WHERE u.user_id = #{userId}
           AND m.menu_type IN ('M', 'C')
           AND m.STATUS = 0
-          AND r.STATUS = 0
+          AND ro.STATUS = 0
         ORDER BY m.parent_id,
                  m.order_num
     </select>

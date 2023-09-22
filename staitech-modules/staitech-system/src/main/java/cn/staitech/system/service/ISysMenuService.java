@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Set;
 
 import cn.staitech.system.domain.SysMenu;
+import cn.staitech.system.domain.vo.MenuTreeByUserIdOut;
 import cn.staitech.system.domain.vo.RouterVo;
 import cn.staitech.system.domain.vo.TreeSelect;
 
@@ -45,6 +46,15 @@ public interface ISysMenuService {
      * @return 菜单列表
      */
     List<SysMenu> selectMenuTreeByUserId(Long userId);
+
+
+    /**
+     * 根据用户ID查询菜单树信息
+     *
+     * @param userId 用户ID
+     * @return 菜单列表
+     */
+    MenuTreeByUserIdOut selectMenuTreeByUserIdExt(Long userId);
 
     /**
      * 根据角色ID查询菜单树信息

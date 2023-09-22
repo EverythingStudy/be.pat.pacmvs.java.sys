@@ -99,7 +99,7 @@
         and del_flag='0'
     </select>
 
-    <select id="selectUserById" parameterType="Long" resultMap="SysUserResult">
+    <select id="selectUserById" parameterType="java.lang.Long" resultMap="SysUserResult">
         select
         <include refid="Base_Column_List2"/>
         from sys_user u left join sys_organization o

@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import cn.staitech.system.domain.vo.MenuTreeByUserIdOut;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import cn.staitech.common.core.constant.Constants;
@@ -107,6 +108,29 @@ public class SysMenuServiceImpl implements ISysMenuService {
             menus = menuMapper.selectMenuTreeByUserId(userId);
         }
         return getChildPerms(menus, 0);
+    }
+
+
+    /**
+     * 根据用户ID查询菜单
+     *
+     * @param userId 用户名称
+     * @return 菜单列表
+     */
+    @Override
+    public MenuTreeByUserIdOut selectMenuTreeByUserIdExt(Long userId) {
+        MenuTreeByUserIdOut resp = new MenuTreeByUserIdOut();
+        List<SysMenu> menus;
+        if (SecurityUtils.isAdmin(userId)) {
+            menus = menuMapper.selectMenuTreeAll();
+        } else {
+            menus = menuMapper.selectMenuTreeByUserId(userId);
+        }
+        List<SysMenu> collect = menus.stream().filter(menu -> menu.getIsFunctionalModules().equals("0")).collect(Collectors.toList());
+        resp.setModuleMenus(collect);
+        resp.setMenus(getChildPerms(menus, 0));
+
+        return resp;
     }
 
     /**
@@ -461,7 +485,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
 
     /**
      * 获取路由
-     * */
+     */
     @Override
     public List<SysMenu> selectMenuTree(Long userId) {
         List<SysMenu> menus;

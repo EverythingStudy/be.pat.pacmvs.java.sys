@@ -105,4 +105,6 @@ public interface SysRoleMapper {
      * @return 结果
      */
     int deleteRoleByIds(Long[] roleIds);
+
+    List<Long> selectRoleByUser(Long userId);
 }

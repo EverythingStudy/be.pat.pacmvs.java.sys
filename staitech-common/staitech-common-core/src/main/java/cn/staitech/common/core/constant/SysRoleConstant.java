@@ -16,7 +16,7 @@ public class SysRoleConstant {
      */
     public static final Map<Integer, String> ROLE_LEVEL = new ImmutableMap.Builder<Integer, String>()
             .put(0, "系统级别")
-            .put(1, "专题级别")
+            .put(1, "机构管理员")
             .build();
 
     /**
