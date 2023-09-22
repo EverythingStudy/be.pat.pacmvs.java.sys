@@ -182,7 +182,7 @@ public class LogAspect
                             {
                                 // 判断某对象是否具有某属性
                                 String fieldName = checkField(o);
-                                if(fieldName != null){
+                                /*if(fieldName != null){
                                     // 通过反射访问Object获取对象属性值
                                     Long fieldValue = Long.valueOf(getFieldValueByName(o,fieldName).toString());
                                     switch (fieldName){
@@ -195,7 +195,7 @@ public class LogAspect
                                         default:
                                             break;
                                     }
-                                }
+                                }*/
                             }
                             catch (Exception e)
                             {
