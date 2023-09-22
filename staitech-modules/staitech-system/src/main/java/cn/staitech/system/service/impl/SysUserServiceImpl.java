@@ -2,7 +2,6 @@ package cn.staitech.system.service.impl;
 
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -29,7 +28,6 @@ import cn.staitech.system.domain.user.out.UserQueryByOut;
 import cn.staitech.system.domain.user.out.data.UserInfoGetOut;
 import cn.staitech.system.mapper.*;
 import cn.staitech.system.service.ISysPermissionService;
-import cn.staitech.system.utils.SeqNo;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import org.slf4j.Logger;
@@ -49,7 +47,6 @@ import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.domain.SysPost;
 import cn.staitech.system.domain.SysUserPost;
 import cn.staitech.system.domain.SysUserRole;
-import cn.staitech.system.service.ISysConfigService;
 import cn.staitech.system.service.ISysUserService;
 
 import static cn.staitech.common.core.constant.UserConstants.RSA_KEYS;

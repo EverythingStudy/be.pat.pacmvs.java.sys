@@ -14,7 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 import cn.staitech.common.core.exception.ServiceException;
 import cn.staitech.common.core.utils.SpringUtils;
 import cn.staitech.common.core.utils.StringUtils;
-import cn.staitech.common.datascope.annotation.DataScope;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.api.domain.SysUser;
