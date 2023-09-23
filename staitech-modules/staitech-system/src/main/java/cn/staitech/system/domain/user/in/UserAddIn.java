@@ -83,7 +83,7 @@ public class UserAddIn extends BaseEntity {
     @ApiModelProperty(value = "密码")
     private String password;
 
-    @NotBlank(message = "角色组不能为空！")
+    @NotNull(message = "角色组不能为空！")
     @ApiModelProperty(value = "角色组")
     private Long[] roleIds;
 
