@@ -249,7 +249,7 @@ public class SysLoginService {
 		 }
 		 if (!SecurityUtils.matchesPassword(password, user.getPassword())) {
 			 recordLogininfor(username, Constants.LOGIN_FAIL, "用户密码错误");
-			 throw new ServiceException("用户不存在/密码错误");
+			 throw new ServiceException("密码错误");
 		 }
 		 recordLogininfor(username, Constants.LOGIN_SUCCESS, "登录成功");
 		 return userInfo;
