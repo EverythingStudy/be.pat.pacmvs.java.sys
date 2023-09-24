@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
  * @Date 2023/9/14 13:47
  * @desc 调用远程接口
  */
-@FeignClient(name = "phyon",url = "http://172.31.2.210:8002/")
+@FeignClient(name = "phyon",url = "http://172.31.2.210:8003/")
 public interface RemoteLabelService {
 
     @PostMapping(value = "/get_label",consumes= MediaType.APPLICATION_JSON_VALUE)
