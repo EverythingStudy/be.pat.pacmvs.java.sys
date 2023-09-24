@@ -96,7 +96,7 @@
         <if test="authorizationImageLimit != null and authorizationImageLimit != ''">#{authorizationImageLimit},</if>
         <if test="authorizationImageUsed != null and authorizationImageUsed != ''">#{authorizationImageUsed},</if>
         <if test="authorizationTime != null and authorizationTime != ''">#{authorizationTime},</if>
-        <if test="expirationTime != null and expirationTime != '' ">#{authorizationTime},</if>
+        <if test="expirationTime != null and expirationTime != '' ">#{expirationTime},</if>
         <if test="createBy != null and createBy != ''">#{createBy},</if>
         <if test="updateBy != null and updateBy != ''">#{updateBy},</if>
         sysdate(),
