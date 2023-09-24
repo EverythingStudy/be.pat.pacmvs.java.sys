@@ -23,8 +23,11 @@ public class SysOrganization {
     /**
      * 机构名称
      */
-    @ApiModelProperty(value = "机构id")
+    @ApiModelProperty(value = "机构名称")
     private String organizationName;
+
+    @ApiModelProperty(value = "机构编号")
+    private Integer organizationNumber;
 
     /**
      * 联系人

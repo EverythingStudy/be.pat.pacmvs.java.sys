@@ -109,6 +109,9 @@ public class SysOrganizationServiceImpl implements SysOrganizationService {
             throw new ServiceException("机构已存在,请更改机构名称");
         }
         BeanUtils.copyProperties(req, organization);
+        //查询编号
+        Integer organizationCode=organizationMapper.selectOrganizationCode();
+        organization.setOrganizationNumber(organizationCode+1);
         int res = organizationMapper.insert(organization);
         if (res > 0) {
             SysOrganizationAuthorization organizationAuthorization = new SysOrganizationAuthorization();

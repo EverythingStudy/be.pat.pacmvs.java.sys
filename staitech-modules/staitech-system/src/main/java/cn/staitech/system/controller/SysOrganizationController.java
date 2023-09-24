@@ -22,6 +22,7 @@ import java.text.ParseException;
 import java.util.*;
 
 import static cn.staitech.common.core.utils.SysRoleUtil.getOrganizationCode;
+import static cn.staitech.common.core.utils.SysRoleUtil.getUserCode;
 
 /**
  * @author gjt
@@ -58,9 +59,10 @@ public class SysOrganizationController {
         PageHelper.startPage(req.getPageNum(), req.getPageSize()).setReasonable(true);
         List<OrganizationSelectResVo> organizationList = organizationService.selectList(req);
         if(!CollectionUtils.isEmpty(organizationList)){
-            for (int i=0;i<organizationList.size();i++) {
-                organizationList.get(i).setOrganizationCode(getOrganizationCode(((req.getPageNum()-1)* req.getPageSize())+i+1));
-            }
+            organizationList.forEach(e->{
+                e.setOrganizationCode(getOrganizationCode(e.getOrganizationNumber()));
+            });
+
         }
         PageMaster<OrganizationSelectResVo> pageMaster = new PageMaster<>(organizationList);
         return R.ok(pageMaster);

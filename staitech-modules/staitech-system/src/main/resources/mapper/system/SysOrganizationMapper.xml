@@ -20,6 +20,7 @@
     <resultMap type="cn.staitech.system.domain.vo.organization.OrganizationSelectResVo" id="OrganizationResult">
         <result property="organizationId" column="organization_id"/>
         <result property="organizationName" column="organization_name"/>
+        <result property="organizationNumber" column="organization_number"/>
         <result property="contactName" column="contact_name"/>
         <result property="phoneNumber" column="phone_number"/>
         <result property="status" column="status"/>
@@ -62,6 +63,7 @@
              , o.create_time
              , o.update_by
              , o.update_time
+             ,o.organization_number
              , a.authorization_member_limit
              , a.authorization_member_used
 --              , a.authorization_image_limit
@@ -156,6 +158,7 @@
         insert into sys_organization (
         <if test="organizationId != null and organizationId != '' ">organization_id,</if>
         <if test="organizationName != null and organizationName != '' ">organization_name,</if>
+        <if test="organizationNumber != null and organizationNumber != '' ">organization_number,</if>
         <if test="contactName != null and contactName != '' ">contact_name,</if>
         <if test="phoneNumber != null and phoneNumber != '' ">phone_number,</if>
         <if test="status != null and status != ''">status,</if>
@@ -167,6 +170,7 @@
         )values(
         <if test="organizationId != null and organizationId != ''">#{organizationId},</if>
         <if test="organizationName != null and organizationName != ''">#{organizationName},</if>
+        <if test="organizationNumber != null and organizationNumber != '' ">#{organizationNumber},</if>
         <if test="contactName != null and contactName != ''">#{contactName},</if>
         <if test="phoneNumber != null and phoneNumber != ''">#{phoneNumber},</if>
         <if test="status != null and status != ''">#{status},</if>
@@ -216,6 +220,12 @@
                 AND special_image_id = #{specialImageId}
             </if>
         </where>
+    </select>
+
+    <select id="selectOrganizationCode" resultType="java.lang.Integer">
+        select organization_number
+        from sys_organization
+        order by organization_number desc limit 1
     </select>
 
 

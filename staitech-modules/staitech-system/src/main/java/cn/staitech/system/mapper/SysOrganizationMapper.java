@@ -67,10 +67,5 @@ public interface SysOrganizationMapper {
     int selectSpecialCount(SpecialImage specialImage);
 
 
-    
-
-    
-    
-    
-
+    Integer selectOrganizationCode();
 }
