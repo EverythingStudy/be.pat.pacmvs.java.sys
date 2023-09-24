@@ -7,9 +7,7 @@ import lombok.Data;
 import org.hibernate.validator.constraints.Length;
 
 import javax.validation.constraints.Email;
-import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
-import java.util.List;
 
 @Data
 public class UserAddIn extends BaseEntity {
@@ -83,7 +81,7 @@ public class UserAddIn extends BaseEntity {
     @ApiModelProperty(value = "密码")
     private String password;
 
-    @NotBlank(message = "角色组不能为空！")
+    @NotNull(message = "角色组不能为空！")
     @ApiModelProperty(value = "角色组")
     private Long[] roleIds;
 

@@ -713,7 +713,7 @@ public class SysUserServiceImpl implements ISysUserService {
             redisService.deleteObject(cacheObject);
             redisService.deleteObject(CacheConstants.LOGIN_TOKEN_KEY + userName);
         }
-        return R.ok();
+        return R.ok(SysProjectMenuConstant.INITIAL_PASSWORD);
 
     }
 
