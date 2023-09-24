@@ -2,7 +2,6 @@ package cn.staitech.system.controller;
 
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.api.RemoteLabelService;
-import cn.staitech.system.api.domain.LabelEntity;
 import com.alibaba.fastjson2.JSONObject;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -29,16 +28,18 @@ public class ForwardController {
 
     @ApiOperation("点标注")
     @PostMapping("/label")
-    public JSONObject getLabel(@RequestBody LabelEntity req) throws Exception {
+    public JSONObject getLabel(@RequestBody JSONObject req) throws Exception {
         log.info("标注点接口开始：");
-        req.setUser(SecurityUtils.getUsername());
-        //String respData;
+        //req.setUser(SecurityUtils.getUsername());
+        req.put("user",SecurityUtils.getUsername());
         try {
             JSONObject s = remoteLabelService.getLabel(req);
             return s;
         } catch (Exception e) {
+            log.info(e.toString());
             JSONObject jsonObject = new JSONObject();
             jsonObject.put("code",500);
+            jsonObject.put("msg",e.toString());
             return jsonObject;
         }
     }

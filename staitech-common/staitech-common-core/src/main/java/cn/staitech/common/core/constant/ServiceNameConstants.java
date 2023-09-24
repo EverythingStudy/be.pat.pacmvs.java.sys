@@ -24,6 +24,8 @@ public class ServiceNameConstants
 
     public static final String SYSTEM_ANNO = "staitech-anno";
 
+
+
     /**
      * 图像切片服务的serviceid
      */
