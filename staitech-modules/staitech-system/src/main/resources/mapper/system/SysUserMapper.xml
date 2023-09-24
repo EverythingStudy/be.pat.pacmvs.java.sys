@@ -305,11 +305,10 @@
         </foreach>
     </delete>
 
-    <select id="countUserRoleByRoleId" resultType="Integer">
-        SELECT count(1)
-        FROM sys_user
-        WHERE del_flag = 0
-          AND role_id = #{roleId}
+    <select id="countUserRoleByRoleId" resultType="java.lang.Integer">
+        select count(1)
+        from sys_user_role
+        where role_id = #{roleId}
     </select>
 
     <select id="selectById" resultMap="SysUserResult">

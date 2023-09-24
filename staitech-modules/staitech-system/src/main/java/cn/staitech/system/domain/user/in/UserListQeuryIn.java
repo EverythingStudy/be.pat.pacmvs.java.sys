@@ -5,6 +5,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 
 @Data
@@ -36,4 +37,7 @@ public class UserListQeuryIn extends PageRequest {
 
     @ApiModelProperty(value = "时间范围")
     private Map<String,Date> createTime;
+
+    @ApiModelProperty(value = "系统角色id组")
+    private Long[] roleIds;
 }

@@ -38,7 +38,9 @@
     </sql>
 
     <sql id="Base_Column_List2">
-        u.user_id
+        u
+        .
+        user_id
         , u.user_code, u.role_id, u.organization_id,o.organization_name, u.user_name, u.nick_name, u.user_type, u.dept,
         u.email, u.phonenumber, u.sex, u.password, u.status, u.del_flag, u.login_status, u.login_ip, u.login_date,
         u.create_by, u.create_time, u.update_by, u.update_time
@@ -50,8 +52,10 @@
         u.user_type, u.dept,u.email, u.phonenumber, u.sex, u.password, u.status, u.del_flag, u.login_status, u.login_ip,
         u.login_date,u.create_by, u.create_time, u.update_by, u.update_time
         from sys_user u
+        left join sys_user_role ur
+        on u.user_id = ur.user_id
         left join sys_role r
-        on u.role_id=r.role_id
+        on ur.role_id=r.role_id
         left join sys_organization o
         on u.organization_id=o.organization_id
         where u.del_flag = '0'
@@ -69,6 +73,13 @@
         </if>
         <if test="roleId != null and roleId != ''">
             AND u.role_id = #{roleId}
+        </if>
+
+        <if test="roleIds != null and roleIds.length >0">
+            AND ur.role_id in
+            <foreach collection="roleIds" item="value" separator=',' open="(" close=")">
+                #{value}
+            </foreach>
         </if>
         <if test="status != null and status != ''">
             AND u.status = #{status}
@@ -259,23 +270,25 @@
 
     <update id="updateOrganizationNum" parameterType="java.lang.Long">
         update sys_organization_authorization
-        set authorization_member_used=(select count(*) from sys_user su where su.organization_id = #{organizationId} and su.del_flag=0)
+        set authorization_member_used=(select count(*)
+                                       from sys_user su
+                                       where su.organization_id = #{organizationId} and su.del_flag = 0)
         where organization_id = #{organizationId}
     </update>
     <select id="selectOrganizationList" resultType="cn.staitech.system.domain.user.out.OrganizationListQueryOut">
-        select o.organization_id   organizationId,
-               o.organization_name organizationName,
+        select o.organization_id organizationId,
+        o.organization_name organizationName,
 
-               case status
-                   when 1 then 1
-                   else (case
-                             when date_format(a.expiration_time, '%y%m%d') >=
-                                  date_format(now(), '%y%m%d') then 0
-                             else 1 end)
-                   end             state
+        case status
+        when 1 then 1
+        else (case
+        when date_format(a.expiration_time, '%y%m%d') >=
+        date_format(now(), '%y%m%d') then 0
+        else 1 end)
+        end state
         from sys_organization o
-                 join sys_organization_authorization a
-                      on o.organization_id = a.organization_id
+        join sys_organization_authorization a
+        on o.organization_id = a.organization_id
         where o.del_flag = '0'
         <if test="organizationId !=null and organizationId != ''">
             and o.organization_id = #{organizationId}
@@ -284,26 +297,25 @@
     </select>
 
     <select id="selectOrganization" parameterType="java.lang.Long" resultMap="SysUserResult">
-        select
-        user_id,
-        organization_id
+        select user_id,
+               organization_id
         from sys_user
         where organization_id = #{organizationId}
-        and del_flag='0'
+          and del_flag = '0'
     </select>
 
     <select id="querySpecialRoleListByAdmin" resultType="cn.staitech.system.api.domain.SpecialRole">
-        SELECT special_id specialId,'*:*:*'
+        SELECT special_id specialId, '*:*:*'
         FROM tb_special
     </select>
 
     <select id="querySpecialRoleListByUserId" resultType="cn.staitech.system.api.domain.SpecialRole">
-        select srm.role_id roleId,
-               srm.menu_id menuId,
+        select srm.role_id    roleId,
+               srm.menu_id    menuId,
                sm.perms,
-               sru.user_id userId,
+               sru.user_id    userId,
                sru.special_id specialId,
-               sr.role_name roleName
+               sr.role_name   roleName
         from tb_special_role_menu srm
                  left join tb_special_menu sm
                            on sm.menu_id = srm.menu_id

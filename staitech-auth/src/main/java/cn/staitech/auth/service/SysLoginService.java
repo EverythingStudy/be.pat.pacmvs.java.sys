@@ -330,7 +330,7 @@ public class SysLoginService {
 		 PublicKeyGetOut resp = new PublicKeyGetOut();
 		 //获得公钥私钥
 		 KeyPair keyPair = RSAUtils.generateKeyPair();
-		 String admin123 = RSAUtils.encryptByPublicKey("admin123", keyPair);
+		 String admin123 = RSAUtils.encryptByPublicKey("Admin123", keyPair);
 		 System.out.println(admin123);
 		 String publicKey = RSAUtils.getPublicKey(keyPair);
 		 String privateKey = RSAUtils.getPrivateKey(keyPair);
