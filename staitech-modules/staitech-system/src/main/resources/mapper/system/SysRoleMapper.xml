@@ -60,7 +60,7 @@
         </if>
         <!-- 数据范围过滤 -->
         ${createTimeParams.dataScope}
-        order by r.role_sort
+        order by r.create_time desc
     </select>
 
     <select id="selectRolePermissionByUserId" parameterType="java.lang.Long" resultMap="SysRoleResult">
