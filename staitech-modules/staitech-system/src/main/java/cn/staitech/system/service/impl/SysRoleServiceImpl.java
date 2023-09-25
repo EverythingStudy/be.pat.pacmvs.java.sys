@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.staitech.system.domain.vo.SysRoleQueryVO;
@@ -124,7 +125,14 @@ public class SysRoleServiceImpl implements ISysRoleService {
      */
     @Override
     public List<SysRole> optionselect() {
-        return roleMapper.selectRoleList(new SysRoleQueryVO());
+
+        List<SysRole> roles = roleMapper.selectRoleList(new SysRoleQueryVO());
+        Long userId=SecurityUtils.getUserId();
+        if(SysUser.isAdmin(userId)){
+            return roles;
+        }else{
+            return roles.stream().filter(r -> !r.isAdmin()).collect(Collectors.toList());
+        }
     }
 
     /**
