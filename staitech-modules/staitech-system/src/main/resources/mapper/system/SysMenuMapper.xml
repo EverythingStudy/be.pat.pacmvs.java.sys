@@ -44,6 +44,7 @@
                status,
                ifnull(perms, '') as perms,
                icon,
+               isFunctionalModules,
                create_time
         from sys_menu
     </sql>
