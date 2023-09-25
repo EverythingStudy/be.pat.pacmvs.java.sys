@@ -242,7 +242,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
         if (ObjectUtil.isEmpty(sysRoles)) {
             role.setRoleSort(SYSTEM);
         } else {
-            String roleSortLatest = sysRoles.get(sysRoles.size() - 1).getRoleSort();
+            String roleSortLatest = sysRoles.get(0).getRoleSort();
             role.setRoleSort(getSort(roleSortLatest));
         }
         role.setCreateBy(SecurityUtils.getUserId());

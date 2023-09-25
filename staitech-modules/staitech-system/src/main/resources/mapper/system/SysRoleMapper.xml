@@ -63,6 +63,11 @@
         order by r.create_time desc
     </select>
 
+    <select id="selectRoleCode" resultType="java.lang.String">
+        select role_sort from sys_role order by role_sort limit 1
+
+    </select>
+
     <select id="selectRolePermissionByUserId" parameterType="java.lang.Long" resultMap="SysRoleResult">
         <include refid="selectRoleVo"/>
         WHERE r.del_flag = '0' and ur.user_id = #{userId}
