@@ -48,10 +48,12 @@
     <!--           AND u.create_time &lt;= #{endTime}-->
     <select id="selectUserList" parameterType="cn.staitech.system.api.domain.SysUser" resultMap="SysUserResult">
         select
-        u.user_id, u.user_code, u.role_id, u.organization_id,o.organization_name, u.user_name, u.nick_name,
+        distinct u.user_id, u.user_code, u.organization_id,o.organization_name, u.user_name, u.nick_name,
         u.user_type, u.dept,u.email, u.phonenumber, u.sex, u.password, u.status, u.del_flag, u.login_status, u.login_ip,
         u.login_date,u.create_by, u.create_time, u.update_by, u.update_time
         from sys_user u
+        left join sys_user_role ur
+        on u.user_id = ur.user_id
         left join sys_organization o
         on u.organization_id=o.organization_id
         where u.del_flag = '0'
