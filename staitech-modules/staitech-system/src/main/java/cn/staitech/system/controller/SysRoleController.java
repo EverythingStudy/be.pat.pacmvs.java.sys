@@ -157,7 +157,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "获取角色选择框列表", notes = "YangLei")
-    @RequiresPermissions("system:role:query")
+   // @RequiresPermissions("system:role:query")
     @GetMapping("/optionselect")
     public R<List<SysRole>> optionselect() {
         return R.ok(roleService.optionselect(), OPERATE_SUCCEED);

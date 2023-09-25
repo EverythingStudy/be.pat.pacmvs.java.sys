@@ -131,7 +131,8 @@ public class SysRoleServiceImpl implements ISysRoleService {
         if(SysUser.isAdmin(userId)){
             return roles;
         }else{
-            return roles.stream().filter(r -> !r.isAdmin()).collect(Collectors.toList());
+            List<SysRole> resp = roles.stream().filter(r -> !r.isAdmin()).collect(Collectors.toList());
+            return resp;
         }
     }
 
