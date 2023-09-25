@@ -49,7 +49,7 @@ public class SysRoleController extends BaseController {
 
 
     @ApiOperation(value = "角色列表(不分页)", notes = "gjt", response = SysRole.class)
-    @RequiresPermissions("system:role:query")
+    //@RequiresPermissions("system:role:query")
     @GetMapping("/roleList")
     public R<List<SysRole>> list() {
         SysRoleQueryVO role = new SysRoleQueryVO();
@@ -64,7 +64,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "角色列表", notes = "YangLei", response = SysRole.class)
-    @RequiresPermissions("system:role:query")
+    //@RequiresPermissions("system:role:query")
     @PostMapping("/list")
     public R<PageMaster<SysRole>> list(@Validated @RequestBody SysRoleQueryVO role) {
         PageUtils.startPage(role.getPageNum(), role.getPageSize());
@@ -80,7 +80,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "新增角色", notes = "YangLei", response = SysRole.class)
-    @RequiresPermissions("system:role:add")
+   // @RequiresPermissions("system:role:add")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.INSERT)
     @PostMapping("/add")
     public R<Integer> add(@Validated @RequestBody SysRoleInsertVO role) {
@@ -102,7 +102,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "修改角色", notes = "YangLei", response = SysRole.class)
-    @RequiresPermissions("system:role:edit")
+   // @RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/edit")
     public R<Integer> edit(@Validated @RequestBody SysRoleUpdateVO role) {
@@ -130,7 +130,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "修改角色状态", notes = "YangLei", response = SysRole.class)
-    @RequiresPermissions("system:role:status")
+    //@RequiresPermissions("system:role:status")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/changeStatus")
     public R<Integer> changeStatus(@ApiParam(name = "roleId", value = "角色ID") @RequestParam("roleId") Long roleId) {
@@ -144,7 +144,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "删除角色", notes = "YangLei")
-    @RequiresPermissions("system:role:remove")
+    //@RequiresPermissions("system:role:remove")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/del/{roleId}")
     public R<Integer> remove(@ApiParam(name = "roleId", value = "角色ID") @PathVariable Long roleId) {
@@ -170,7 +170,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "根据角色ID获取详细信息", notes = "YangLei", response = SysRole.class)
-    @RequiresPermissions("system:role:query")
+    //@RequiresPermissions("system:role:query")
     @GetMapping(value = "/{roleId}")
     public R<SysRole> getInfo(@PathVariable Long roleId) {
         roleService.checkRoleDataScope(roleId);
@@ -186,7 +186,7 @@ public class SysRoleController extends BaseController {
     @ApiIgnore
     @ApiOperation(value = "角色导出Excel", response = SysRole.class)
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.EXPORT)
-    @RequiresPermissions("system:role:export")
+    //@RequiresPermissions("system:role:export")
     @PostMapping("/export")
     public void export(HttpServletResponse response, SysRoleQueryVO role) {
         List<SysRole> list = roleService.selectRoleList(role);
@@ -202,7 +202,7 @@ public class SysRoleController extends BaseController {
      */
     @ApiIgnore
     @ApiOperation(value = "修改保存数据权限", response = SysRole.class)
-    @RequiresPermissions("system:role:edit")
+    //@RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/dataScope")
     public AjaxResult dataScope(@RequestBody SysRole role) {
@@ -219,7 +219,7 @@ public class SysRoleController extends BaseController {
      */
     @ApiIgnore
     @ApiOperation(value = "查询已分配用户角色列表", response = SysUser.class)
-    @RequiresPermissions("system:role:list")
+   // @RequiresPermissions("system:role:list")
     @GetMapping("/authUser/allocatedList")
     public TableDataInfo allocatedList(SysUser user) {
         startPage();
@@ -235,7 +235,7 @@ public class SysRoleController extends BaseController {
      */
     @ApiIgnore
     @ApiOperation(value = "查询未分配用户角色列表", response = SysUser.class)
-    @RequiresPermissions("system:role:list")
+   // @RequiresPermissions("system:role:list")
     @GetMapping("/authUser/unallocatedList")
     public TableDataInfo unallocatedList(SysUser user) {
         startPage();
@@ -251,7 +251,7 @@ public class SysRoleController extends BaseController {
      */
     @ApiIgnore
     @ApiOperation(value = "取消授权用户")
-    @RequiresPermissions("system:role:edit")
+   // @RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.GRANT)
     @PutMapping("/authUser/cancel")
     public AjaxResult cancelAuthUser(@RequestBody SysUserRole userRole) {
@@ -267,7 +267,7 @@ public class SysRoleController extends BaseController {
      */
     @ApiIgnore
     @ApiOperation(value = "批量选择用户授权")
-    @RequiresPermissions("system:role:edit")
+   // @RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.GRANT)
     @PutMapping("/authUser/cancelAll")
     public AjaxResult cancelAuthUserAll(Long roleId, Long[] userIds) {
@@ -283,7 +283,7 @@ public class SysRoleController extends BaseController {
      */
     @ApiIgnore
     @ApiOperation(value = "批量选择用户授权")
-    @RequiresPermissions("system:role:edit")
+    //@RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.GRANT)
     @PutMapping("/authUser/selectAll")
     public AjaxResult selectAuthUserAll(Long roleId, Long[] userIds) {
