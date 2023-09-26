@@ -64,7 +64,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "角色列表", notes = "YangLei", response = SysRole.class)
-    //@RequiresPermissions("system:role:query")
+    @RequiresPermissions("system:role:query")
     @PostMapping("/list")
     public R<PageMaster<SysRole>> list(@Validated @RequestBody SysRoleQueryVO role) {
         PageUtils.startPage(role.getPageNum(), role.getPageSize());
@@ -80,7 +80,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "新增角色", notes = "YangLei", response = SysRole.class)
-   // @RequiresPermissions("system:role:add")
+    @RequiresPermissions("system:role:add")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.INSERT)
     @PostMapping("/add")
     public R<Integer> add(@Validated @RequestBody SysRoleInsertVO role) {
@@ -102,7 +102,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "修改角色", notes = "YangLei", response = SysRole.class)
-   // @RequiresPermissions("system:role:edit")
+    @RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/edit")
     public R<Integer> edit(@Validated @RequestBody SysRoleUpdateVO role) {
@@ -130,7 +130,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "修改角色状态", notes = "YangLei", response = SysRole.class)
-    //@RequiresPermissions("system:role:status")
+    @RequiresPermissions("system:role:status")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/changeStatus")
     public R<Integer> changeStatus(@ApiParam(name = "roleId", value = "角色ID") @RequestParam("roleId") Long roleId) {
@@ -144,7 +144,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "删除角色", notes = "YangLei")
-    //@RequiresPermissions("system:role:remove")
+    @RequiresPermissions("system:role:remove")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/del/{roleId}")
     public R<Integer> remove(@ApiParam(name = "roleId", value = "角色ID") @PathVariable Long roleId) {
@@ -170,7 +170,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "根据角色ID获取详细信息", notes = "YangLei", response = SysRole.class)
-    //@RequiresPermissions("system:role:query")
+    @RequiresPermissions("system:role:query")
     @GetMapping(value = "/{roleId}")
     public R<SysRole> getInfo(@PathVariable Long roleId) {
         roleService.checkRoleDataScope(roleId);

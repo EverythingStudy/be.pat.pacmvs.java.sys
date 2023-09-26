@@ -63,7 +63,7 @@ public class SysUserController extends BaseController {
      * @return 用户列表
      */
     @ApiOperation(value = "用户列表接口-分页")
-    // @RequiresPermissions("system:user:query")
+    @RequiresPermissions("system:user:query")
     @PostMapping("/list")
     public R<PageResponse<SysUser>> list(@RequestBody @Validated UserListQeuryIn req) {
         PageResponse<SysUser> resp = userService.selectUserListExt(req);
@@ -178,7 +178,7 @@ public class SysUserController extends BaseController {
     @DeleteMapping("/{userIds}")
     public R remove(@PathVariable Long[] userIds) {
         if (ArrayUtils.contains(userIds, SecurityUtils.getUserId())) {
-            return R.fail("当前用户不能删除");
+            return R.fail("当前用户处于启用状态，禁止删除");
         }
         return R.ok(userService.deleteUserByIds(userIds));
     }
@@ -189,7 +189,7 @@ public class SysUserController extends BaseController {
      */
     @ApiOperationSupport(author = "wudi")
     @ApiOperation(value = "重置密码(修改账号密码状态)")
-    //@RequiresPermissions("system:user:edit")
+    @RequiresPermissions("system:user:resetpwd")
     @Log(title = "重置密码", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping("/resetPwd")
     public R resetPwd(@RequestBody ResetPwdIn req) {

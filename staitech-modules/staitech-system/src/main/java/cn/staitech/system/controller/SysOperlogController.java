@@ -42,7 +42,7 @@ public class SysOperlogController extends BaseController
     @Autowired
     private ILogService logService;
 
-    @RequiresPermissions("system:log:operationlist")
+    @RequiresPermissions("system:log:operation")
     @PostMapping("/queryOperLogByPage/es/v01")
     public TableDataInfo queryOperLogByPage(@RequestBody Map params)throws Exception
     {
