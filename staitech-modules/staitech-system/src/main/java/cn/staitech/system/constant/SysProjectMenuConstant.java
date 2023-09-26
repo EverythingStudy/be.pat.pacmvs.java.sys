@@ -12,7 +12,7 @@ public class SysProjectMenuConstant {
     
     public static final String OPERATE_ERROR = "操作失败";
 
-    public static final String INITIAL_PASSWORD = "Root123";
+    public static final String INITIAL_PASSWORD = "St123456";
 
     public static final String FIRST_LOGIN = "0";
 
