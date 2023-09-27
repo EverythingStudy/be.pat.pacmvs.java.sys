@@ -82,8 +82,9 @@
     <select id="selectName" parameterType="cn.staitech.system.domain.SysOrganization" resultMap="SysOrganizationResult">
         <include refid="selectBy"/>
         <where>
+            del_flag = '0'
             <if test="organizationName != null and organizationName != ''">
-                organization_name = #{organizationName}
+                and organization_name = #{organizationName}
             </if>
             <if test="organizationId != null and organizationId != ''">
                 AND organization_id != #{organizationId}
