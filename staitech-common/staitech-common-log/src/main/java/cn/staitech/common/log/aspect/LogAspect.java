@@ -9,9 +9,11 @@ import cn.staitech.common.log.annotation.Log;
 import cn.staitech.common.log.enums.BusinessStatus;
 import cn.staitech.common.log.service.AsyncLogService;
 
+import cn.staitech.common.security.auth.AuthUtil;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.api.domain.SysOperLog;
 import cn.staitech.system.api.domain.document.SysOperLogDoc;
+import cn.staitech.system.api.model.LoginUser;
 import com.alibaba.fastjson2.JSON;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.AfterReturning;
@@ -85,8 +87,9 @@ public class LogAspect
             String ip = IpUtils.getIpAddr(ServletUtils.getRequest());
             operLog.setOperIp(ip);
             operLog.setOperUrl(ServletUtils.getRequest().getRequestURI());
-            String username = SecurityUtils.getUsername();
-            Long userId = SecurityUtils.getUserId();
+            LoginUser loginUser = SecurityUtils.getLoginUser();
+            String username = loginUser.getUsername();
+            Long userId = loginUser.getUserid();
             if (StringUtils.isNotBlank(username))
             {
                 operLog.setOperName(username);
