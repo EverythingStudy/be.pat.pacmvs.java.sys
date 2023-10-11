@@ -125,7 +125,7 @@ public class SysMenuController extends BaseController {
         hashMap.setCheckedKeys(menuService.selectMenuListByRoleId(roleId));
 
         hashMap.setMenus(menuService.buildMenuTreeSelect(menus));
-        List<SysMenu> collect = menuService.selectMenuTree(userId).stream().filter(menu -> menu.getIsFunctionalModules().equals("0")).collect(Collectors.toList());
+        List<SysMenu> collect = menuService.selectMenuTree(1L).stream().filter(menu -> menu.getIsFunctionalModules().equals("0")).collect(Collectors.toList());
         hashMap.setSysMenuList(collect);
         return R.ok(hashMap);
     }

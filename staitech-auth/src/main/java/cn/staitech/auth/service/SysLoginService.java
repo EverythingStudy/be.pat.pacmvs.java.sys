@@ -28,13 +28,9 @@ import cn.staitech.system.api.RemoteUserService;
 import cn.staitech.system.api.domain.SysLogininfor;
 import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.api.model.LoginUser;
-//import cn.staitech.system.api.model.OrganizationAuthorization;
-
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.security.KeyPair;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Objects;
 
