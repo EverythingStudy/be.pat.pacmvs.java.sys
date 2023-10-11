@@ -72,4 +72,6 @@ public class LoginUser implements Serializable {
     private List<SpecialRole> specialRoleList;
 
     private List<SpecialRole> specialRoleList2;
+
+    private String language;
 }

@@ -20,6 +20,9 @@ public class LoginBody
      */
     private String password;
 
+    @ApiModelProperty(value="中英文标识")
+    private String language;
+
     public String getUsername()
     {
         return username;
@@ -38,5 +41,13 @@ public class LoginBody
     public void setPassword(String password)
     {
         this.password = password;
+    }
+
+    public String getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(String language) {
+        this.language = language;
     }
 }
