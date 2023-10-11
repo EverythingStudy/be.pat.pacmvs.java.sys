@@ -89,7 +89,7 @@ public class LogAspect
             operLog.setOperUrl(ServletUtils.getRequest().getRequestURI());
             LoginUser loginUser = SecurityUtils.getLoginUser();
             String username = loginUser.getUsername();
-            Long userId = loginUser.getUserid();
+            Long userId = loginUser.getSysUser().getUserId();
             if (StringUtils.isNotBlank(username))
             {
                 operLog.setOperName(username);
