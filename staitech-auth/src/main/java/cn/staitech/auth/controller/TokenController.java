@@ -55,6 +55,7 @@ public class TokenController {
     public R<LoginOut> login(@RequestBody LoginBody form) {
         // 用户登录
         LoginUser userInfo = sysLoginService.login(form.getUsername(), form.getPassword());
+        userInfo.setLanguage(form.getLanguage());
         // 获取登录token
         LoginOut resp = new LoginOut();
         Map<String, Object> token = tokenService.createToken(userInfo);
