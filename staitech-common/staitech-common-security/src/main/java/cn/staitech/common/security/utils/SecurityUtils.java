@@ -21,7 +21,9 @@ public class SecurityUtils
      */
     public static Long getUserId()
     {
-        return SecurityContextHolder.getUserId();
+        return SecurityContextHolder.getUserId()==0? getLoginUser().getUserid():SecurityContextHolder.getUserId();
+
+       // return SecurityContextHolder.getUserId();
     }
 
     /**
@@ -29,7 +31,9 @@ public class SecurityUtils
      */
     public static String getUsername()
     {
-        return SecurityContextHolder.getUserName();
+        return StringUtils.isEmpty(SecurityContextHolder.getUserName())? getLoginUser().getUsername():SecurityContextHolder.getUserName();
+
+        //return SecurityContextHolder.getUserName();
     }
 
     /**
