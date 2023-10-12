@@ -27,4 +27,10 @@ public class SysTimeController {
     public R<Date> now() {
         return R.ok(new Date());
     }
+
+    @ApiOperation(value = "服务器系统时间戳")
+    @GetMapping("/timeStamp")
+    public R<Long> timeStamp() {
+        return R.ok(System.currentTimeMillis());
+    }
 }
