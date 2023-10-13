@@ -17,4 +17,11 @@ public interface RemoteLabelService {
 
     @PostMapping(value = "/get_label",consumes= MediaType.APPLICATION_JSON_VALUE)
     JSONObject getLabel(JSONObject labelEntity);
+
+    @PostMapping(value = "/Standard",consumes= MediaType.APPLICATION_JSON_VALUE)
+    JSONObject Standard(JSONObject labelEntity);
+
+    @PostMapping(value = "/marking",consumes= MediaType.APPLICATION_JSON_VALUE)
+    JSONObject marking(JSONObject labelEntity);
+
 }
