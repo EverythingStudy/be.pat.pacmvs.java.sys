@@ -30,7 +30,6 @@ public class ForwardController {
     @PostMapping("/label")
     public JSONObject getLabel(@RequestBody JSONObject req) throws Exception {
         log.info("标注点接口开始：");
-        //req.setUser(SecurityUtils.getUsername());
         req.put("user",SecurityUtils.getUsername());
         try {
             JSONObject s = remoteLabelService.getLabel(req);

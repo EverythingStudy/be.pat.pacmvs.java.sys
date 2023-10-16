@@ -135,6 +135,14 @@ docker启动rabbitmq
 
 docker pull 192.168.52.112/library/rabbitmq:3-managemen
  
- 
+
 docker run -d --hostname localhost --name rabbitmq -p 15672:15672 -p 5672:5672  192.168.52.112/library/rabbitmq:3-management
+
+docker run -d --hostname rabbit --name rabbit -p 15672:15672 -p 5672:5672 
+
+
+docker run -d --hostname localhost --name rabbitmq -p 15672:15672 -p 5672:5672  rabbitmq:latest
+
+rabbitmq-plugins enable rabbitmq_management
+
 ```

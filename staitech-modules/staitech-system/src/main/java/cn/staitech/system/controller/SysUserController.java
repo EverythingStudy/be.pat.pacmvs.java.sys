@@ -52,10 +52,6 @@ public class SysUserController extends BaseController {
     @Resource
     private SysOrganizationService organizationService;
 
-    @Resource
-    private ISysRoleService iSysRoleService;
-
-
     /**
      * 获取用户列表
      *
