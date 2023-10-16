@@ -1,6 +1,5 @@
 package cn.staitech.system.enums;
 
-import lombok.Data;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -8,10 +7,8 @@ import org.apache.commons.lang3.StringUtils;
  * @data 2023/5/24 9:17
  */
 public enum OrganizationEnum {
-    del_flag_0(0L, "存在"),
-    del_flag_2(2L, "删除");
-
-
+    DEL_FLAG_0(0L, "存在"),
+    DEL_FLAG_2(2L, "删除");
 
 
     private Long value;

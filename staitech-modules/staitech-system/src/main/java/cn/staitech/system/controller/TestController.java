@@ -18,7 +18,6 @@ public class TestController {
     public String sendMsg() {
         SecurityUtils.getLoginUser().getLanguage();
         return "测试Jenkins构建是否更新";
-
     }
 
 }

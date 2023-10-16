@@ -115,6 +115,6 @@ public class SysConfigController extends BaseController {
     @DeleteMapping("/refreshCache")
     public AjaxResult refreshCache() {
         configService.resetConfigCache();
-        return AjaxResult.success();
+        return AjaxResult.success(MessageSource.M("OPERATE_SUCCEED"));
     }
 }

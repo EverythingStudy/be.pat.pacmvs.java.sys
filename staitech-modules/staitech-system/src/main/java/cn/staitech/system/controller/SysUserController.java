@@ -9,7 +9,7 @@ import cn.staitech.common.log.enums.BusinessType;
 import cn.staitech.common.security.annotation.InnerAuth;
 import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.common.security.utils.SecurityUtils;
-import cn.staitech.system.api.domain.*;
+import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.api.model.LoginUser;
 import cn.staitech.system.domain.SysOrganizationAuthorization;
 import cn.staitech.system.domain.user.in.*;
@@ -17,7 +17,10 @@ import cn.staitech.system.domain.user.out.OrganizationListQueryOut;
 import cn.staitech.system.domain.user.out.UserQeuryOut;
 import cn.staitech.system.domain.user.out.data.UserInfoGetOut;
 import cn.staitech.system.domain.vo.organization.OrganizationSelectResVo;
-import cn.staitech.system.service.*;
+import cn.staitech.system.service.ISysPermissionService;
+import cn.staitech.system.service.ISysUserService;
+import cn.staitech.system.service.SysOrganizationService;
+import cn.staitech.system.utils.MessageSource;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiOperationSupport;
@@ -78,7 +81,7 @@ public class SysUserController extends BaseController {
     public R<LoginUser> info(@PathVariable("username") String username) {
         SysUser sysUser = userService.selectUserByUserNameExt(username);
         if (StringUtils.isNull(sysUser)) {
-            return R.fail("用户不存在");
+            return R.fail(MessageSource.M("NO_USER"));
         }
         // 角色集合
         Set<String> roles = permissionService.getRolePermission(sysUser.getUserId());
@@ -148,10 +151,7 @@ public class SysUserController extends BaseController {
     @Log(title = "新增", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.INSERT)
     @PostMapping
     public R add(@Validated @RequestBody UserAddIn user) throws Exception {
-
         return userService.insertUserExt(user);
-
-
     }
 
     /**
@@ -174,7 +174,7 @@ public class SysUserController extends BaseController {
     @DeleteMapping("/{userIds}")
     public R remove(@PathVariable Long[] userIds) {
         if (ArrayUtils.contains(userIds, SecurityUtils.getUserId())) {
-            return R.fail("当前用户处于启用状态，禁止删除");
+            return R.fail(MessageSource.M("USER_DELETE_ERROR"));
         }
         return R.ok(userService.deleteUserByIds(userIds));
     }
@@ -192,7 +192,6 @@ public class SysUserController extends BaseController {
         try {
             return userService.resetPwd(req.getUserId());
         } catch (Exception e) {
-            log.info("重置密码失败：" + e.toString());
             return R.fail();
         }
     }
@@ -205,7 +204,6 @@ public class SysUserController extends BaseController {
     @Log(title = "状态修改", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping("/changeStatus")
     public R changeStatus(@RequestBody ChangeStatusIn req) {
-
         return R.ok(userService.updateUserStatusExt(req));
     }
 

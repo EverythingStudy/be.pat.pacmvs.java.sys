@@ -105,7 +105,7 @@ public class SysDictTypeController extends BaseController {
     @DeleteMapping("/refreshCache")
     public AjaxResult refreshCache() {
         dictTypeService.resetDictCache();
-        return AjaxResult.success();
+        return AjaxResult.success(MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**

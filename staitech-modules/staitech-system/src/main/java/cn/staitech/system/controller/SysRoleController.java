@@ -89,10 +89,10 @@ public class SysRoleController extends BaseController {
         SysRole sysRole = new SysRole();
         BeanUtils.copyProperties(role, sysRole);
         if (!roleService.checkRoleNameUnique(sysRole)) {
-            throw new ServiceException("当前角色已存在");
+            throw new ServiceException(MessageSource.M("SYS_ROLE_HAD"));
         }
         if (!roleService.checkRoleKeyUnique(sysRole)) {
-            throw new ServiceException("当前权限标识已存在");
+            throw new ServiceException(MessageSource.M("SYS_ROLE_CODE_HAD"));
         }
         return R.ok(roleService.insertRole(sysRole), MessageSource.M("OPERATE_SUCCEED"));
     }
@@ -108,19 +108,17 @@ public class SysRoleController extends BaseController {
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/edit")
     public R<Integer> edit(@Validated @RequestBody SysRoleUpdateVO role) {
-//        roleService.checkRoleAllowed(role);
-//        roleService.checkRoleDataScope(role.getRoleId());
         SysRole sysRole = new SysRole();
         BeanUtils.copyProperties(role, sysRole);
         SysRole roleById = roleService.selectRoleById(sysRole.getRoleId());
         if (ObjectUtil.isNull(roleById)) {
-            throw new ServiceException("修改角色'" + role.getRoleName() + "'失败，数据不存在");
+            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("ERROR_NO_DATA")));
         }
         if (!roleService.checkRoleNameUnique(sysRole)) {
-            throw new ServiceException("修改角色'" + role.getRoleName() + "'失败，角色名称已存在");
+            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_HAD")));
         }
         if (!roleService.checkRoleKeyUnique(sysRole)) {
-            throw new ServiceException("修改角色'" + role.getRoleName() + "'失败，角色权限已存在");
+            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_CODE_HAD")));
         }
         return R.ok(roleService.updateRole(sysRole), MessageSource.M("OPERATE_SUCCEED"));
     }
@@ -193,7 +191,7 @@ public class SysRoleController extends BaseController {
     public void export(HttpServletResponse response, SysRoleQueryVO role) {
         List<SysRole> list = roleService.selectRoleList(role);
         ExcelUtil<SysRole> util = new ExcelUtil<SysRole>(SysRole.class);
-        util.exportExcel(response, list, "角色数据");
+        util.exportExcel(response, list, MessageSource.M("SYS_ROLE_DATA"));
     }
 
     /**

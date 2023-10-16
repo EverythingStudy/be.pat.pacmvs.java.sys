@@ -76,7 +76,7 @@ public class SysLogininforController extends BaseController {
     @DeleteMapping("/clean")
     public AjaxResult clean() {
         logininforService.cleanLogininfor();
-        return AjaxResult.success();
+        return AjaxResult.success(MessageSource.M("OPERATE_SUCCEED"));
     }
 
     @ApiOperation(value = "登录日志-添加", response = SysLogininfor.class)

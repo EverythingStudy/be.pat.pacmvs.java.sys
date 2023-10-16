@@ -67,10 +67,10 @@ public class SysProfileController extends BaseController {
         user.setUserName(sysUser.getUserName());
         if (StringUtils.isNotEmpty(user.getPhonenumber())
                 && UserConstants.NOT_UNIQUE.equals(userService.checkPhoneUnique(user))) {
-            return AjaxResult.error(MessageSource.M("UPDATE_USER").concat(user.getUserName()).concat(MessageSource.M("ADD_UPDATE_USER_ERROR_HAD_PHONE")));
+            return AjaxResult.error(MessageSource.M("UPDATE_USER").concat("'").concat(user.getUserName()).concat("'").concat(MessageSource.M("ADD_USER_ERROR_PHONE_HAD")));
         } else if (StringUtils.isNotEmpty(user.getEmail())
                 && UserConstants.NOT_UNIQUE.equals(userService.checkEmailUnique(user))) {
-            return AjaxResult.error(MessageSource.M("UPDATE_USER").concat(user.getUserName()).concat(MessageSource.M("ADD_UPDATE_USER_ERROR_HAD_EMAIL")));
+            return AjaxResult.error(MessageSource.M("UPDATE_USER").concat("'").concat(user.getUserName()).concat("'").concat(MessageSource.M("ADD_UPDATE_USER_ERROR_HAD_EMAIL")));
         }
         user.setUserId(sysUser.getUserId());
         user.setPassword(null);
@@ -81,7 +81,7 @@ public class SysProfileController extends BaseController {
             loginUser.getSysUser().setEmail(user.getEmail());
             loginUser.getSysUser().setSex(user.getSex());
             tokenService.setLoginUser(loginUser);
-            return AjaxResult.success();
+            return AjaxResult.success(MessageSource.M("OPERATE_SUCCEED"));
         }
         return AjaxResult.error(MessageSource.M("ADD_UPDATE_USER_ERROR"));
     }
@@ -106,9 +106,9 @@ public class SysProfileController extends BaseController {
             LoginUser loginUser = SecurityUtils.getLoginUser();
             loginUser.getSysUser().setPassword(SecurityUtils.encryptPassword(newPassword));
             tokenService.setLoginUser(loginUser);
-            return AjaxResult.success();
+            return AjaxResult.success(MessageSource.M("OPERATE_SUCCEED"));
         }
-        return AjaxResult.error("修改密码异常，请联系管理员");
+        return AjaxResult.error(MessageSource.M("ADD_UPDATE_PASSWORD_ERROR"));
     }
 
     /**
@@ -121,11 +121,11 @@ public class SysProfileController extends BaseController {
             LoginUser loginUser = SecurityUtils.getLoginUser();
             String extension = FileTypeUtils.getExtension(file);
             if (!StringUtils.equalsAnyIgnoreCase(extension, MimeTypeUtils.IMAGE_EXTENSION)) {
-                return AjaxResult.error("文件格式不正确，请上传" + Arrays.toString(MimeTypeUtils.IMAGE_EXTENSION) + "格式");
+                return AjaxResult.error(MessageSource.M("FILE_FORMAT_ERROR").concat(Arrays.toString(MimeTypeUtils.IMAGE_EXTENSION)).concat(MessageSource.M("FILE_FORMAT")));
             }
             R<SysFile> fileResult = remoteFileService.upload(file);
             if (StringUtils.isNull(fileResult) || StringUtils.isNull(fileResult.getData())) {
-                return AjaxResult.error("文件服务异常，请联系管理员");
+                return AjaxResult.error(MessageSource.M("FILE_SERVICE_BAD"));
             }
             String url = fileResult.getData().getUrl();
             if (userService.updateUserAvatar(loginUser.getUsername(), url)) {
@@ -137,6 +137,6 @@ public class SysProfileController extends BaseController {
                 return ajax;
             }
         }
-        return AjaxResult.error("上传图片异常，请联系管理员");
+        return AjaxResult.error(MessageSource.M("FILE_SERVICE_ERROR"));
     }
 }

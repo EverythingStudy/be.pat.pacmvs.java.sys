@@ -66,7 +66,7 @@ public class SysOperlogController extends BaseController {
     @DeleteMapping("/clean")
     public AjaxResult clean() {
         operLogService.cleanOperLog();
-        return AjaxResult.success();
+        return AjaxResult.success(MessageSource.M("OPERATE_SUCCEED"));
     }
 
     @InnerAuth
