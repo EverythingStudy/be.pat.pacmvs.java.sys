@@ -160,6 +160,9 @@ public class SysRole implements Serializable {
     @Size(min = 0, max = 50, message = "角色描述长度过长")
     private String remark;
 
+    @ApiModelProperty(value = "角色名称英文")
+    private String roleNameEn;
+
     public SysRole(Long roleId) {
         this.roleId = roleId;
     }
