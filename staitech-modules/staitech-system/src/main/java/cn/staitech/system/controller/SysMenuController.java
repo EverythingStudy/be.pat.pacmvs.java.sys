@@ -128,7 +128,7 @@ public class SysMenuController extends BaseController {
     // @Log(title = "系统管理", menu = "系统管理", subMenu = "菜单管理", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@Validated @RequestBody SysMenu menu) {
-        if (UserConstants.NOT_UNIQUE.equals(menuService.checkMenuNameUnique(menu))) {
+        if (UserConstants.NOT_UNIQUE.equals(menuService.checkMenuNameUnique(menu))||UserConstants.NOT_UNIQUE.equals(menuService.checkMenuNameUnique(menu))) {
             return AjaxResult.error(MessageSource.M("ADD_MENU").concat(menu.getMenuName()).concat(MessageSource.M("ADD_UPDATE_MENU_ERROR")));
         } else if (UserConstants.YES_FRAME.equals(menu.getIsFrame()) && !StringUtils.ishttp(menu.getPath())) {
             return AjaxResult.error(MessageSource.M("ADD_MENU").concat(menu.getMenuName()).concat(MessageSource.M("ADD_UPDATE_MENU_ERROR_HTTPS")));
