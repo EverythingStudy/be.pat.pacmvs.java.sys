@@ -85,8 +85,19 @@ public class SysMenu extends BaseEntity
     @ApiModelProperty(value = "功能模块标识 0:是功能模块；1：不是功能模块")
     private String isFunctionalModules;
 
+    @ApiModelProperty(value = "路由名字（英文）")
+    private String menuNameEn;
+
     /** 子菜单 */
     private List<SysMenu> children = new ArrayList<SysMenu>();
+
+    public String getMenuNameEn() {
+        return menuNameEn;
+    }
+
+    public void setMenuNameEn(String menuNameEn) {
+        this.menuNameEn = menuNameEn;
+    }
 
     public Long getMenuId()
     {

@@ -26,7 +26,7 @@
         <result property="updateBy" column="update_by"/>
         <result property="remark" column="remark"/>
         <result property="isFunctionalModules" column="is_functional_modules"/>
-
+        <result property="menuNameEn" column="menu_name_en"/>
     </resultMap>
 
     <sql id="selectMenuVo">
@@ -271,6 +271,7 @@
         select distinct m.menu_id,
                         m.parent_id,
                         m.menu_name,
+                        m.menu_name_en,
                         m.path,
                         m.component,
                         m.`query`,
@@ -294,6 +295,7 @@
         SELECT DISTINCT m.menu_id,
                         m.parent_id,
                         m.menu_name,
+                        m.menu_name_en,
                         m.path,
                         m.component,
                         m.`query`,
