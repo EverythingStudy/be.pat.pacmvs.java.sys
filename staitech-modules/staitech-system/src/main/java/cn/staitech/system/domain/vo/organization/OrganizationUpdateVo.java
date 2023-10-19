@@ -13,7 +13,7 @@ import javax.validation.constraints.Pattern;
 @Data
 public class OrganizationUpdateVo extends OrganizationInsertVo {
 
-    @NotNull(message = "机构id不可为空!")
+    @NotNull(message = "{OrganizationUpdateStatusVo.organizationId.notNull}")
     @ApiModelProperty(value = "机构id", required = true)
     private Long organizationId;
 

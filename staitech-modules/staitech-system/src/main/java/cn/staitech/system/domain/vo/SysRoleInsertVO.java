@@ -30,8 +30,8 @@ public class SysRoleInsertVO implements Serializable {
      */
     @ApiModelProperty(value = "角色名称(必填，只允许输入汉字，限制15个字)", required = true)
     @Excel(name = "角色名称")
-    @NotBlank(message = "角色名称不能为空")
-    @Size(min = 0, max = 15, message = "角色名称长度不能超过15个汉字")
+    @NotBlank(message = "{SysRoleInsertVO.roleName.notNull}")
+    @Size(min = 0, max = 15, message = "{SysRoleInsertVO.roleName.length}")
     private String roleName;
 
     /**
@@ -39,8 +39,8 @@ public class SysRoleInsertVO implements Serializable {
      */
     @ApiModelProperty(value = "权限标识(必填，只允许输入字母和数字)", required = true)
     @Excel(name = "权限标识")
-    @NotBlank(message = "权限标识不能为空")
-    @Size(min = 0, max = 100, message = "权限标识长度不能超过100个字符")
+    @NotBlank(message = "{SysRoleInsertVO.roleKey.notNull}")
+    @Size(min = 0, max = 100, message = "{SysRoleInsertVO.roleKey.length}")
     private String roleKey;
 
     @ApiModelProperty(value = "系统管理级别：1：是0：否")
@@ -56,6 +56,6 @@ public class SysRoleInsertVO implements Serializable {
      * 角色描述
      */
     @ApiModelProperty(value = "角色描述")
-    @Size(min = 0, max = 50, message = "角色描述长度过长")
+    @Size(min = 0, max = 50, message = "{SysRoleInsertVO.remark.length}")
     private String remark;
 }
