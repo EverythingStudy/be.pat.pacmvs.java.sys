@@ -111,4 +111,5 @@ public class SysConfig extends BaseEntity
             .append("remark", getRemark())
             .toString();
     }
+
 }
