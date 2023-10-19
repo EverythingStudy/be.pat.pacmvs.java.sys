@@ -166,6 +166,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
             router.setMenuId(menu.getMenuId());
             router.setPerms(menu.getPerms());
             router.setMenuName(menu.getMenuName());
+            router.setMenuNameEn(menu.getMenuNameEn());
             List<SysMenu> cMenus = menu.getChildren();
             if (!cMenus.isEmpty() && cMenus.size() > 0 && UserConstants.TYPE_DIR.equals(menu.getMenuType())) {
                 router.setAlwaysShow(true);
@@ -173,6 +174,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
                 router.setChildren(buildMenus(cMenus));
                 router.setMenuId(menu.getMenuId());
                 router.setMenuName(menu.getMenuName());
+                router.setMenuNameEn(menu.getMenuNameEn());
                 router.setPerms(menu.getPerms());
             } else if (isMenuFrame(menu)) {
                 router.setMeta(null);
