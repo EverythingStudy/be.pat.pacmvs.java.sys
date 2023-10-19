@@ -7,6 +7,7 @@ import cn.staitech.common.core.web.controller.BaseController;
 import cn.staitech.common.log.annotation.Log;
 import cn.staitech.common.log.enums.BusinessType;
 import cn.staitech.common.security.annotation.InnerAuth;
+import cn.staitech.common.security.annotation.Logical;
 import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.api.domain.SysUser;
@@ -62,7 +63,7 @@ public class SysUserController extends BaseController {
      * @return 用户列表
      */
     @ApiOperation(value = "用户列表接口-分页")
-    @RequiresPermissions("system:user:query")
+    @RequiresPermissions(value = {"system:user:query", "projectConfig:users:list"}, logical = Logical.OR)
     @PostMapping("/list")
     public R<PageResponse<SysUser>> list(@RequestBody @Validated UserListQeuryIn req) {
         PageResponse<SysUser> resp = userService.selectUserListExt(req);
