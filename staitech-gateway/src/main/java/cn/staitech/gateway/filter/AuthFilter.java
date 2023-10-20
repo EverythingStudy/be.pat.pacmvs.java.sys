@@ -65,28 +65,28 @@ public class AuthFilter implements GlobalFilter, Ordered {
         // 如果前端设置了令牌前缀，则裁剪掉前缀
         token = getNoPrefixToken(token);
         if (token == null) {
-            return unauthorizedResponse(exchange, "令牌前缀不正确");
+            return unauthorizedResponse(exchange, MessageSource.M("INCORRECT_TOKEN_PREFIX",language));
         }
 
         Claims claims = null;
         try {
             claims = JwtUtils.parseToken(token);
         } catch (Exception e) {
-            return unauthorizedResponse(exchange, "token不能正确解析:" + e.getMessage());
+            return unauthorizedResponse(exchange, MessageSource.M("TOKEN_CANNOT_BE_PARSED_CORRECTLY",language) + e.getMessage());
         }
 
         if (claims == null) {
-            return unauthorizedResponse(exchange, "令牌已过期或验证不正确！");
+            return unauthorizedResponse(exchange, MessageSource.M("TOKEN_HAS_EXPIRED_OR_VERIFICATION_IS_INCORRECT",language));
         }
         String userkey = JwtUtils.getUserKey(claims);
         boolean islogin = redisService.hasKey(getTokenKey(userkey));
         if (!islogin) {
-            return unauthorizedResponse(exchange, "登录状态已过期");
+            return unauthorizedResponse(exchange, MessageSource.M("LOGIN_STATUS_HAS_EXPIRED",language));
         }
         String userid = JwtUtils.getUserId(claims);
         String username = JwtUtils.getUserName(claims);
         if (StringUtils.isEmpty(userid) || StringUtils.isEmpty(username)) {
-            return unauthorizedResponse(exchange, "令牌验证失败");
+            return unauthorizedResponse(exchange, MessageSource.M("TOKEN_VERIFICATION_FAILED",language));
         }
 
         // 设置用户信息到请求
