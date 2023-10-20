@@ -74,6 +74,4 @@ public class SysProjectRoleServiceImpl implements ISysProjectRoleService
     public List<SysProjectRole> selectByProjectId(Long projectId){
         return projectRoleMapper.selectByProjectId(projectId);
     }
-
-
 }

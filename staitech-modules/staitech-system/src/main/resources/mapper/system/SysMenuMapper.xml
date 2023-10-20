@@ -26,12 +26,13 @@
         <result property="updateBy" column="update_by"/>
         <result property="remark" column="remark"/>
         <result property="isFunctionalModules" column="is_functional_modules"/>
-
+        <result property="menuNameEn" column="menu_name_en"/>
     </resultMap>
 
     <sql id="selectMenuVo">
         select menu_id,
                menu_name,
+               menu_name_en,
                parent_id,
                order_num,
                path,
@@ -69,6 +70,7 @@
         select distinct m.menu_id,
                         m.parent_id,
                         m.menu_name,
+                        m.menu_name_en,
                         m.path,
                         m.component,
                         m.`query`,
@@ -127,6 +129,7 @@
         SELECT DISTINCT m.menu_id,
                         m.parent_id,
                         m.menu_name,
+                        m.menu_name_en,
                         m.path,
                         m.component,
                         m.`query`,
@@ -195,13 +198,14 @@
 
     <select id="checkMenuNameUnique" parameterType="cn.staitech.system.domain.SysMenu" resultMap="SysMenuResult">
         <include refid="selectMenuVo"/>
-        where menu_name=#{menuName} and parent_id = #{parentId} limit 1
+        where menu_name=#{menuName} and parent_id = #{parentId} and menu_name_en= #{menuNameEn}limit 1
     </select>
 
     <update id="updateMenu" parameterType="cn.staitech.system.domain.SysMenu">
         update sys_menu
         <set>
             <if test="menuName != null and menuName != ''">menu_name = #{menuName},</if>
+            <if test="menuNameEn != null and menuNameEn != ''">menu_name_en = #{menuNameEn},</if>
             <if test="parentId != null">parent_id = #{parentId},</if>
             <if test="orderNum != null">order_num = #{orderNum},</if>
             <if test="path != null and path != ''">path = #{path},</if>
@@ -216,6 +220,7 @@
             <if test="icon !=null and icon != ''">icon = #{icon},</if>
             <if test="remark != null and remark != ''">remark = #{remark},</if>
             <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="isFunctionalModules != null and isFunctionalModules != ''">is_functional_modules = #{isFunctionalModules},</if>
             update_time = sysdate()
         </set>
         where menu_id = #{menuId}
@@ -226,6 +231,7 @@
         <if test="menuId != null and menuId != 0">menu_id,</if>
         <if test="parentId != null and parentId != 0">parent_id,</if>
         <if test="menuName != null and menuName != ''">menu_name,</if>
+        <if test="menuNameEn != null and menuNameEn != ''">menu_name_en,</if>
         <if test="orderNum != null">order_num,</if>
         <if test="path != null and path != ''">path,</if>
         <if test="component != null and component != ''">component,</if>
@@ -239,11 +245,14 @@
         <if test="icon != null and icon != ''">icon,</if>
         <if test="remark != null and remark != ''">remark,</if>
         <if test="createBy != null and createBy != ''">create_by,</if>
+        <if test="isFunctionalModules != null and createBy != ''">is_functional_modules,</if>
+
         create_time
         )values(
         <if test="menuId != null and menuId != 0">#{menuId},</if>
         <if test="parentId != null and parentId != 0">#{parentId},</if>
         <if test="menuName != null and menuName != ''">#{menuName},</if>
+        <if test="menuNameEn != null and menuNameEn != ''">#{menuNameEn},</if>
         <if test="orderNum != null">#{orderNum},</if>
         <if test="path != null and path != ''">#{path},</if>
         <if test="component != null and component != ''">#{component},</if>
@@ -257,6 +266,7 @@
         <if test="icon != null and icon != ''">#{icon},</if>
         <if test="remark != null and remark != ''">#{remark},</if>
         <if test="createBy != null and createBy != ''">#{createBy},</if>
+        <if test="isFunctionalModules != null and isFunctionalModules != ''">#{isFunctionalModules},</if>
         sysdate()
         )
     </insert>
@@ -271,6 +281,7 @@
         select distinct m.menu_id,
                         m.parent_id,
                         m.menu_name,
+                        m.menu_name_en,
                         m.path,
                         m.component,
                         m.`query`,
@@ -294,6 +305,7 @@
         SELECT DISTINCT m.menu_id,
                         m.parent_id,
                         m.menu_name,
+                        m.menu_name_en,
                         m.path,
                         m.component,
                         m.`query`,

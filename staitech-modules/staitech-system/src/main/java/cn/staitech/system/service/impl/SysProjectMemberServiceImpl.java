@@ -7,6 +7,9 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 
+/**
+ * @author wangf
+ */
 @Service
 public class SysProjectMemberServiceImpl implements ISysProjectMemberService {
     

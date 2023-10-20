@@ -131,9 +131,11 @@
             <resource>
                 <directory>src/main/resources</directory>
                 <filtering>true</filtering>
+                <includes>
+                    <include>**/*.*</include>
+                </includes>
             </resource>
         </resources>
-
 
         <plugins>
             <plugin>
@@ -178,6 +180,28 @@
                 <nacosAddress>http://192.168.52.114:8848</nacosAddress>
                 <nacosGroup>DEFAULT_GROUP</nacosGroup>
                 <serverAddr>192.168.52.114:8848</serverAddr>
+            </properties>
+        </profile>
+        <profile>
+            <!--108线开发环境2-->
+            <id>patsaasdev2</id>
+            <properties>
+                <activatedProperties>patsaasdev2</activatedProperties>
+                <nacosNamespace>11a701e9-f4f3-4232-ad0e-fb5ba9c9e36a</nacosNamespace>
+                <nacosAddress>http://192.168.52.108:8848</nacosAddress>
+                <nacosGroup>DEFAULT_GROUP</nacosGroup>
+                <serverAddr>192.168.52.108:8848</serverAddr>
+            </properties>
+        </profile>
+        <profile>
+            <!--108线开发环境3-->
+            <id>patsaasdev3</id>
+            <properties>
+                <activatedProperties>patsaasdev3</activatedProperties>
+                <nacosNamespace>d46e90a7-0f09-4c81-80b8-9b7a37ea5dd0</nacosNamespace>
+                <nacosAddress>http://192.168.52.108:8848</nacosAddress>
+                <nacosGroup>DEFAULT_GROUP</nacosGroup>
+                <serverAddr>192.168.52.108:8848</serverAddr>
             </properties>
         </profile>
         <profile>

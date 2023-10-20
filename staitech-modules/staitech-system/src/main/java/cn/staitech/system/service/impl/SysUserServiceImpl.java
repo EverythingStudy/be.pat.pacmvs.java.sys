@@ -1,33 +1,34 @@
 package cn.staitech.system.service.impl;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
-import javax.annotation.Resource;
-import javax.validation.Validator;
-
 import cn.staitech.common.core.constant.CacheConstants;
+import cn.staitech.common.core.constant.UserConstants;
 import cn.staitech.common.core.domain.PageResponse;
 import cn.staitech.common.core.domain.R;
+import cn.staitech.common.core.exception.ServiceException;
 import cn.staitech.common.core.utils.RSAUtils;
+import cn.staitech.common.core.utils.SpringUtils;
+import cn.staitech.common.core.utils.StringUtils;
 import cn.staitech.common.core.utils.bean.BeanUtils;
+import cn.staitech.common.datascope.annotation.DataScope;
 import cn.staitech.common.redis.service.RedisService;
 import cn.staitech.common.security.service.TokenService;
+import cn.staitech.common.security.utils.SecurityUtils;
+import cn.staitech.system.api.domain.SysRole;
+import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.api.domain.SysUserExt;
 import cn.staitech.system.api.model.LoginUser;
 import cn.staitech.system.constant.SysProjectMenuConstant;
+import cn.staitech.system.domain.SysPost;
+import cn.staitech.system.domain.SysUserPost;
+import cn.staitech.system.domain.SysUserRole;
 import cn.staitech.system.domain.user.in.*;
 import cn.staitech.system.domain.user.out.OrganizationListQueryOut;
 import cn.staitech.system.domain.user.out.UserQueryByOut;
 import cn.staitech.system.domain.user.out.data.UserInfoGetOut;
 import cn.staitech.system.mapper.*;
 import cn.staitech.system.service.ISysPermissionService;
+import cn.staitech.system.service.ISysUserService;
+import cn.staitech.system.utils.MessageSource;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import org.slf4j.Logger;
@@ -36,18 +37,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
-import cn.staitech.common.core.constant.UserConstants;
-import cn.staitech.common.core.exception.ServiceException;
-import cn.staitech.common.core.utils.SpringUtils;
-import cn.staitech.common.core.utils.StringUtils;
-import cn.staitech.common.datascope.annotation.DataScope;
-import cn.staitech.common.security.utils.SecurityUtils;
-import cn.staitech.system.api.domain.SysRole;
-import cn.staitech.system.api.domain.SysUser;
-import cn.staitech.system.domain.SysPost;
-import cn.staitech.system.domain.SysUserPost;
-import cn.staitech.system.domain.SysUserRole;
-import cn.staitech.system.service.ISysUserService;
+
+import javax.annotation.Resource;
+import javax.validation.Validator;
+import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import static cn.staitech.common.core.constant.UserConstants.RSA_KEYS;
 import static cn.staitech.common.core.utils.RSAUtils.getStringByPrivateKey;
@@ -133,7 +129,7 @@ public class SysUserServiceImpl implements ISysUserService {
      */
     @Override
     public PageResponse<SysUser> selectUserListExt(UserListQeuryIn user) {
-        log.info("分页查询用户列表接口开始：");
+        // log.info("分页查询用户列表接口开始：");
 
         //创建响应
         PageResponse resp = new PageResponse();
@@ -143,8 +139,7 @@ public class SysUserServiceImpl implements ISysUserService {
         try {
             loginUser = SecurityUtils.getLoginUser();
         } catch (Exception e) {
-            log.error("获得登录信息异常" + e);
-            throw new ServiceException("获得登录信息异常");
+            throw new ServiceException(MessageSource.M("GET_LOGIN_INFO_ERROR"));
         }
 
         //设置查询条件
@@ -336,7 +331,7 @@ public class SysUserServiceImpl implements ISysUserService {
     @Override
     public void checkUserAllowed(SysUser user) {
         if (StringUtils.isNotNull(user.getUserId()) && user.isAdmin()) {
-            throw new ServiceException("不允许操作超级管理员用户");
+            throw new ServiceException(MessageSource.M("DISSALLOW_OPER_SUPER_MANAGEER"));
         }
     }
 
@@ -348,7 +343,7 @@ public class SysUserServiceImpl implements ISysUserService {
     @Override
     public void checkUserAllowedExt(SysUserExt user) {
         if (StringUtils.isNotNull(user.getUserId()) && user.isAdmin()) {
-            throw new ServiceException("不允许操作超级管理员用户");
+            throw new ServiceException(MessageSource.M("DISSALLOW_OPER_SUPER_MANAGEER"));
         }
     }
 
@@ -364,7 +359,7 @@ public class SysUserServiceImpl implements ISysUserService {
             user.setUserId(userId);
             List<SysUser> users = SpringUtils.getAopProxy(this).selectUserList(user);
             if (StringUtils.isEmpty(users)) {
-                throw new ServiceException("没有权限访问用户数据！");
+                throw new ServiceException(MessageSource.M("DATA_ACCESS_DISALLOW"));
             }
         }
     }
@@ -381,7 +376,7 @@ public class SysUserServiceImpl implements ISysUserService {
             user.setUserId(userId);
             List<SysUser> users = SpringUtils.getAopProxy(this).selectUserList(user);
             if (StringUtils.isEmpty(users)) {
-                throw new ServiceException("没有权限访问用户数据！");
+                throw new ServiceException(MessageSource.M("DATA_ACCESS_DISALLOW"));
             }
         }
     }
@@ -415,42 +410,37 @@ public class SysUserServiceImpl implements ISysUserService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public R insertUserExt(UserAddIn req) {
-
-        log.info("新增用户接口开始：");
+        // log.info("新增用户接口开始：");
         //定义变量，初始用户名密码
         String username = SecurityUtils.getUsername();
         String pwd = req.getPassword();
         String password = getString(username, pwd);
 
-
-        //log.info("解密后的密码" + password);
-
-        //业务处理
+        log.info("解密后的密码" + password);
+        // 业务处理
         SysUser user = new SysUser();
         BeanUtils.copyBeanProp(user, req);
 
         if (UserConstants.NOT_UNIQUE.equals(checkUserNameUnique(user.getUserName()))) {
-            return R.fail("新增用户'" + user.getUserName() + "'失败，登录账号已存在");
+            return R.fail(MessageSource.M("ADD_USER").concat("'").concat(user.getUserName()).concat("'").concat(MessageSource.M("ADD_USER_ERROR_ACCOUNT_HAD")));
         }
         if (StringUtils.isNotEmpty(user.getPhonenumber()) && UserConstants.NOT_UNIQUE.equals(
                 checkPhoneUnique(user))) {
-            return R.fail("新增用户'" + user.getUserName() + "'失败，手机号码已存在");
+            return R.fail(MessageSource.M("ADD_USER").concat("'").concat(user.getUserName()).concat("'").concat(MessageSource.M("ADD_USER_ERROR_PHONE_HAD")));
         }
         if (!checkOrganization(user)) {
-            return R.fail("新增用户'" + user.getUserName() + "'失败，机构授权人数不足");
+            return R.fail(MessageSource.M("ADD_USER").concat("'").concat(user.getUserName()).concat("'").concat(MessageSource.M("ADD_USER_ERROR_ORG_COUNT")));
         }
         if (!checkPwd(password)) {
-            return R.fail("新增用户'" + user.getUserName() + "'密码格式异常");
+            return R.fail(MessageSource.M("ADD_USER").concat("'").concat(user.getUserName()).concat("'").concat(MessageSource.M("ADD_USER_ERROR_PASSWORD_FORMART")));
         }
-        if (org.apache.commons.lang3.StringUtils.isNotEmpty(user.getDept())) {
 
-        }
         user.setCreateBy(SecurityUtils.getUserId());
         user.setPassword(SecurityUtils.encryptPassword(password));
         //todo 机构内排序还是全局排序
-        Integer userCode=sysUserExtMapper.selectUserCode();
+        Integer userCode = sysUserExtMapper.selectUserCode();
 
-        user.setUserCode(userCode+1);
+        user.setUserCode(userCode + 1);
         // 新增用户信息
         int rows = sysUserExtMapper.insertUser(user);
         //修改机构授权人数
@@ -458,7 +448,6 @@ public class SysUserServiceImpl implements ISysUserService {
 
         // 新增用户与角色管理
         insertUserRole(user);
-
 
 
         return R.ok(rows);
@@ -476,12 +465,12 @@ public class SysUserServiceImpl implements ISysUserService {
         //获得私钥解析密码
         String cacheObject = redisService.getCacheObject(RSA_KEYS + username);
         if (Objects.isNull(cacheObject)) {
-            throw new ServiceException("获得redis密钥对异常");
+            throw new ServiceException(MessageSource.M("GET_REDIS_KEY_ERROR"));
         }
         try {
             password = RSAUtils.getStringByPrivateKey(cacheObject, pwd);
         } catch (Exception e) {
-            throw new ServiceException("密码解密异常" + e);
+            throw new ServiceException(MessageSource.M("PASSWORD_RSA_DECODE_ERROR") + e);
         }
 
         //每次解析完删除密钥对
@@ -536,14 +525,14 @@ public class SysUserServiceImpl implements ISysUserService {
         //userService.checkUserDataScope(user.getUserId());
         if (StringUtils.isNotEmpty(user.getPhonenumber()) && UserConstants.NOT_UNIQUE.equals(
                 checkPhoneUnique(user))) {
-            return R.fail("修改用户'" + user.getNickName() + "'失败，手机号码已存在");
+            return R.fail(MessageSource.M("UPDATE_USER").concat("'").concat(user.getNickName()).concat("'").concat(MessageSource.M("ADD_USER_ERROR_PHONE_HAD")));
         }
         // 查询更新前的数据
         SysUser userBy = sysUserExtMapper.selectUserById(req.getUserId());
         user.setUpdateBy(SecurityUtils.getUserId());
         if (!req.getOrganizationId().equals(userBy.getOrganizationId())) {
             if (!checkOrganization(user)) {
-                return R.fail("修改用户'" + user.getNickName() + "'失败，机构授权人数不足");
+                return R.fail(MessageSource.M("UPDATE_USER").concat("'").concat(user.getNickName()).concat("'").concat(MessageSource.M("ADD_USER_ERROR_ORG_COUNT")));
             }
         }
 
@@ -577,29 +566,29 @@ public class SysUserServiceImpl implements ISysUserService {
         SysUser user = sysUserExtMapper.selectUserByUserName(username);
         String password = user.getPassword();
         if (!SecurityUtils.matchesPassword(req.getOldPassword(), password)) {
-            return R.fail("修改密码失败，旧密码错误");
+            return R.fail(MessageSource.M("ADD_UPDATE_PASSWORD_ERROR_OLD"));
         }
         //获取密钥对解密密码
         String cacheObject = redisService.getCacheObject(RSA_KEYS + username);
         if (Objects.isNull(cacheObject)) {
-            return R.fail("获得redis密钥对异常");
+            return R.fail(MessageSource.M("GET_REDIS_KEY_ERROR"));
         }
         String newPassword;
         //解析
         try {
             newPassword = getStringByPrivateKey(cacheObject, req.getNewPassword());
         } catch (Exception e) {
-            throw new ServiceException("密码解密异常" + e);
+            throw new ServiceException(MessageSource.M("PASSWORD_RSA_DECODE_ERROR") + e);
         }
         //每次解析完删除密钥对
         redisService.deleteObject(RSA_KEYS + username);
 
         if (!checkPwd(newPassword)) {
-            return R.fail("新密码格式异常");
+            return R.fail(MessageSource.M("NEW_PASSWORD_FORMART_ERROR"));
         }
 
         if (SecurityUtils.matchesPassword(newPassword, password)) {
-            return R.fail("新密码不能与旧密码相同");
+            return R.fail(MessageSource.M("ADD_UPDATE_PASSWORD_ERROR_SAME"));
         }
 
         if (resetUserPwdExt(username, SecurityUtils.encryptPassword(newPassword)) > 0) {
@@ -653,10 +642,10 @@ public class SysUserServiceImpl implements ISysUserService {
 
         int i = userMapper.updateUser(user);
         //禁用时登陆人退出
-        if("1".equals(req.getStatus())){
+        if ("1".equals(req.getStatus())) {
             String userName = sysUser.getUserName();
             String cacheObject = redisService.getCacheObject(CacheConstants.LOGIN_TOKEN_KEY + userName);
-            if(StringUtils.isNotEmpty(cacheObject)){
+            if (StringUtils.isNotEmpty(cacheObject)) {
                 redisService.deleteObject(cacheObject);
                 redisService.deleteObject(CacheConstants.LOGIN_TOKEN_KEY + userName);
             }
@@ -903,21 +892,13 @@ public class SysUserServiceImpl implements ISysUserService {
      */
     @Override
     public List<OrganizationListQueryOut> selectOrganizationList() {
-        /*SecurityUtils.getUserId();
-
-        List<OrganizationListQueryOut> resp = sysUserExtMapper.selectOrganizationList(null);
-        return resp;*/
-
-
         Long userId = SecurityUtils.getUserId();
         Long organizationId = SecurityUtils.getLoginUser().getSysUser().getOrganizationId();
         if (SysUser.isAdmin(userId)) {
             return sysUserExtMapper.selectOrganizationList(null);
         } else {
             return sysUserExtMapper.selectOrganizationList(organizationId);
-
         }
-
     }
 
     /**
@@ -942,12 +923,13 @@ public class SysUserServiceImpl implements ISysUserService {
 
     /**
      * 查用户角色
+     *
      * @param userId
      * @return
      */
     @Override
     public List<Long> selectRoleByUser(Long userId) {
-       return roleMapper.selectRoleByUser(userId );
+        return roleMapper.selectRoleByUser(userId);
 
     }
 

@@ -1,18 +1,18 @@
 package cn.staitech.system.service.impl;
 
-import java.util.HashSet;
-import java.util.Set;
-
-import cn.staitech.system.mapper.SysUserExtMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.service.ISysMenuService;
 import cn.staitech.system.service.ISysPermissionService;
 import cn.staitech.system.service.ISysRoleService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import java.util.HashSet;
+import java.util.Set;
 
+/**
+ * @author wangf
+ */
 @Service
 public class SysPermissionServiceImpl implements ISysPermissionService {
     @Autowired
@@ -20,10 +20,6 @@ public class SysPermissionServiceImpl implements ISysPermissionService {
 
     @Autowired
     private ISysMenuService menuService;
-
-    @Resource
-    private SysUserExtMapper sysUserExtMapper;
-
 
     /**
      * 获取角色数据权限

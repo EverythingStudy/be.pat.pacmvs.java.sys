@@ -1,22 +1,5 @@
 package cn.staitech.system.controller;
 
-import java.util.ArrayList;
-import java.util.List;
-import javax.servlet.http.HttpServletResponse;
-
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiOperationSupport;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import cn.staitech.common.core.utils.StringUtils;
 import cn.staitech.common.core.utils.poi.ExcelUtil;
 import cn.staitech.common.core.web.controller.BaseController;
@@ -29,20 +12,30 @@ import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.api.domain.SysDictData;
 import cn.staitech.system.service.ISysDictDataService;
 import cn.staitech.system.service.ISysDictTypeService;
+import cn.staitech.system.utils.MessageSource;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiOperationSupport;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import javax.servlet.http.HttpServletResponse;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 数据字典信息
- * 
+ *
  * @author staitech
  */
-@Api(value="数据字典信息",tags="数据字典信息")
+@Api(value = "数据字典信息", tags = "数据字典信息")
 @RestController
 @RequestMapping("/dict/data")
-public class SysDictDataController extends BaseController
-{
+public class SysDictDataController extends BaseController {
     @Autowired
     private ISysDictDataService dictDataService;
-    
+
     @Autowired
     private ISysDictTypeService dictTypeService;
 
@@ -53,11 +46,9 @@ public class SysDictDataController extends BaseController
     @ApiOperationSupport(author = "gjt")
     @ApiOperation(value = "查询种属信息")
     @GetMapping(value = "/species")
-    public AjaxResult getSpecies()
-    {
+    public AjaxResult getSpecies() {
         List<SysDictData> data = dictTypeService.selectDictDataByType("sys_species");
-        if (StringUtils.isNull(data))
-        {
+        if (StringUtils.isNull(data)) {
             data = new ArrayList<SysDictData>();
         }
         return AjaxResult.success(data);
@@ -69,11 +60,9 @@ public class SysDictDataController extends BaseController
     @ApiOperationSupport(author = "gjt")
     @ApiOperation(value = "查询染色类型信息")
     @GetMapping(value = "/stainType")
-    public AjaxResult getStainType()
-    {
+    public AjaxResult getStainType() {
         List<SysDictData> data = dictTypeService.selectDictDataByType("sys_stain_type");
-        if (StringUtils.isNull(data))
-        {
+        if (StringUtils.isNull(data)) {
             data = new ArrayList<SysDictData>();
         }
         return AjaxResult.success(data);
@@ -81,21 +70,19 @@ public class SysDictDataController extends BaseController
 
     @RequiresPermissions("system:dict:list")
     @GetMapping("/list")
-    public TableDataInfo list(SysDictData dictData)
-    {
+    public TableDataInfo list(SysDictData dictData) {
         startPage();
         List<SysDictData> list = dictDataService.selectDictDataList(dictData);
         return getDataTable(list);
     }
 
-    @Log(title = "系统管理",menu ="系统管理",subMenu = "字典数据", businessType = BusinessType.EXPORT)
+    @Log(title = "系统管理", menu = "系统管理", subMenu = "字典数据", businessType = BusinessType.EXPORT)
     @RequiresPermissions("system:dict:export")
     @PostMapping("/export")
-    public void export(HttpServletResponse response, SysDictData dictData)
-    {
+    public void export(HttpServletResponse response, SysDictData dictData) {
         List<SysDictData> list = dictDataService.selectDictDataList(dictData);
         ExcelUtil<SysDictData> util = new ExcelUtil<SysDictData>(SysDictData.class);
-        util.exportExcel(response, list, "字典数据");
+        util.exportExcel(response, list, MessageSource.M("DICT_DATA"));
     }
 
     /**
@@ -103,8 +90,7 @@ public class SysDictDataController extends BaseController
      */
     @RequiresPermissions("system:dict:query")
     @GetMapping(value = "/{dictCode}")
-    public AjaxResult getInfo(@PathVariable Long dictCode)
-    {
+    public AjaxResult getInfo(@PathVariable Long dictCode) {
         return AjaxResult.success(dictDataService.selectDictDataById(dictCode));
     }
 
@@ -112,11 +98,9 @@ public class SysDictDataController extends BaseController
      * 根据字典类型查询字典数据信息
      */
     @GetMapping(value = "/type/{dictType}")
-    public AjaxResult dictType(@PathVariable String dictType)
-    {
+    public AjaxResult dictType(@PathVariable String dictType) {
         List<SysDictData> data = dictTypeService.selectDictDataByType(dictType);
-        if (StringUtils.isNull(data))
-        {
+        if (StringUtils.isNull(data)) {
             data = new ArrayList<SysDictData>();
         }
         return AjaxResult.success(data);
@@ -126,10 +110,9 @@ public class SysDictDataController extends BaseController
      * 新增字典类型
      */
     @RequiresPermissions("system:dict:add")
-    @Log(title = "系统管理",menu ="系统管理",subMenu = "字典数据", businessType = BusinessType.INSERT)
+    @Log(title = "系统管理", menu = "系统管理", subMenu = "字典数据", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@Validated @RequestBody SysDictData dict)
-    {
+    public AjaxResult add(@Validated @RequestBody SysDictData dict) {
         dict.setCreateBy(SecurityUtils.getUserId());
         return toAjax(dictDataService.insertDictData(dict));
     }
@@ -138,10 +121,9 @@ public class SysDictDataController extends BaseController
      * 修改保存字典类型
      */
     @RequiresPermissions("system:dict:edit")
-    @Log(title = "系统管理",menu ="系统管理",subMenu = "字典数据", businessType = BusinessType.UPDATE)
+    @Log(title = "系统管理", menu = "系统管理", subMenu = "字典数据", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@Validated @RequestBody SysDictData dict)
-    {
+    public AjaxResult edit(@Validated @RequestBody SysDictData dict) {
         dict.setUpdateBy(SecurityUtils.getUserId());
         return toAjax(dictDataService.updateDictData(dict));
     }
@@ -150,10 +132,9 @@ public class SysDictDataController extends BaseController
      * 删除字典类型
      */
     @RequiresPermissions("system:dict:remove")
-    @Log(title = "系统管理",menu ="系统管理",subMenu = "字典数据", businessType = BusinessType.DELETE)
+    @Log(title = "系统管理", menu = "系统管理", subMenu = "字典数据", businessType = BusinessType.DELETE)
     @DeleteMapping("/{dictCodes}")
-    public AjaxResult remove(@PathVariable Long[] dictCodes)
-    {
+    public AjaxResult remove(@PathVariable Long[] dictCodes) {
         dictDataService.deleteDictDataByIds(dictCodes);
         return success();
     }

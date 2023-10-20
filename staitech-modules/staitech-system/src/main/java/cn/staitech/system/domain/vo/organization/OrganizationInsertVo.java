@@ -13,23 +13,23 @@ import javax.validation.constraints.Pattern;
 @Data
 public class OrganizationInsertVo {
 
-    @NotNull(message = "机构名称不可为空!")
-    @Pattern(regexp = "^[\\u4e00-\\u9fa5a-zA-Z\\d]{1,20}$",message = "请输入正确的机构名称")
+    @NotNull(message = "{OrganizationInsertVo.organizationName.notNull}")
+    @Pattern(regexp = "^[\\u4e00-\\u9fa5a-zA-Z\\d]{1,20}$",message = "{OrganizationInsertVo.organizationName.pattern}")
     @ApiModelProperty(value = "机构名称", required = true)
     private String organizationName;
 
 
-    @NotNull(message = "授权用户人数不可为空!")
+    @NotNull(message = "{OrganizationInsertVo.authorizationMemberLimit.notNull}")
     @ApiModelProperty(value = "授权用户人数")
     private Long authorizationMemberLimit;
 
 
-    @NotNull(message = "授权时间不可为空!")
+    @NotNull(message = "{OrganizationInsertVo.authorizationTime.notNull}")
     @ApiModelProperty(value = "授权时间", required = true)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private String authorizationTime;
 
-    @NotNull(message = "到期时间不可为空!")
+    @NotNull(message = "OrganizationInsertVo.expirationTime.notNull")
     @ApiModelProperty(value = "到期时间", required = true)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private String expirationTime;

@@ -5,6 +5,7 @@ import cn.staitech.common.core.domain.R;
 import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.system.domain.vo.organization.*;
 import cn.staitech.system.service.SysOrganizationService;
+import cn.staitech.system.utils.MessageSource;
 import cn.staitech.system.utils.PageMaster;
 import com.github.pagehelper.PageHelper;
 import io.swagger.annotations.Api;
@@ -19,10 +20,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.text.ParseException;
-import java.util.*;
+import java.util.List;
 
 import static cn.staitech.common.core.utils.SysRoleUtil.getOrganizationCode;
-import static cn.staitech.common.core.utils.SysRoleUtil.getUserCode;
 
 /**
  * @author gjt
@@ -58,8 +58,8 @@ public class SysOrganizationController {
     public R<PageMaster<OrganizationSelectResVo>> selectList(@Validated @RequestBody OrganizationSelectVo req) {
         PageHelper.startPage(req.getPageNum(), req.getPageSize()).setReasonable(true);
         List<OrganizationSelectResVo> organizationList = organizationService.selectList(req);
-        if(!CollectionUtils.isEmpty(organizationList)){
-            organizationList.forEach(e->{
+        if (!CollectionUtils.isEmpty(organizationList)) {
+            organizationList.forEach(e -> {
                 e.setOrganizationCode(getOrganizationCode(e.getOrganizationNumber()));
             });
 
@@ -73,7 +73,7 @@ public class SysOrganizationController {
     @PostMapping("/insert")
     public R<String> insert(@Validated @RequestBody OrganizationInsertVo req) {
         organizationService.insert(req);
-        return R.ok("操作成功");
+        return R.ok(null, MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
@@ -89,7 +89,7 @@ public class SysOrganizationController {
     @ApiImplicitParams({@ApiImplicitParam(name = "organizationId", value = "机构id", required = true, dataType = "Long", paramType = "query")})
     public R<String> delete(@RequestParam("organizationId") Long organizationId) throws ParseException {
         organizationService.delete(organizationId);
-        return R.ok("操作成功");
+        return R.ok(null, MessageSource.M("OPERATE_SUCCEED"));
     }
 
     @ApiOperation(value = "修改机构信息")
@@ -97,7 +97,7 @@ public class SysOrganizationController {
     @PostMapping("/update")
     public R<String> update(@Validated @RequestBody OrganizationUpdateVo req) {
         organizationService.update(req);
-        return R.ok("操作成功");
+        return R.ok(null, MessageSource.M("OPERATE_SUCCEED"));
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -106,7 +106,7 @@ public class SysOrganizationController {
     @PostMapping("/updateStatus")
     public R<String> updateStatus(@Validated @RequestBody OrganizationUpdateStatusVo req) {
         organizationService.updateStatus(req);
-        return R.ok("操作成功");
+        return R.ok(null, MessageSource.M("OPERATE_SUCCEED"));
     }
 
 }

@@ -7,6 +7,7 @@
     <resultMap type="cn.staitech.system.api.domain.SysRole" id="SysRoleResult">
         <id property="roleId" column="role_id"/>
         <result property="roleName" column="role_name"/>
+        <result property="roleNameEn" column="role_name_en"/>
         <result property="roleKey" column="role_key"/>
         <result property="roleSort" column="role_sort"/>
         <result property="roleLevel" column="role_level"/>
@@ -25,6 +26,7 @@
     <sql id="selectRoleVo">
         select distinct r.role_id,
                         r.role_name,
+                        r.role_name_en,
                         r.role_key,
                         r.role_sort,
                         r.role_level,
