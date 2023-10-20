@@ -1,19 +1,9 @@
 package cn.staitech.auth.controller;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.validation.constraints.NotNull;
-
-import cn.staitech.auth.form.out.LoginOut;
-import cn.staitech.auth.form.out.PublicKeyGetOut;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
 import cn.staitech.auth.form.LoginBody;
 import cn.staitech.auth.form.RegisterBody;
+import cn.staitech.auth.form.out.LoginOut;
+import cn.staitech.auth.form.out.PublicKeyGetOut;
 import cn.staitech.auth.service.SysLoginService;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.core.utils.JwtUtils;
@@ -22,7 +12,12 @@ import cn.staitech.common.security.auth.AuthUtil;
 import cn.staitech.common.security.service.TokenService;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.api.model.LoginUser;
+import io.swagger.annotations.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.validation.constraints.NotNull;
 import java.util.Map;
 
 /**
@@ -45,9 +40,9 @@ public class TokenController {
         // 用户登录
         boolean res = sysLoginService.userLoginVerify(form.getUsername(), form.getPassword());
 
-        if(res){
+        if (res) {
             return R.ok("校验通过");
-        }else{
+        } else {
             return R.fail("校验失败");
         }
     }

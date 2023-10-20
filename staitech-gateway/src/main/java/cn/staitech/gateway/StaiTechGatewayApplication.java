@@ -1,5 +1,6 @@
 package cn.staitech.gateway;
 
+import cn.staitech.gateway.util.MessageSource;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
@@ -16,6 +17,9 @@ import java.util.TimeZone;
 @SpringBootApplication(exclude = {DataSourceAutoConfiguration.class })
 public class StaiTechGatewayApplication
 {
+    public StaiTechGatewayApplication(org.springframework.context.MessageSource messageSource) {
+        MessageSource.init(messageSource);
+    }
     public static void main(String[] args)
     {
         TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"));
