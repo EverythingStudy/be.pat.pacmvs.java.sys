@@ -181,7 +181,7 @@ public class SysMenuController extends BaseController {
      * @return
      */
     @ApiOperation(value = "获取路由信息", notes = "YangLei")
-    @GetMapping("getRouters")
+    @GetMapping("/getRouters")
     public R<List<RouterVo>> getRouters() {
         Long userId = SecurityUtils.getUserId();
         List<SysMenu> menus = menuService.selectMenuTree(userId);

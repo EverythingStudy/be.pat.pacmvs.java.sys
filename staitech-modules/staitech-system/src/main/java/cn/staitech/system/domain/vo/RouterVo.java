@@ -63,6 +63,13 @@ public class RouterVo {
     @ApiModelProperty(value = "其他元素")
     private MetaVo meta;
 
+    @ApiModelProperty(value = "icon")
+    private String icon;
+
+    @ApiModelProperty(value = "是否为模块0:是功能模块；1：不是功能模块")
+    private String isFunctionalModules;
+
+
     /**
      * 子路由
      */
@@ -73,6 +80,8 @@ public class RouterVo {
 
     @ApiModelProperty(value = "权限标识")
     private String perms;
+
+
 
     public String getMenuName() {
         return menuName;
@@ -180,5 +189,21 @@ public class RouterVo {
 
     public void setChildren(List<RouterVo> children) {
         this.children = children;
+    }
+
+    public String getIcon() {
+        return icon;
+    }
+
+    public void setIcon(String icon) {
+        this.icon = icon;
+    }
+
+    public String getIsFunctionalModules() {
+        return isFunctionalModules;
+    }
+
+    public void setIsFunctionalModules(String isFunctionalModules) {
+        this.isFunctionalModules = isFunctionalModules;
     }
 }
