@@ -7,7 +7,7 @@ import javax.validation.constraints.NotNull;
 public class ResetPwdIn {
     /** 用户ID */
     @ApiModelProperty(value = "用户ID")
-    @NotNull(message = "用户id不能为空")
+    @NotNull(message = "{ChangeStatusIn.userId.isnull}")
     private Long userId;
 
     public Long getUserId() {

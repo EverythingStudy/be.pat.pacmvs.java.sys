@@ -7,11 +7,11 @@ import javax.validation.constraints.NotNull;
 public class ChangeStatusIn {
     /** 用户ID */
     @ApiModelProperty(value = "用户ID")
-    @NotNull(message = "用户id不能为空")
+    @NotNull(message = "{ChangeStatusIn.userId.isnull}")
     private Long userId;
 
     @ApiModelProperty(value = "帐号状态（0正常 1停用）")
-    @NotNull(message = "帐号状态不能为空")
+    @NotNull(message = "{ChangeStatusIn.status.isnull}")
     private String status;
 
     public Long getUserId() {

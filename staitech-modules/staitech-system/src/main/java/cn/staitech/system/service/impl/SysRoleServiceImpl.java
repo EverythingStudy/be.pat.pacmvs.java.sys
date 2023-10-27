@@ -1,17 +1,6 @@
 package cn.staitech.system.service.impl;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
-
 import cn.hutool.core.util.ObjectUtil;
-import cn.staitech.system.domain.vo.SysRoleQueryVO;
-import cn.staitech.system.mapper.*;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import cn.staitech.common.core.exception.ServiceException;
 import cn.staitech.common.core.utils.SpringUtils;
 import cn.staitech.common.core.utils.StringUtils;
@@ -21,13 +10,19 @@ import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.domain.SysRoleDept;
 import cn.staitech.system.domain.SysRoleMenu;
 import cn.staitech.system.domain.SysUserRole;
+import cn.staitech.system.domain.vo.SysRoleQueryVO;
+import cn.staitech.system.mapper.*;
 import cn.staitech.system.service.ISysRoleService;
+import cn.staitech.system.utils.MessageSource;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static cn.staitech.common.core.constant.SysRoleConstant.*;
 import static cn.staitech.common.core.constant.UserConstants.*;
-import static cn.staitech.common.core.constant.UserConstants.VERIFY_LETTER_NUMBER;
 import static cn.staitech.common.core.utils.SysRoleUtil.getSort;
 
 /**
@@ -127,10 +122,10 @@ public class SysRoleServiceImpl implements ISysRoleService {
     public List<SysRole> optionselect() {
 
         List<SysRole> roles = roleMapper.selectRoleList(new SysRoleQueryVO());
-        Long userId=SecurityUtils.getUserId();
-        if(SysUser.isAdmin(userId)){
+        Long userId = SecurityUtils.getUserId();
+        if (SysUser.isAdmin(userId)) {
             return roles;
-        }else{
+        } else {
             List<SysRole> resp = roles.stream().filter(r -> !r.isAdmin()).collect(Collectors.toList());
             return resp;
         }
@@ -198,7 +193,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
     @Override
     public void checkRoleAllowed(SysRole role) {
         if (StringUtils.isNotNull(role.getRoleId()) && role.isAdmin()) {
-            throw new ServiceException("不允许操作超级管理员角色");
+            throw new ServiceException(MessageSource.M("DISALLOW_OPER_ADMIN"));
         }
     }
 
@@ -214,7 +209,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
             role.setRoleId(roleId);
             List<SysRole> roles = SpringUtils.getAopProxy(this).selectRoleList(role);
             if (StringUtils.isEmpty(roles)) {
-                throw new ServiceException("没有权限访问角色数据！");
+                throw new ServiceException(MessageSource.M("DISSALLOW_ACCESS_DATA"));
             }
         }
     }
@@ -240,10 +235,10 @@ public class SysRoleServiceImpl implements ISysRoleService {
     @Transactional(rollbackFor = Exception.class)
     public int insertRole(SysRole role) {
         if (!role.getRoleName().matches(VERIFY_CHINESE)) {
-            throw new ServiceException("新增角色'" + role.getRoleName() + "'失败，角色名称只允许输入汉字");
+            throw new ServiceException(MessageSource.M("ADD_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("ADD_SYS_ROLE_ERROR")));
         }
         if (!role.getRoleKey().matches(VERIFY_LETTER_NUMBER)) {
-            throw new ServiceException("新增角色'" + role.getRoleName() + "'失败，权限标识只允许输入字母和数字");
+            throw new ServiceException(MessageSource.M("ADD_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("ADD_SYS_ROLE_ERROR_VAL")));
         }
 
         // 设置角色编号
@@ -289,10 +284,10 @@ public class SysRoleServiceImpl implements ISysRoleService {
     public int updateRoleStatus(Long roleId) {
         SysRole role = roleMapper.selectRoleById(roleId);
         if (ObjectUtil.isNull(role)) {
-            throw new ServiceException(String.format("当前角色ID:%1$s，暂无数据", roleId));
+            throw new ServiceException(String.format(MessageSource.M("CURRENT_ROLE") + "ID:%1$s," + MessageSource.M("NODATA"), roleId));
         }
         if (countUserRoleByRoleId(roleId) > 0 && UNIQUE.equals(role.getStatus())) {
-            throw new ServiceException(String.format("当前角色%1$s有绑定的用户，禁止禁用", role.getRoleName()));
+            throw new ServiceException(String.format(MessageSource.M("CURRENT_ROLE") + "%1$s" + MessageSource.M("DELETE_USER_ERROR_INUSE_USER"), role.getRoleName()));
         }
         if (StringUtils.isNotEmpty(role.getStatus()) && UNIQUE.equals(role.getStatus())) {
             role.setStatus(NOT_UNIQUE);
@@ -373,13 +368,13 @@ public class SysRoleServiceImpl implements ISysRoleService {
     public int deleteRoleById(Long roleId) {
         SysRole sysRole = roleMapper.selectRoleById(roleId);
         if (ObjectUtil.isNull(sysRole)) {
-            throw new ServiceException(String.format("当前角色ID:%1$d，暂无数据", roleId));
+            throw new ServiceException(String.format(MessageSource.M("CURRENT_ROLE") + "ID:%1$d," + MessageSource.M("NODATA"), roleId));
         }
         if (UNIQUE.equals(sysRole.getStatus())) {
-            throw new ServiceException(String.format("当前角色%1$s为启用状态，禁止删除", sysRole.getRoleName()));
+            throw new ServiceException(String.format(MessageSource.M("CURRENT_ROLE") + "%1$s" + MessageSource.M("DELETE_ERROR_INUSE"), sysRole.getRoleName()));
         }
         if (countUserRoleByRoleId(roleId) > 0) {
-            throw new ServiceException(String.format("当前角色%1$s有绑定的用户，禁止删除", sysRole.getRoleName()));
+            throw new ServiceException(String.format(MessageSource.M("CURRENT_ROLE") + "%1$s" + MessageSource.M("DELETE_USER_ERROR_INUSE_USER"), sysRole.getRoleName()));
         }
         // 删除角色与菜单关联
         roleMenuMapper.deleteRoleMenuByRoleId(roleId);
@@ -400,7 +395,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
             checkRoleDataScope(roleId);
             SysRole role = selectRoleById(roleId);
             if (countUserRoleByRoleId(roleId) > 0) {
-                throw new ServiceException(String.format("%1$s已分配,不能删除", role.getRoleName()));
+                throw new ServiceException(String.format("%1$s" + MessageSource.M("DELETE_ERROR_DISTRIBUTION"), role.getRoleName()));
             }
         }
         // 删除角色与菜单关联

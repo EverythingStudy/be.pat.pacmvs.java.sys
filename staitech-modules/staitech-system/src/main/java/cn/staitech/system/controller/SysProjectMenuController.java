@@ -48,8 +48,6 @@ import java.util.Optional;
 @Api(value = "项目权限", tags = "项目权限")
 @RequestMapping("/projectMenu")
 public class SysProjectMenuController {
-    
-    // 查询project_menu中的所有权限进行返回
     @Resource
     private ISysProjectMenuService projectMenuService;
     
@@ -260,7 +258,7 @@ public class SysProjectMenuController {
             SysProjectRoleMenuKey sysProjectRoleMenuKeyBy = projectRoleMenuService.selectMenuRole(projectRoleMenu);
             
             if (!Optional.ofNullable(sysProjectRoleMenuKeyBy).isPresent()) {
-                //                projectRoleMenuService.deleteByPrimaryKey(projectRoleMenu);
+                // projectRoleMenuService.deleteByPrimaryKey(projectRoleMenu);
                 ProjectUpdateVO projectUpdateVO = new ProjectUpdateVO();
                 projectUpdateVO.setMenuId(projectMenu.getMenuId());
                 projectUpdateVO.setRoleId(projectMenu.getRoleId());

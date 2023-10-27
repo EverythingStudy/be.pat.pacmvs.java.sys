@@ -48,5 +48,4 @@ public class AlgorithmCallBackTask {
         log.info(stopWatch.prettyPrint());
     }
 
-
 }

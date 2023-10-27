@@ -62,13 +62,8 @@ public class SysLoginService {
 	@Autowired
 	private HttpServletRequest request;
 
-//	@Resource
-//	private SysOrganizationService sysOrganizationService;
-
-	private static final Logger log = LoggerFactory.getLogger(TokenService.class);
-
 	public Boolean userLoginVerify(String username, String pwd) {
-		//获取密钥对解密密码
+		// 获取密钥对解密密码
 		String cacheObject = redisService.getCacheObject(RSA_KEYS + username);
 		if (Objects.isNull(cacheObject)) {
 			throw new ServiceException("当前用户名和密码错误，请核对");

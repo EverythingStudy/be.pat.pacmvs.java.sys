@@ -73,5 +73,9 @@ public class LoginUser implements Serializable {
 
     private List<SpecialRole> specialRoleList2;
 
+    /**
+     * 中文ch
+     * 英文en
+     */
     private String language;
 }

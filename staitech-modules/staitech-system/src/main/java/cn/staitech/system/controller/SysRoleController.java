@@ -15,13 +15,16 @@ import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.domain.SysUserRole;
-import cn.staitech.system.domain.vo.SysRoleUpdateVO;
 import cn.staitech.system.domain.vo.SysRoleInsertVO;
 import cn.staitech.system.domain.vo.SysRoleQueryVO;
+import cn.staitech.system.domain.vo.SysRoleUpdateVO;
 import cn.staitech.system.service.ISysRoleService;
 import cn.staitech.system.service.ISysUserService;
+import cn.staitech.system.utils.MessageSource;
 import cn.staitech.system.utils.PageMaster;
-import io.swagger.annotations.*;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import springfox.documentation.annotations.ApiIgnore;
@@ -30,7 +33,6 @@ import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
-import static cn.staitech.system.constant.SysProjectMenuConstant.OPERATE_SUCCEED;
 
 /**
  * 角色信息
@@ -54,7 +56,7 @@ public class SysRoleController extends BaseController {
     public R<List<SysRole>> list() {
         SysRoleQueryVO role = new SysRoleQueryVO();
         List<SysRole> list = roleService.selectRoleList(role);
-        return R.ok(list, OPERATE_SUCCEED);
+        return R.ok(list, MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
@@ -70,7 +72,7 @@ public class SysRoleController extends BaseController {
         PageUtils.startPage(role.getPageNum(), role.getPageSize());
         List<SysRole> list = roleService.selectRoleList(role);
         PageMaster<SysRole> pageMaster = new PageMaster<>(list);
-        return R.ok(pageMaster, OPERATE_SUCCEED);
+        return R.ok(pageMaster, MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
@@ -87,12 +89,12 @@ public class SysRoleController extends BaseController {
         SysRole sysRole = new SysRole();
         BeanUtils.copyProperties(role, sysRole);
         if (!roleService.checkRoleNameUnique(sysRole)) {
-            throw new ServiceException("当前角色已存在");
+            throw new ServiceException(MessageSource.M("SYS_ROLE_HAD"));
         }
         if (!roleService.checkRoleKeyUnique(sysRole)) {
-            throw new ServiceException("当前权限标识已存在");
+            throw new ServiceException(MessageSource.M("SYS_ROLE_CODE_HAD"));
         }
-        return R.ok(roleService.insertRole(sysRole), OPERATE_SUCCEED);
+        return R.ok(roleService.insertRole(sysRole), MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
@@ -106,21 +108,19 @@ public class SysRoleController extends BaseController {
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/edit")
     public R<Integer> edit(@Validated @RequestBody SysRoleUpdateVO role) {
-//        roleService.checkRoleAllowed(role);
-//        roleService.checkRoleDataScope(role.getRoleId());
         SysRole sysRole = new SysRole();
         BeanUtils.copyProperties(role, sysRole);
         SysRole roleById = roleService.selectRoleById(sysRole.getRoleId());
         if (ObjectUtil.isNull(roleById)) {
-            throw new ServiceException("修改角色'" + role.getRoleName() + "'失败，数据不存在");
+            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("ERROR_NO_DATA")));
         }
         if (!roleService.checkRoleNameUnique(sysRole)) {
-            throw new ServiceException("修改角色'" + role.getRoleName() + "'失败，角色名称已存在");
+            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_HAD")));
         }
         if (!roleService.checkRoleKeyUnique(sysRole)) {
-            throw new ServiceException("修改角色'" + role.getRoleName() + "'失败，角色权限已存在");
+            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_CODE_HAD")));
         }
-        return R.ok(roleService.updateRole(sysRole), OPERATE_SUCCEED);
+        return R.ok(roleService.updateRole(sysRole), MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
@@ -134,7 +134,7 @@ public class SysRoleController extends BaseController {
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/changeStatus")
     public R<Integer> changeStatus(@ApiParam(name = "roleId", value = "角色ID") @RequestParam("roleId") Long roleId) {
-        return R.ok(roleService.updateRoleStatus(roleId), OPERATE_SUCCEED);
+        return R.ok(roleService.updateRoleStatus(roleId), MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
@@ -148,7 +148,7 @@ public class SysRoleController extends BaseController {
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/del/{roleId}")
     public R<Integer> remove(@ApiParam(name = "roleId", value = "角色ID") @PathVariable Long roleId) {
-        return R.ok(roleService.deleteRoleById(roleId), OPERATE_SUCCEED);
+        return R.ok(roleService.deleteRoleById(roleId), MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
@@ -157,10 +157,10 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiOperation(value = "获取角色选择框列表", notes = "YangLei")
-   // @RequiresPermissions("system:role:query")
+    // @RequiresPermissions("system:role:query")
     @GetMapping("/optionselect")
     public R<List<SysRole>> optionselect() {
-        return R.ok(roleService.optionselect(), OPERATE_SUCCEED);
+        return R.ok(roleService.optionselect(), MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
@@ -174,7 +174,7 @@ public class SysRoleController extends BaseController {
     @GetMapping(value = "/{roleId}")
     public R<SysRole> getInfo(@PathVariable Long roleId) {
         roleService.checkRoleDataScope(roleId);
-        return R.ok(roleService.selectRoleById(roleId), OPERATE_SUCCEED);
+        return R.ok(roleService.selectRoleById(roleId), MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
@@ -191,7 +191,7 @@ public class SysRoleController extends BaseController {
     public void export(HttpServletResponse response, SysRoleQueryVO role) {
         List<SysRole> list = roleService.selectRoleList(role);
         ExcelUtil<SysRole> util = new ExcelUtil<SysRole>(SysRole.class);
-        util.exportExcel(response, list, "角色数据");
+        util.exportExcel(response, list, MessageSource.M("SYS_ROLE_DATA"));
     }
 
     /**
@@ -219,7 +219,7 @@ public class SysRoleController extends BaseController {
      */
     @ApiIgnore
     @ApiOperation(value = "查询已分配用户角色列表", response = SysUser.class)
-   // @RequiresPermissions("system:role:list")
+    // @RequiresPermissions("system:role:list")
     @GetMapping("/authUser/allocatedList")
     public TableDataInfo allocatedList(SysUser user) {
         startPage();
@@ -235,7 +235,7 @@ public class SysRoleController extends BaseController {
      */
     @ApiIgnore
     @ApiOperation(value = "查询未分配用户角色列表", response = SysUser.class)
-   // @RequiresPermissions("system:role:list")
+    // @RequiresPermissions("system:role:list")
     @GetMapping("/authUser/unallocatedList")
     public TableDataInfo unallocatedList(SysUser user) {
         startPage();
@@ -251,7 +251,7 @@ public class SysRoleController extends BaseController {
      */
     @ApiIgnore
     @ApiOperation(value = "取消授权用户")
-   // @RequiresPermissions("system:role:edit")
+    // @RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.GRANT)
     @PutMapping("/authUser/cancel")
     public AjaxResult cancelAuthUser(@RequestBody SysUserRole userRole) {
@@ -267,7 +267,7 @@ public class SysRoleController extends BaseController {
      */
     @ApiIgnore
     @ApiOperation(value = "批量选择用户授权")
-   // @RequiresPermissions("system:role:edit")
+    // @RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.GRANT)
     @PutMapping("/authUser/cancelAll")
     public AjaxResult cancelAuthUserAll(Long roleId, Long[] userIds) {

@@ -14,14 +14,14 @@ public class ProjectMenuUpdateVO {
     /**
      * 权限角色列表
      */
-    @NotNull(message = "项目不可为空")
+    @NotNull(message = "{ProjectMenuUpdateVO.projectId.notNull}")
     @ApiModelProperty(value = "项目id", required = true)
     private Long projectId;
     
     /**
      * 状态
      */
-    @NotNull(message = "状态不可为空")
+    @NotNull(message = "{ProjectMenuUpdateVO.status.notNull}")
     @ApiModelProperty(value = "状态(0:删除,1:添加)",required = true)
     private Long status;
     
