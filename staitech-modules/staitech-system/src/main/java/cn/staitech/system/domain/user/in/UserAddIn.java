@@ -30,7 +30,7 @@ public class UserAddIn extends BaseEntity {
     @ApiModelProperty(value = "用户名称")
     @Excel(name = "用户名称")
     @NotNull(message = "{UserAddIn.userName.notNull}")
-    @Length(max = 10,message = "{UserAddIn.userName.length}")
+    @Length(max = 500,message = "{UserAddIn.userName.length}")
     private String userName;
 
     /**
@@ -39,7 +39,7 @@ public class UserAddIn extends BaseEntity {
     @ApiModelProperty(value = "姓名")
     @Excel(name = "姓名")
     @NotNull(message = "{UserAddIn.nickName.notNull}")
-    @Length(max = 6,message = "{UserAddIn.userName.length}")
+    @Length(max = 500,message = "{UserAddIn.userName.length}")
     private String nickName;
 
     /**
@@ -47,7 +47,7 @@ public class UserAddIn extends BaseEntity {
      */
     @ApiModelProperty(value = "部门名称")
     @NotNull(message = "{UserAddIn.dept.notNull}")
-    @Length(max=15,message = "{UserAddIn.dept.length}")
+    @Length(max=500,message = "{UserAddIn.dept.length}")
     private String dept;
 
     /**
@@ -64,7 +64,7 @@ public class UserAddIn extends BaseEntity {
     @ApiModelProperty(value = "手机号码")
     @Excel(name = "手机号码")
     @NotNull(message = "{UserAddIn.phonenumber.notNull}")
-    @Length(min = 11,max = 11,message = "{UserAddIn.phonenumber.length}")
+    @Length(min = 0,max = 500,message = "{UserAddIn.phonenumber.length}")
     private String phonenumber;
 
     /**

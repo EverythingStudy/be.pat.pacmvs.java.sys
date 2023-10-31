@@ -22,15 +22,15 @@ public class UserUpdateIn {
 
     @ApiModelProperty(value = "姓名")
     @NotNull(message = "{UserUpdateIn.nickName.notNull}")
-    @Length(max = 6,message = "{UserAddIn.userName.length}")
+    @Length(max = 500,message = "{UserAddIn.userName.length}")
     private String nickName;
 
     @ApiModelProperty(value = "用户性别", notes = "0=男,1=女")
     private String sex;
 
     @ApiModelProperty(value = "手机号码")
-    @Size(min = 11, max = 11, message = "{UserUpdateIn.phonenumber.length}")
-    @Length(min = 11,max = 11,message = "{UserUpdateIn.phonenumber.length}")
+    @Size(min = 0, max = 500, message = "{UserUpdateIn.phonenumber.length}")
+    @Length(min = 0,max = 500,message = "{UserUpdateIn.phonenumber.length}")
     private String phonenumber;
 
     @ApiModelProperty(value = "机构id")
@@ -38,9 +38,9 @@ public class UserUpdateIn {
     private Long organizationId;
 
     @ApiModelProperty(value = "部门名称")
-    @Size(max = 15, message = "{UserUpdateIn.dept.length}")
+    @Size(max = 500, message = "{UserUpdateIn.dept.length}")
     @NotNull(message = "{UserAddIn.dept.notNull}")
-    @Length(max=15,message = "{UserUpdateIn.dept.length}")
+    @Length(max=500,message = "{UserUpdateIn.dept.length}")
     private String dept;
 
     @ApiModelProperty(value = "用户邮箱")
