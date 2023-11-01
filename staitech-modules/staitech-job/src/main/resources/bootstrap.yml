@@ -10,10 +10,6 @@ spring:
   profiles:
     # 环境配置
     active: @activatedProperties@
-  elasticsearch:
-    uris: http://192.168.52.116:9200
-    #username: elastic
-    #password: 123456
   cloud:
     nacos:
       discovery:
