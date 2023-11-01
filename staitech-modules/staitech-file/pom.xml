@@ -142,10 +142,10 @@
 
         <!-- 以下为兔眼版本配置 -->
         <profile>
-            <!--108开发环境-->
-            <id>patssaas-eye-dev</id>
+            <!--开发环境-->
+            <id>eyedev</id>
             <properties>
-                <activatedProperties>patssaas-eye-dev</activatedProperties>
+                <activatedProperties>eyedev</activatedProperties>
                 <nacosNamespace>759db948-170d-496a-9505-e77d3381b736</nacosNamespace>
                 <nacosAddress>http://192.168.52.108:8848</nacosAddress>
                 <nacosGroup>DEFAULT_GROUP</nacosGroup>
@@ -153,10 +153,10 @@
             </properties>
         </profile>
         <profile>
-            <!-- 108开发环境patsaas-eye-dev-wlb -->
-            <id>patsaas-eye-dev-wlb</id>
+            <!-- 开发环境eyedevwlb -->
+            <id>eyedevwlb</id>
             <properties>
-                <activatedProperties>patsaas-eye-dev-wlb</activatedProperties>
+                <activatedProperties>eyedevwlb</activatedProperties>
                 <nacosNamespace>a1f59b06-a373-4676-98ae-3e5b27cfeae1</nacosNamespace>
                 <nacosAddress>http://192.168.52.108:8848</nacosAddress>
                 <nacosGroup>DEFAULT_GROUP</nacosGroup>
@@ -164,10 +164,10 @@
             </properties>
         </profile>
         <profile>
-            <!-- 开发环境patssaas-eye-dev-wf -->
-            <id>patssaas-eye-dev-wf</id>
+            <!-- 开发环境eyedevwf -->
+            <id>eyedevwf</id>
             <properties>
-                <activatedProperties>patssaas-eye-dev-wf</activatedProperties>
+                <activatedProperties>eyedevwf</activatedProperties>
                 <nacosNamespace>581f2930-2ab6-4bc4-8792-c0b6cb56945b</nacosNamespace>
                 <nacosAddress>http://192.168.52.108:8848</nacosAddress>
                 <nacosGroup>DEFAULT_GROUP</nacosGroup>
@@ -175,10 +175,10 @@
             </properties>
         </profile>
         <profile>
-            <!-- 开发环境patssaas-eye-dev-zmj  -->
-            <id>patssaas-eye-dev-zmj</id>
+            <!-- 开发环境eyedevzmj -->
+            <id>eyedevzmj</id>
             <properties>
-                <activatedProperties>patssaas-eye-dev-zmj</activatedProperties>
+                <activatedProperties>eyedevzmj</activatedProperties>
                 <nacosNamespace>bfed14f0-5013-42c6-a877-59375cdc830d</nacosNamespace>
                 <nacosAddress>http://192.168.52.108:8848</nacosAddress>
                 <nacosGroup>DEFAULT_GROUP</nacosGroup>
