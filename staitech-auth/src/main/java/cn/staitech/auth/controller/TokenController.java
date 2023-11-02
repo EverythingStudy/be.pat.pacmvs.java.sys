@@ -108,7 +108,7 @@ public class TokenController {
     @ApiOperation(value = "首页-双语切换")
     @GetMapping("/languageSwitching")
     public R languageSwitching(
-            @NotNull(message = "参数异常,未传入语言类型") @RequestParam(value = "language") @ApiParam(name = "language", value = "语言类型：英文en-us；中文zh-cn", required = true) String language
+            @NotNull(message = "{TokenController.languageSwitching.isnull}") @RequestParam(value = "language") @ApiParam(name = "language", value = "语言类型：英文en-us；中文zh-cn", required = true) String language
     ) {
 
         LoginUser loginUser = SecurityUtils.getLoginUser();
