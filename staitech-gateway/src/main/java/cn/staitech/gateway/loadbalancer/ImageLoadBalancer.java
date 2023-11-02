@@ -13,7 +13,6 @@ import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.cloud.gateway.support.NotFoundException;
 import org.springframework.http.server.reactive.ServerHttpRequest;
-import org.springframework.util.MultiValueMap;
 
 import java.util.List;
 
@@ -69,7 +68,7 @@ public class ImageLoadBalancer {
         /**
          * 20230915 需求为智能标注与智能评审负载分离，支持场景为两节点
          */
-        if (serviceId.equals("staitech-anno")) {
+        if (serviceId.equals("staitech-anno")&&instances.size()>1) {
             if (rawPath.indexOf("intelligentEvaluation")>0) {
                 for (ServiceInstance instance : instances) {
                     log.info("--------------uri:{}  ,host:{}  ,port:{}", instance.getUri(), instance.getHost(), instance.getPort());
@@ -88,24 +87,23 @@ public class ImageLoadBalancer {
             }
         }
 
-        if (serviceId.equals("staitech-openslide")) {
+        if (serviceId.equals("staitech-openslide")&&instances.size()>1) {
             if (request.getPath().value().equals("/bigPicture/uploadSlice")){
-                MultiValueMap<String, String> params = request.getQueryParams();
-                String param = request.getURI().getQuery().split("&")[1];
-                String imageId = param.split("=")[1];
-                log.info("网关处理大图像上传,图像imageId：[{}]",imageId);
-                int serviceIndex = Hashing.consistentHash(imageId.hashCode(),instances.size());
-                log.info("网关处理大图像上传,staitech-file在线服务数量:[{}],Hashing.consistentHash一致性hash值：[{}]",instances.size(),serviceIndex);
-                ServiceInstance serviceInstance = instances.get(serviceIndex);
-                log.info("网关处理大图像上传,选择服务实例：[{}]",serviceInstance.getHost());
-                return serviceInstance;
-            }
-            /*for (ServiceInstance instance : instances) {
-                log.info("--------------uri:{}  ,host:{}  ,port:{}", instance.getUri(), instance.getHost(), instance.getPort());
-                if (intelligentEvaluation.equals(instance.getHost())) {
-                    return instance;
+                log.info("网关处理大图像上传,url：[{}]",request.getURI());
+                try {
+                    String param = request.getURI().getQuery().split("&")[1];
+                    String imageId = param.split("=")[1];
+                    log.info("网关处理大图像上传,图像imageId：[{}]",imageId);
+                    int serviceIndex = Hashing.consistentHash(imageId.hashCode(),instances.size());
+                    log.info("网关处理大图像上传,staitech-openslide在线服务数量:[{}],Hashing.consistentHash一致性hash值：[{}]",instances.size(),serviceIndex);
+                    ServiceInstance serviceInstance = instances.get(serviceIndex);
+                    log.info("网关处理大图像上传,选择服务实例：[{}]",serviceInstance.getHost());
+                    return serviceInstance;
+                }catch (Exception e){
+                    log.error("网关处理大图像上传,服务路由异常:[{}]",e.getMessage());
+                    return instances.get(0);
                 }
-            }*/
+            }
         }
         return instances.get(RandomUtil.randomInt(instances.size()));
     }
