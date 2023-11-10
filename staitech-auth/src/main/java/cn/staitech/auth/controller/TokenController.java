@@ -101,7 +101,13 @@ public class TokenController {
             @ApiImplicitParam(name = "userName", value = "用户名称", required = true, dataType = "String", paramType = "query")})
     public R<PublicKeyGetOut> getPublicKey(@RequestParam("userName") String userName) {
 
-        return R.ok(sysLoginService.getPublicKey(userName));
+        String pattern = "^[a-zA-Z0-9]+$";
+        if(userName.matches(pattern)){
+            return R.ok(sysLoginService.getPublicKey(userName));
+        }else{
+            return R.fail("USERNAME_ERROR_FORMART");
+        }
+
 
     }
 

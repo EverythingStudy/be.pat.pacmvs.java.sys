@@ -18,6 +18,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.io.File;
+import java.text.NumberFormat;
 import java.text.ParseException;
 import java.util.Date;
 import java.util.List;
@@ -36,6 +38,9 @@ public class SysOrganizationServiceImpl implements SysOrganizationService {
     private SysOrganizationMapper organizationMapper;
     @Resource
     private SysOrganizationAuthorizationMapper organizationAuthorizationMapper;
+
+    private String basePath = File.separator + "home" + File.separator + "pat_saas";
+
 
     @Override
     public SysOrganizationAuthorization selectOrganizationAuthorizationPrimaryKey(Long organizationId) {
@@ -95,8 +100,44 @@ public class SysOrganizationServiceImpl implements SysOrganizationService {
             organizationAuthorization.setOrganizationId(organization.getOrganizationId());
             BeanUtils.copyProperties(req, organizationAuthorization);
             organizationAuthorizationMapper.insert(organizationAuthorization);
+            // 机构添加成功后，创建机构下的初始化文件
+            createInitFile(organization.getOrganizationId());
         }
         return res;
+    }
+
+    public void createInitFile(Long organizationId) {
+        String organizationFileName = "C" + geFourNumber(Math.toIntExact(organizationId));
+        String organizationFileUrl = basePath + File.separator + organizationFileName;
+        File organizationFile = new File(organizationFileUrl);
+        if(!organizationFile.exists() && !organizationFile.isDirectory()){
+            // 创建文件夹下的默认文件夹
+            if(organizationFile.mkdirs()){
+                String data = organizationFileUrl + File.separator + "Data";
+                String slides = organizationFileUrl + File.separator + "Slides";
+                String upload = organizationFileUrl + File.separator + "Upload";
+                createFile(data);
+                createFile(slides);
+                if(createFile(upload)){
+                    String zip = upload + File.separator + "json" + File.separator + "zip";
+                    createFile(zip);
+                }
+            }
+        }
+    }
+
+    public Boolean createFile(String url) {
+        File file = new File(url);
+        return file.mkdirs();
+    }
+
+
+
+    public static String geFourNumber(int number){
+        NumberFormat formatter = NumberFormat.getNumberInstance();
+        formatter.setMinimumIntegerDigits(3);
+        formatter.setGroupingUsed(false);
+        return formatter.format(number);
     }
 
     /**
