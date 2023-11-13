@@ -81,7 +81,12 @@ public class AuthFilter implements GlobalFilter, Ordered {
         String userkey = JwtUtils.getUserKey(claims);
         boolean islogin = redisService.hasKey(getTokenKey(userkey));
         if (!islogin) {
-            return unauthorizedResponse(exchange, MessageSource.M("LOGIN_STATUS_HAS_EXPIRED",language));
+          if("zh-cn".equals(language)){
+              return unauthorizedResponse(exchange, "登录状态已过期");
+          }else{
+              return unauthorizedResponse(exchange, "LOGIN_STATUS_HAS_EXPIRED");
+          }
+
         }
         String userid = JwtUtils.getUserId(claims);
         String username = JwtUtils.getUserName(claims);
