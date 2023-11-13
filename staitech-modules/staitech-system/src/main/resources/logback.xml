@@ -67,7 +67,8 @@
 	<root level="info">
 		<appender-ref ref="console" />
 	</root>
-	
+    <!--项目启动时，打印加载nacos的配置文件日志-->
+    <logger name="com.alibaba.cloud.nacos.client" level="debug"/>
 	<!--系统操作日志-->
     <root level="info">
         <appender-ref ref="file_info" />
