@@ -82,7 +82,8 @@ public class SysUserController extends BaseController {
     public R<LoginUser> info(@PathVariable("username") String username) {
         SysUser sysUser = userService.selectUserByUserNameExt(username);
         if (StringUtils.isNull(sysUser)) {
-            return R.fail(MessageSource.M("NO_USER"));
+            return R.fail("用户不存在!");
+            //return R.fail(MessageSource.M("NO_USER"));
         }
         // 角色集合
         Set<String> roles = permissionService.getRolePermission(sysUser.getUserId());
