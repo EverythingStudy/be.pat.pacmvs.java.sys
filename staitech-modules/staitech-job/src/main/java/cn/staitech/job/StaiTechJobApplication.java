@@ -20,7 +20,8 @@ import java.util.TimeZone;
 @EnableRyFeignClients
 @SpringBootApplication
 @MapperScan({"cn.staitech.job.mapper","cn.staitech.common.log.repository"})
-@EnableElasticsearchRepositories(basePackages = {"cn.staitech.common.log.elasticsearchRepositories"})
+@EnableElasticsearchRepositories(basePackages = {"cn.staitech.common.log.elasticsearchRepositories","cn.staitech.job.elasticsearchRepositories"})
+
 public class StaiTechJobApplication
 {
     public static void main(String[] args)

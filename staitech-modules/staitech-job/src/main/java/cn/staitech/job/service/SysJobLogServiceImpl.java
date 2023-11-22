@@ -1,21 +1,32 @@
 package cn.staitech.job.service;
 
 import java.util.List;
+
+import cn.staitech.common.core.utils.DateUtils;
+import cn.staitech.common.core.utils.bean.BeanUtils;
+import cn.staitech.job.domain.document.SysJobLogDoc;
+import cn.staitech.job.elasticsearchRepositories.JobESRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import cn.staitech.job.domain.SysJobLog;
 import cn.staitech.job.mapper.SysJobLogMapper;
+
 
 /**
  * 定时任务调度日志信息 服务层
  * 
  * @author staitech
  */
+@Slf4j
 @Service
 public class SysJobLogServiceImpl implements ISysJobLogService
 {
     @Autowired
     private SysJobLogMapper jobLogMapper;
+
+    @Autowired
+    private JobESRepository jobESRepository;
 
     /**
      * 获取quartz调度器日志的计划任务
@@ -49,6 +60,12 @@ public class SysJobLogServiceImpl implements ISysJobLogService
     @Override
     public void addJobLog(SysJobLog jobLog)
     {
+        SysJobLogDoc sysJobLogDoc=new SysJobLogDoc();
+        BeanUtils.copyProperties(jobLog,sysJobLogDoc);
+        sysJobLogDoc.setCreateTime(DateUtils.dateTimeNow("yyyy-MM-dd HH:mm:ss"));
+        //写入es
+        jobESRepository.save(sysJobLogDoc);
+        //写入数据库
         jobLogMapper.insertJobLog(jobLog);
     }
 

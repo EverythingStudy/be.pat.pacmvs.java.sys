@@ -18,4 +18,7 @@ public interface EsConsts {
      */
     String INDEX_LOGIN_LOG = "loginlog";
 
+
+    String INDEX_JOB_LOG="joblog";
+
 }
