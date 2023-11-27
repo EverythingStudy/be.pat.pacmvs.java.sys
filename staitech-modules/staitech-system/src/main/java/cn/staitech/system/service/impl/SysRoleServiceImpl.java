@@ -19,7 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.*;
-import java.util.stream.Collectors;
 
 import static cn.staitech.common.core.constant.SysRoleConstant.*;
 import static cn.staitech.common.core.constant.UserConstants.*;
@@ -120,15 +119,15 @@ public class SysRoleServiceImpl implements ISysRoleService {
      */
     @Override
     public List<SysRole> optionselect() {
-
         List<SysRole> roles = roleMapper.selectRoleList(new SysRoleQueryVO());
-        Long userId = SecurityUtils.getUserId();
+        return roles;
+/*        Long userId = SecurityUtils.getUserId();
         if (SysUser.isAdmin(userId)) {
             return roles;
         } else {
             List<SysRole> resp = roles.stream().filter(r -> !r.isAdmin()).collect(Collectors.toList());
             return resp;
-        }
+        }*/
     }
 
     /**
