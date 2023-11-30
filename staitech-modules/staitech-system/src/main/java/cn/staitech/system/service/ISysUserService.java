@@ -4,7 +4,6 @@ import java.util.List;
 
 import cn.staitech.common.core.domain.PageResponse;
 import cn.staitech.common.core.domain.R;
-import cn.staitech.system.api.domain.SpecialRole;
 import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.api.domain.SysUserExt;
 import cn.staitech.system.domain.user.in.*;
