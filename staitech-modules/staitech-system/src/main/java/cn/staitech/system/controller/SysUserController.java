@@ -63,7 +63,7 @@ public class SysUserController extends BaseController {
      * @return 用户列表
      */
     @ApiOperation(value = "用户列表接口-分页")
-    @RequiresPermissions(value = {"system:user:query", "projectConfig:users:list"}, logical = Logical.OR)
+    // @RequiresPermissions(value = {"system:user:query", "projectConfig:users:list"}, logical = Logical.OR)
     @PostMapping("/list")
     public R<PageResponse<SysUser>> list(@RequestBody @Validated UserListQeuryIn req) {
         PageResponse<SysUser> resp = userService.selectUserListExt(req);
