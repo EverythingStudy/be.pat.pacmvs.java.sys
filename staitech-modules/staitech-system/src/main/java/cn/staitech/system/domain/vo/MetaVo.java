@@ -5,11 +5,10 @@ import io.swagger.annotations.ApiModelProperty;
 
 /**
  * 路由显示信息
- * 
+ *
  * @author staitech
  */
-public class MetaVo
-{
+public class MetaVo {
     /**
      * 设置该路由在侧边栏和面包屑中展示的名字
      */
@@ -41,20 +40,24 @@ public class MetaVo
     @ApiModelProperty(value = "权限标识")
     private String perms;
 
-    public MetaVo()
-    {
+    @ApiModelProperty(value = " 该页面铺满横向布局，默认false")
+    private boolean fullWidth;
+    @ApiModelProperty(value = "该页面不需要填充整个页面，默认false")
+    private boolean noFit;
+    @ApiModelProperty(value = "该页面不需要app-header，默认false")
+    private boolean noHeader;
+
+    public MetaVo() {
     }
 
-    public MetaVo(String title, String icon,Long menuId,String perms)
-    {
+    public MetaVo(String title, String icon, Long menuId, String perms) {
         this.title = title;
         this.icon = icon;
         this.menuId = menuId;
         this.perms = perms;
     }
 
-    public MetaVo(String title, String icon, boolean noCache,Long menuId,String perms)
-    {
+    public MetaVo(String title, String icon, boolean noCache, Long menuId, String perms) {
         this.title = title;
         this.icon = icon;
         this.noCache = noCache;
@@ -62,8 +65,7 @@ public class MetaVo
         this.perms = perms;
     }
 
-    public MetaVo(String title, String icon, String link,Long menuId,String perms)
-    {
+    public MetaVo(String title, String icon, String link, Long menuId, String perms) {
         this.title = title;
         this.icon = icon;
         this.link = link;
@@ -71,76 +73,125 @@ public class MetaVo
         this.perms = perms;
     }
 
-    public MetaVo(String title, String icon, boolean noCache, String link,Long menuId,String perms)
-    {
+    public MetaVo(String title, String icon, boolean noCache, String link, Long menuId, String perms) {
         this.title = title;
         this.icon = icon;
         this.noCache = noCache;
-        if (StringUtils.ishttp(link))
-        {
+        if (StringUtils.ishttp(link)) {
             this.link = link;
         }
         this.menuId = menuId;
         this.perms = perms;
     }
 
-    public boolean isNoCache()
-    {
+    public MetaVo(String title, String icon, boolean noCache, String link, Long menuId, String perms, boolean fullWidth, boolean noFit, boolean noHeader) {
+        this.title = title;
+        this.icon = icon;
+        this.noCache = noCache;
+        if (StringUtils.ishttp(link)) {
+            this.link = link;
+        }
+        this.menuId = menuId;
+        this.perms = perms;
+        this.fullWidth = fullWidth;
+        this.noFit = noFit;
+        this.noHeader = noHeader;
+    }
+    public MetaVo(String title, String icon, Long menuId, String perms,boolean fullWidth,boolean noFit,boolean noHeader) {
+        this.title = title;
+        this.icon = icon;
+        this.noCache = noCache;
+        if (StringUtils.ishttp(link)) {
+            this.link = link;
+        }
+        this.menuId = menuId;
+        this.perms = perms;
+        this.fullWidth=fullWidth;
+        this.noFit=noFit;
+        this.noHeader=noHeader;
+    }
+    public MetaVo(String title, String icon, String link, Long menuId, String perms,boolean fullWidth,boolean noFit,boolean noHeader) {
+        this.title = title;
+        this.icon = icon;
+        if (StringUtils.ishttp(link)) {
+            this.link = link;
+        }
+        this.menuId = menuId;
+        this.perms = perms;
+        this.fullWidth=fullWidth;
+        this.noFit=noFit;
+        this.noHeader=noHeader;
+    }
+
+    public boolean isFullWidth() {
+        return fullWidth;
+    }
+
+    public void setFullWidth(boolean fullWidth) {
+        this.fullWidth = fullWidth;
+    }
+
+    public boolean isNoFit() {
+        return noFit;
+    }
+
+    public void setNoFit(boolean noFit) {
+        this.noFit = noFit;
+    }
+
+    public boolean isNoHeader() {
+        return noHeader;
+    }
+
+    public void setNoHeader(boolean noHeader) {
+        this.noHeader = noHeader;
+    }
+
+    public boolean isNoCache() {
         return noCache;
     }
 
-    public void setNoCache(boolean noCache)
-    {
+    public void setNoCache(boolean noCache) {
         this.noCache = noCache;
     }
 
-    public String getTitle()
-    {
+    public String getTitle() {
         return title;
     }
 
-    public void setTitle(String title)
-    {
+    public void setTitle(String title) {
         this.title = title;
     }
 
-    public String getIcon()
-    {
+    public String getIcon() {
         return icon;
     }
 
-    public void setIcon(String icon)
-    {
+    public void setIcon(String icon) {
         this.icon = icon;
     }
 
-    public String getLink()
-    {
+    public String getLink() {
         return link;
     }
 
-    public void setLink(String link)
-    {
+    public void setLink(String link) {
         this.link = link;
     }
 
-    public Long getMenuId()
-    {
+    public Long getMenuId() {
         return menuId;
     }
 
-    public void setMenuId(Long menuId)
-    {
+    public void setMenuId(Long menuId) {
         this.menuId = menuId;
     }
 
-    public String getPerms()
-    {
+    public String getPerms() {
         return perms;
     }
 
-    public void setPerms(String perms)
-    {
+    public void setPerms(String perms) {
         this.perms = perms;
     }
 }
