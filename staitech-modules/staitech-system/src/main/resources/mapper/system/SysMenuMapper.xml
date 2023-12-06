@@ -27,6 +27,9 @@
         <result property="remark" column="remark"/>
         <result property="isFunctionalModules" column="is_functional_modules"/>
         <result property="menuNameEn" column="menu_name_en"/>
+        <result property="fullWidth" column="full_width"/>
+        <result property="noFit" column="no_fit"/>
+        <result property="noHeader" column="no_header"/>
     </resultMap>
 
     <sql id="selectMenuVo">
@@ -46,6 +49,9 @@
                ifnull(perms, '') as perms,
                icon,
                is_functional_modules,
+               full_width,
+               no_fit,
+               no_header,
                create_time
         from sys_menu
     </sql>
