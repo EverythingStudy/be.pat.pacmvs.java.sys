@@ -160,7 +160,8 @@ public class SysMenuServiceImpl implements ISysMenuService {
             router.setHidden("1".equals(menu.getVisible()));
             router.setName(getRouteName(menu));
             router.setPath(getRouterPath(menu));
-            router.setComponent(getComponent(menu));
+            //router.setComponent(getComponent(menu));
+            router.setComponent(menu.getComponent());
             router.setQuery(menu.getQuery());
 //            router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache()), menu.getPath(), menu.getMenuId(), menu.getPerms()));
             router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache().toString()), menu.getPath(), menu.getMenuId(), menu.getPerms(),
