@@ -308,6 +308,9 @@
                         m.menu_type,
                         m.icon,
                         m.order_num,
+                        m.full_width,
+                        m.no_fit,
+                        m.no_header,
                         m.is_functional_modules,
                         m.create_time
         from sys_menu m
@@ -332,6 +335,9 @@
                         m.menu_type,
                         m.icon,
                         m.order_num,
+                        m.full_width,
+                        m.no_fit,
+                        m.no_header,
                         m.is_functional_modules,
                         m.create_time
         from sys_menu m
