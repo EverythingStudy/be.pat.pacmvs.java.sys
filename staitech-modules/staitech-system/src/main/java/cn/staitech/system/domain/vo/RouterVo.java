@@ -69,27 +69,19 @@ public class RouterVo {
     @ApiModelProperty(value = "是否为模块0:是功能模块；1：不是功能模块")
     private String isFunctionalModules;
 
+
+    /**
+     * 子路由
+     */
     private List<RouterVo> children;
 
     @ApiModelProperty(value = "菜单ID")
     private Long menuId;
 
-    @ApiModelProperty(value = "父id")
-    private Long parentId;
-
     @ApiModelProperty(value = "权限标识")
     private String perms;
 
-    @ApiModelProperty(value = "菜单名称")
-    private String menuName;
 
-    public Long getParentId() {
-        return parentId;
-    }
-
-    public void setParentId(Long parentId) {
-        this.parentId = parentId;
-    }
 
     public String getMenuName() {
         return menuName;
@@ -98,6 +90,9 @@ public class RouterVo {
     public void setMenuName(String menuName) {
         this.menuName = menuName;
     }
+
+    @ApiModelProperty(value = "菜单名称")
+    private String menuName;
 
     public String getMenuNameEn() {
         return menuNameEn;
@@ -122,6 +117,7 @@ public class RouterVo {
     public void setPerms(String perms) {
         this.perms = perms;
     }
+
 
     public String getName() {
         return name;
