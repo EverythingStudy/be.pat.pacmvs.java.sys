@@ -5,6 +5,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.util.List;
 
 
 /**
@@ -22,7 +23,7 @@ public interface RemoteLabelService {
     JSONObject Standard(JSONObject labelEntity);
 
     @PostMapping(value = "/marking",consumes= MediaType.APPLICATION_JSON_VALUE)
-    JSONObject marking(JSONObject labelEntity);
+    JSONObject marking(List<JSONObject> labelEntity);
 
     @PostMapping(value = "/algo_examine",consumes= MediaType.APPLICATION_JSON_VALUE)
     JSONObject algoExamine(JSONObject labelEntity);
