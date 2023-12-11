@@ -87,9 +87,39 @@ public class SysMenu extends BaseEntity
 
     @ApiModelProperty(value = "路由名字（英文）")
     private String menuNameEn;
+    @ApiModelProperty(value = " 该页面铺满横向布局，0:false;1:true")
+    private String fullWidth;
+    @ApiModelProperty(value = "该页面不需要填充整个页面，0:false;1:true")
+    private String noFit;
+    @ApiModelProperty(value = "该页面不需要app-header，0:false;1:true")
+    private String noHeader;
 
     /** 子菜单 */
     private List<SysMenu> children = new ArrayList<SysMenu>();
+
+    public String getFullWidth() {
+        return fullWidth;
+    }
+
+    public void setFullWidth(String fullWidth) {
+        this.fullWidth = fullWidth;
+    }
+
+    public String getNoFit() {
+        return noFit;
+    }
+
+    public void setNoFit(String noFit) {
+        this.noFit = noFit;
+    }
+
+    public String getNoHeader() {
+        return noHeader;
+    }
+
+    public void setNoHeader(String noHeader) {
+        this.noHeader = noHeader;
+    }
 
     public String getMenuNameEn() {
         return menuNameEn;

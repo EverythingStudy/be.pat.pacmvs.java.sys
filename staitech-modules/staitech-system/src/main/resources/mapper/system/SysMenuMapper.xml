@@ -27,6 +27,9 @@
         <result property="remark" column="remark"/>
         <result property="isFunctionalModules" column="is_functional_modules"/>
         <result property="menuNameEn" column="menu_name_en"/>
+        <result property="fullWidth" column="full_width"/>
+        <result property="noFit" column="no_fit"/>
+        <result property="noHeader" column="no_header"/>
     </resultMap>
 
     <sql id="selectMenuVo">
@@ -46,6 +49,9 @@
                ifnull(perms, '') as perms,
                icon,
                is_functional_modules,
+               full_width,
+               no_fit,
+               no_header,
                create_time
         from sys_menu
     </sql>
@@ -221,6 +227,9 @@
             <if test="remark != null and remark != ''">remark = #{remark},</if>
             <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
             <if test="isFunctionalModules != null and isFunctionalModules != ''">is_functional_modules = #{isFunctionalModules},</if>
+            <if test="fullWidth != null and fullWidth != ''">full_width = #{fullWidth},</if>
+            <if test="noFit != null and noFit != ''">no_fit = #{noFit},</if>
+            <if test="noHeader != null and noHeader != ''">no_header = #{noHeader},</if>
             update_time = sysdate()
         </set>
         where menu_id = #{menuId}
@@ -246,6 +255,9 @@
         <if test="remark != null and remark != ''">remark,</if>
         <if test="createBy != null and createBy != ''">create_by,</if>
         <if test="isFunctionalModules != null and createBy != ''">is_functional_modules,</if>
+        <if test="fullWidth != null and fullWidth != ''">full_width,</if>
+        <if test="noFit != null and noFit != ''">no_fit,</if>
+        <if test="noHeader != null and noHeader != ''">no_header,</if>
 
         create_time
         )values(
@@ -267,6 +279,9 @@
         <if test="remark != null and remark != ''">#{remark},</if>
         <if test="createBy != null and createBy != ''">#{createBy},</if>
         <if test="isFunctionalModules != null and isFunctionalModules != ''">#{isFunctionalModules},</if>
+        <if test="fullWidth != null and fullWidth != ''">#{fullWidth},</if>
+        <if test="noFit != null and noFit != ''">#{noFit},</if>
+        <if test="noHeader != null and noHeader != ''">#{noHeader},</if>
         sysdate()
         )
     </insert>
