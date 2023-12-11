@@ -269,10 +269,10 @@
             <id>eyetest</id>
             <properties>
                 <activatedProperties>eyetest</activatedProperties>
-                <nacosNamespace>eyetest</nacosNamespace>
-                <nacosAddress>http://192.168.160.105:8848</nacosAddress>
+                <nacosNamespace>7d2b785e-156a-486c-afc1-d4939f13949e</nacosNamespace>
+                <nacosAddress>http://172.17.0.1:8848</nacosAddress>
                 <nacosGroup>DEFAULT_GROUP</nacosGroup>
-                <serverAddr>192.168.160.105:8848</serverAddr>
+                <serverAddr>172.17.0.1:8848</serverAddr>
             </properties>
         </profile>
     </profiles>
