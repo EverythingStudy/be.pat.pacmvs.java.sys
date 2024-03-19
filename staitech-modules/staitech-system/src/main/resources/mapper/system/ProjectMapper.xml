@@ -43,7 +43,7 @@
                  left join tb_pathological_indicator as pi on pi.indicator_id = p.indicator_id
                  left join tb_species as s on s.species_id=p.species_id
                  left join tb_product_series as ps on ps.product_series_id=p.product_series_id
-                where p.project_id=#{projectId} and p.organization_id={organizationId} limit 1
+                where p.project_id=#{projectId} and s.organization_id={organizationId} limit 1
     </select>
 
 
