@@ -37,13 +37,13 @@
 
 
     <!--查询项目信息-->
-    <select id="projectDetails" parameterType="java.lang.Long" resultMap="ProjectResult">
+    <select id="projectDetails" parameterType="cn.staitech.system.domain.vo.project.ProjectDetailsOut" resultMap="ProjectResult">
         select p.*, pi.indicator_name,pi.indicator_name_en, s.name as species_name, s.name_en as species_name_en ,ps.name as product_series,ps.name_en as product_series_en
         from tb_project as p
                  left join tb_pathological_indicator as pi on pi.indicator_id = p.indicator_id
                  left join tb_species as s on s.species_id=p.species_id
                  left join tb_product_series as ps on ps.product_series_id=p.product_series_id
-                where p.project_id=#{projectId} limit 1
+                where p.project_id=#{projectId} and s.organization_id={organizationId} limit 1
     </select>
 
 

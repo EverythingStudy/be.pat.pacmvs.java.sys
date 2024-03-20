@@ -8,7 +8,7 @@ public interface ProjectMapper {
     /**
      * 项目详情
      * */
-    ProjectDetailsOut projectDetails(Long projectId);
+    ProjectDetailsOut projectDetails(ProjectDetailsOut projectDetailsOut);
 
 
 }
