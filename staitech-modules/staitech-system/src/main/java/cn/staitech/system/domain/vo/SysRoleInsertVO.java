@@ -52,6 +52,9 @@ public class SysRoleInsertVO implements Serializable {
     @ApiModelProperty(value = "功能权限", required = true)
     private Long[] menuIds;
 
+
+    @ApiModelProperty(value ="模块id", hidden = true)
+    private Long moduleId;
     /**
      * 角色描述
      */

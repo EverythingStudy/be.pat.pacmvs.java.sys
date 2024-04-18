@@ -1,19 +1,26 @@
 package cn.staitech.system.service.impl;
 
 import cn.hutool.core.util.ObjectUtil;
+import cn.staitech.common.core.domain.R;
 import cn.staitech.common.core.exception.ServiceException;
 import cn.staitech.common.core.utils.SpringUtils;
 import cn.staitech.common.core.utils.StringUtils;
+import cn.staitech.common.core.utils.bean.BeanUtils;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.api.domain.SysUser;
+import cn.staitech.system.domain.SysMenu;
 import cn.staitech.system.domain.SysRoleDept;
 import cn.staitech.system.domain.SysRoleMenu;
 import cn.staitech.system.domain.SysUserRole;
+import cn.staitech.system.domain.vo.RoleInfoOut;
 import cn.staitech.system.domain.vo.SysRoleQueryVO;
 import cn.staitech.system.mapper.*;
 import cn.staitech.system.service.ISysRoleService;
 import cn.staitech.system.utils.MessageSource;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,6 +37,7 @@ import static cn.staitech.common.core.utils.SysRoleUtil.getSort;
  * @author staitech
  */
 @Service
+@Slf4j
 public class SysRoleServiceImpl implements ISysRoleService {
     @Resource
     private SysRoleMapper roleMapper;
@@ -45,6 +53,8 @@ public class SysRoleServiceImpl implements ISysRoleService {
 
     @Resource
     private SysUserMapper sysUserMapper;
+    @Resource
+    private SysMenuMapper menuMapper;
 
     /**
      * 根据条件分页查询角色数据
@@ -329,6 +339,15 @@ public class SysRoleServiceImpl implements ISysRoleService {
             sysRoleMenu.setMenuId(menuId);
             list.add(sysRoleMenu);
         }
+
+        List<Long> longs = Arrays.asList(role.getMenuIds());
+        if(CollectionUtils.isNotEmpty(longs)&&!longs.contains(role.getModuleId())){
+            SysRoleMenu sysRoleMenu = new SysRoleMenu();
+            sysRoleMenu.setRoleId(role.getRoleId());
+            sysRoleMenu.setMenuId(role.getModuleId());
+            list.add(sysRoleMenu);
+        }
+
         if (list.size() > 0) {
             rows = roleMenuMapper.batchRoleMenu(list);
         }
@@ -445,5 +464,31 @@ public class SysRoleServiceImpl implements ISysRoleService {
             list.add(ur);
         }
         return userRoleMapper.batchUserRole(list);
+    }
+
+    @Override
+    public R<RoleInfoOut> getInfoById(Long roleId) {
+        log.info("根据id获得角色详情接口开始：");
+        SysRole sysRole = roleMapper.selectRoleById(roleId);
+        if(ObjectUtil.isEmpty(sysRole)){
+
+        }
+        RoleInfoOut resp = new RoleInfoOut();
+        BeanUtils.copyProperties(sysRole, resp);
+        List<SysMenu> menuList = menuMapper.getMenuList(roleId);
+        List<Long> retData = new ArrayList<>();
+        if(CollectionUtils.isNotEmpty(menuList)){
+            for (SysMenu sysMenu : menuList) {
+                if(!retData.contains(sysMenu.getMenuId())){
+                    retData.add(sysMenu.getMenuId());
+                }
+
+                if(sysMenu.getParentId()==0L){
+                    resp.setModuleId(sysMenu.getMenuId());
+                }
+            }
+        }
+        resp.setMenuIds(retData);
+        return R.ok(resp);
     }
 }

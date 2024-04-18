@@ -3,8 +3,10 @@ package cn.staitech.system.service;
 import java.util.List;
 import java.util.Set;
 
+import cn.staitech.common.core.domain.R;
 import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.domain.SysUserRole;
+import cn.staitech.system.domain.vo.RoleInfoOut;
 import cn.staitech.system.domain.vo.SysRoleQueryVO;
 
 /**
@@ -177,4 +179,6 @@ public interface ISysRoleService {
      * @return 结果
      */
     int insertAuthUsers(Long roleId, Long[] userIds);
+
+    R<RoleInfoOut> getInfoById(Long roleId);
 }

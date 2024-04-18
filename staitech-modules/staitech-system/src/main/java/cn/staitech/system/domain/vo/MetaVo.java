@@ -37,6 +37,9 @@ public class MetaVo {
     @ApiModelProperty(value = "菜单ID")
     private Long menuId;
 
+    @ApiModelProperty(value = "菜单父ID")
+    private Long parentId;
+
     @ApiModelProperty(value = "权限标识")
     private String perms;
 
@@ -84,7 +87,8 @@ public class MetaVo {
         this.perms = perms;
     }
 
-    public MetaVo(String title, String icon, boolean noCache, String link, Long menuId, String perms, boolean fullWidth, boolean noFit, boolean noHeader) {
+    public MetaVo(String title,Long parentId, String icon, boolean noCache, String link, Long menuId, String perms, boolean fullWidth, boolean noFit, boolean noHeader) {
+        this.parentId=parentId;
         this.title = title;
         this.icon = icon;
         this.noCache = noCache;
@@ -97,7 +101,8 @@ public class MetaVo {
         this.noFit = noFit;
         this.noHeader = noHeader;
     }
-    public MetaVo(String title, String icon, Long menuId, String perms,boolean fullWidth,boolean noFit,boolean noHeader) {
+    public MetaVo(String title,Long parentId, String icon, Long menuId, String perms,boolean fullWidth,boolean noFit,boolean noHeader) {
+        this.parentId=parentId;
         this.title = title;
         this.icon = icon;
         this.noCache = noCache;
@@ -110,7 +115,8 @@ public class MetaVo {
         this.noFit=noFit;
         this.noHeader=noHeader;
     }
-    public MetaVo(String title, String icon, String link, Long menuId, String perms,boolean fullWidth,boolean noFit,boolean noHeader) {
+    public MetaVo(String title, Long parentId,String icon, String link, Long menuId, String perms,boolean fullWidth,boolean noFit,boolean noHeader) {
+        this.parentId=parentId;
         this.title = title;
         this.icon = icon;
         if (StringUtils.ishttp(link)) {
@@ -193,5 +199,13 @@ public class MetaVo {
 
     public void setPerms(String perms) {
         this.perms = perms;
+    }
+
+    public Long getParentId() {
+        return parentId;
+    }
+
+    public void setParentId(Long parentId) {
+        this.parentId = parentId;
     }
 }

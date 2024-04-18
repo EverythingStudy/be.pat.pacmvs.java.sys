@@ -184,7 +184,7 @@ public class SysMenuController extends BaseController {
     @GetMapping("/getRouters")
     public R<List<RouterVo>> getRouters() {
         Long userId = SecurityUtils.getUserId();
-        List<SysMenu> menus = menuService.selectMenuTree(userId);
+        List<SysMenu> menus = menuService.getRouters(userId);
         return R.ok(menuService.buildMenus(menus));
     }
 
