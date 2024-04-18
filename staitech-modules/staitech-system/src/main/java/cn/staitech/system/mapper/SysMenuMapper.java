@@ -66,6 +66,8 @@ public interface SysMenuMapper
      */
     public List<Long> selectMenuListByRoleId(@Param("roleId") Long roleId, @Param("menuCheckStrictly") boolean menuCheckStrictly);
 
+    List<SysMenu> getMenuList(Long roleId);
+
     /**
      * 根据菜单ID查询信息
      * 
@@ -125,4 +127,5 @@ public interface SysMenuMapper
      * */
     public List<SysMenu> selectMenuTreeByUser(Long userId);
 
+    List<SysMenu> getRouters();
 }

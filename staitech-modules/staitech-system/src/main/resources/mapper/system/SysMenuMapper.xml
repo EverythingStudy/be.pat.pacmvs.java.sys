@@ -155,7 +155,7 @@
                  left join sys_role ro on ur.role_id = ro.role_id
                  left join sys_user u on ur.user_id = u.user_id
         where u.user_id = #{userId}
-          and m.menu_type in ('M', 'C','F')
+          and m.menu_type in ('M', 'C', 'F')
           and m.status = 0
           AND ro.status = 0
         order by m.parent_id, m.order_num
@@ -170,6 +170,14 @@
         <!--            and m.menu_id not in (select m.parent_id from sys_menu m inner join sys_role_menu rm on m.menu_id =-->
         <!--            rm.menu_id and rm.role_id = #{roleId})-->
         <!--        </if>-->
+        order by m.parent_id, m.order_num
+    </select>
+
+    <select id="getMenuList" resultType="cn.staitech.system.domain.SysMenu">
+        select m.menu_id menuId,m.parent_id parentId
+        from sys_menu m
+        left join sys_role_menu rm on m.menu_id = rm.menu_id
+        where rm.role_id = #{roleId}
         order by m.parent_id, m.order_num
     </select>
 
@@ -226,7 +234,9 @@
             <if test="icon !=null and icon != ''">icon = #{icon},</if>
             <if test="remark != null and remark != ''">remark = #{remark},</if>
             <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
-            <if test="isFunctionalModules != null and isFunctionalModules != ''">is_functional_modules = #{isFunctionalModules},</if>
+            <if test="isFunctionalModules != null and isFunctionalModules != ''">is_functional_modules =
+                #{isFunctionalModules},
+            </if>
             <if test="fullWidth != null and fullWidth != ''">full_width = #{fullWidth},</if>
             <if test="noFit != null and noFit != ''">no_fit = #{noFit},</if>
             <if test="noHeader != null and noHeader != ''">no_header = #{noHeader},</if>
@@ -351,6 +361,34 @@
           AND ro.STATUS = 0
         ORDER BY m.parent_id,
                  m.order_num
+    </select>
+
+    <select id="getRouters" resultMap="SysMenuResult">
+        select distinct m.menu_id,
+                        m.parent_id,
+                        m.menu_name,
+                        m.menu_name_en,
+                        m.path,
+                        m.component,
+                        m.`query`,
+                        m.visible,
+                        m.status,
+                        ifnull(m.perms, '') as perms,
+                        m.is_frame,
+                        m.is_cache,
+                        m.menu_type,
+                        m.icon,
+                        m.order_num,
+                        m.full_width,
+                        m.no_fit,
+                        m.no_header,
+                        m.is_functional_modules,
+                        m.create_time
+        from sys_menu m
+        where m.menu_type in ('M', 'C')
+          and m.status = 0
+          and m.menu_id in (1,5,6,8,7)
+        order by m.parent_id, m.order_num
     </select>
 
 </mapper> 

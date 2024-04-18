@@ -15,6 +15,7 @@ import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.domain.SysUserRole;
+import cn.staitech.system.domain.vo.RoleInfoOut;
 import cn.staitech.system.domain.vo.SysRoleInsertVO;
 import cn.staitech.system.domain.vo.SysRoleQueryVO;
 import cn.staitech.system.domain.vo.SysRoleUpdateVO;
@@ -169,12 +170,26 @@ public class SysRoleController extends BaseController {
      * @param roleId
      * @return
      */
-    @ApiOperation(value = "根据角色ID获取详细信息", notes = "YangLei", response = SysRole.class)
+    /*@ApiOperation(value = "根据角色ID获取详细信息", notes = "YangLei", response = SysRole.class)
     @RequiresPermissions("system:role:query")
     @GetMapping(value = "/{roleId}")
     public R<SysRole> getInfo(@PathVariable Long roleId) {
         roleService.checkRoleDataScope(roleId);
         return R.ok(roleService.selectRoleById(roleId), MessageSource.M("OPERATE_SUCCEED"));
+    }*/
+    /**
+     * 根据角色ID获取详细信息
+     *
+     * @param roleId
+     * @return
+     */
+    @ApiOperation(value = "根据角色ID获取详细信息")
+    @RequiresPermissions("system:role:query")
+    @GetMapping(value = "/{roleId}")
+    public R<RoleInfoOut> getInfo(@PathVariable Long roleId) {
+        roleService.checkRoleDataScope(roleId);
+        return roleService.getInfoById(roleId);
+
     }
 
     /**

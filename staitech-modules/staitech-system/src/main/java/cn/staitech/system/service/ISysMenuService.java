@@ -149,4 +149,9 @@ public interface ISysMenuService {
      * 获取路由
      * */
     List<SysMenu> selectMenuTree(Long userId);
+
+    /**
+     * 获取路由
+     * */
+    List<SysMenu> getRouters(Long userId);
 }
