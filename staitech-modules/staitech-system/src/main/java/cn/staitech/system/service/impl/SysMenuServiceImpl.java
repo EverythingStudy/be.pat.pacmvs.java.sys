@@ -164,7 +164,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
             router.setComponent(menu.getComponent());
             router.setQuery(menu.getQuery());
 //            router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache()), menu.getPath(), menu.getMenuId(), menu.getPerms()));
-            router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache().toString()), menu.getPath(), menu.getMenuId(), menu.getPerms(),
+            router.setMeta(new MetaVo(menu.getMenuName(), menu.getParentId(),menu.getIcon(), StringUtils.equals("1", menu.getIsCache().toString()), menu.getPath(), menu.getMenuId(), menu.getPerms(),
                     StringUtils.equals("1", menu.getFullWidth()), StringUtils.equals("1", menu.getNoFit()), StringUtils.equals("1", menu.getNoHeader())));
             router.setMenuId(menu.getMenuId());
             router.setPerms(menu.getPerms());
@@ -194,7 +194,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
                 children.setComponent(menu.getComponent());
                 children.setName(StringUtils.capitalize(menu.getPath()));
                 //children.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache()), menu.getPath(), menu.getMenuId(), menu.getPerms()));
-                children.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache().toString()), menu.getPath(), menu.getMenuId(), menu.getPerms(),
+                children.setMeta(new MetaVo(menu.getMenuName(),menu.getParentId(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache().toString()), menu.getPath(), menu.getMenuId(), menu.getPerms(),
                         StringUtils.equals("1", menu.getFullWidth()), StringUtils.equals("1", menu.getNoFit()), StringUtils.equals("1", menu.getNoHeader())));
                 children.setQuery(menu.getQuery());
                 router.setIcon(menu.getIcon());
@@ -203,7 +203,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
                 router.setChildren(childrenList);
             } else if (menu.getParentId().intValue() == 0 && isInnerLink(menu)) {
                 //router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), menu.getMenuId(), menu.getPerms()));
-                router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), menu.getMenuId(), menu.getPerms(), StringUtils.equals("1", menu.getFullWidth()), StringUtils.equals("1", menu.getNoFit()), StringUtils.equals("1", menu.getNoHeader())));
+                router.setMeta(new MetaVo(menu.getMenuName(),menu.getParentId(), menu.getIcon(), menu.getMenuId(), menu.getPerms(), StringUtils.equals("1", menu.getFullWidth()), StringUtils.equals("1", menu.getNoFit()), StringUtils.equals("1", menu.getNoHeader())));
 
                 router.setPath("/");
                 List<RouterVo> childrenList = new ArrayList<RouterVo>();
@@ -213,7 +213,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
                 children.setComponent(UserConstants.INNER_LINK);
                 children.setName(StringUtils.capitalize(routerPath));
                // children.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), menu.getPath(), menu.getMenuId(), menu.getPerms()));
-                children.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), menu.getPath(), menu.getMenuId(), menu.getPerms(), StringUtils.equals("1", menu.getFullWidth()), StringUtils.equals("1", menu.getNoFit()), StringUtils.equals("1", menu.getNoHeader())
+                children.setMeta(new MetaVo(menu.getMenuName(),menu.getParentId(), menu.getIcon(), menu.getPath(), menu.getMenuId(), menu.getPerms(), StringUtils.equals("1", menu.getFullWidth()), StringUtils.equals("1", menu.getNoFit()), StringUtils.equals("1", menu.getNoHeader())
                 ));
                 router.setIcon(menu.getIcon());
                 router.setIsFunctionalModules(menu.getIsFunctionalModules());
@@ -514,6 +514,18 @@ public class SysMenuServiceImpl implements ISysMenuService {
         List<SysMenu> menus;
         if (SecurityUtils.isAdmin(userId)) {
             menus = menuMapper.selectMenuTrees();
+        } else {
+            menus = menuMapper.selectMenuTreeByUser(userId);
+        }
+        return getChildPerms(menus, 0);
+    }
+
+    @Override
+    public List<SysMenu> getRouters(Long userId) {
+
+        List<SysMenu> menus;
+        if (SecurityUtils.isAdmin(userId)) {
+            menus = menuMapper.getRouters();
         } else {
             menus = menuMapper.selectMenuTreeByUser(userId);
         }

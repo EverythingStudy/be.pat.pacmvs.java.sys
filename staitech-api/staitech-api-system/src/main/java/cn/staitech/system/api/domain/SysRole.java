@@ -121,6 +121,9 @@ public class SysRole implements Serializable {
     @ApiModelProperty(value = "功能权限", required = true)
     private Long[] menuIds;
 
+
+    @ApiModelProperty(value ="模块id", hidden = true)
+    private Long moduleId;
     /**
      * 部门组（数据权限）
      */

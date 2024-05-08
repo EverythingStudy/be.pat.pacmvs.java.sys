@@ -33,6 +33,9 @@ public class SysRoleUpdateVO implements Serializable {
     @ApiModelProperty(value = "角色ID", required = true)
     private Long roleId;
 
+    @ApiModelProperty("模块id")
+    private Long moduleId;
+
     /**
      * 角色名称
      */
