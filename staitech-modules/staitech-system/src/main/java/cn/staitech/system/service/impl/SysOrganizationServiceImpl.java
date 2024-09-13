@@ -39,7 +39,7 @@ public class SysOrganizationServiceImpl implements SysOrganizationService {
     @Resource
     private SysOrganizationAuthorizationMapper organizationAuthorizationMapper;
 
-    private String basePath = File.separator + "home" + File.separator + "pat_saas";
+    private String basePath = File.separator + "home" + File.separator + "pacmvs";
 
 
     @Override
