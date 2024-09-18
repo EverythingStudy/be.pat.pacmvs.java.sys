@@ -97,7 +97,7 @@ public interface SysUserExtMapper {
      * @param organizationId
      * @return
      */
-     Integer checkOrganization(Long organizationId);
+    Long checkOrganization(Long organizationId);
 
     /**
      *

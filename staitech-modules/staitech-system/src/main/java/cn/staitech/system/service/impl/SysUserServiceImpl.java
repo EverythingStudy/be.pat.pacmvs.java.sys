@@ -316,7 +316,7 @@ public class SysUserServiceImpl implements ISysUserService {
      */
     @Override
     public boolean checkOrganization(SysUser user) {
-        int i = sysUserExtMapper.checkOrganization(user.getOrganizationId());
+        Long i = sysUserExtMapper.checkOrganization(user.getOrganizationId());
         if (i > 0) {
             return true;
         }
