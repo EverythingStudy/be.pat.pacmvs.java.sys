@@ -917,6 +917,7 @@ public class SysUserServiceImpl implements ISysUserService {
         resp.setUser(selectUserById(userId));
         resp.setRoles(roles);
         resp.setPermissions(permissions);
+        resp.setOrgAdmin(SecurityUtils.isOrgAdmin());
         return resp;
     }
 

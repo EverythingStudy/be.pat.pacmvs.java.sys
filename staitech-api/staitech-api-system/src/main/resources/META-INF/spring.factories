@@ -1,4 +1,6 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
   cn.staitech.system.api.factory.RemoteUserFallbackFactory,\
+  cn.staitech.system.api.factory.RemoteAnnotationFallbackFactory,\
+  cn.staitech.system.api.factory.RemoteBizFallbackFactory,\
   cn.staitech.system.api.factory.RemoteLogFallbackFactory, \
   cn.staitech.system.api.factory.RemoteFileFallbackFactory

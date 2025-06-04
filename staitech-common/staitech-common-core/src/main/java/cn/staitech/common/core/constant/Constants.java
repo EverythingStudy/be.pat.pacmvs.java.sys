@@ -138,4 +138,7 @@ public class Constants
      */
     public static final String[] JOB_ERROR_STR = { "java.net.URL", "javax.naming.InitialContext", "org.yaml.snakeyaml",
             "org.springframework", "org.apache", "cn.staitech.common.core.utils.file" };
+
+    public static final String DEL_FLAG_NORMAL = "0";
+    public static final String DEL_FLAG_DELETED = "1";
 }

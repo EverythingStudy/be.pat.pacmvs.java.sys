@@ -11,6 +11,8 @@ import cn.staitech.system.api.model.LoginUser;
 import cn.staitech.system.api.model.OrganizationAuthorization;
 import cn.staitech.system.api.model.OrganizationRes;
 
+import java.util.List;
+
 /**
  * 用户服务降级处理
  * 
@@ -31,6 +33,11 @@ public class RemoteUserFallbackFactory implements FallbackFactory<RemoteUserServ
             public R<LoginUser> getUserInfo(String username, String source)
             {
                 return R.fail("获取用户失败:" + throwable.getMessage());
+            }
+
+            @Override
+            public R<List<SysUser>> query(SysUser SysUser) {
+                return R.fail("获取用户列表失败:" + throwable.getMessage());
             }
 
             @Override

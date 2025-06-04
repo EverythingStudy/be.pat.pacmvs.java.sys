@@ -4,15 +4,13 @@
     <parent>
         <groupId>cn.staitech</groupId>
         <artifactId>staitech</artifactId>
-        <version>1.0.0</version>
+        <version>2.6.0</version>
     </parent>
 
     <modelVersion>4.0.0</modelVersion>
 
     <modules>
         <module>staitech-system</module>
-        <module>staitech-job</module>
-        <module>staitech-file</module>
     </modules>
 
     <artifactId>staitech-modules</artifactId>

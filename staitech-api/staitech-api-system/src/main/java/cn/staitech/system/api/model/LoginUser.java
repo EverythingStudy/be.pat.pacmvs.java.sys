@@ -1,6 +1,7 @@
 package cn.staitech.system.api.model;
 
 import cn.staitech.system.api.domain.SpecialRole;
+import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.api.domain.SysUser;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -63,6 +64,7 @@ public class LoginUser implements Serializable {
      * 角色列表
      */
     private Set<String> roles;
+    private List<SysRole> roleObjs;
 
     /**
      * 权限列表
