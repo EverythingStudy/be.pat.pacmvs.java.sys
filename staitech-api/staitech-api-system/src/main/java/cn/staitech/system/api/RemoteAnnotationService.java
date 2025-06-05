@@ -1,6 +1,5 @@
 package cn.staitech.system.api;
 
-import cn.staitech.common.core.constant.ServiceNameConstants;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.system.api.factory.RemoteAnnotationFallbackFactory;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -11,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
  * 
  * @author staitech
  */
-@FeignClient(contextId = "remoteAnnotationService", value = ServiceNameConstants.SYSTEM_ANNO, fallbackFactory = RemoteAnnotationFallbackFactory.class)
+@FeignClient(contextId = "remoteAnnotationService", value = "staitech-annotation", fallbackFactory = RemoteAnnotationFallbackFactory.class)
 public interface RemoteAnnotationService
 {
     @PostMapping("/annotation/checkTagUsageStatus")
