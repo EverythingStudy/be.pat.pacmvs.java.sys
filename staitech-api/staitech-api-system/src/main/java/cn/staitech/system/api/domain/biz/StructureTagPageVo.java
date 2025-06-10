@@ -17,6 +17,8 @@ public class StructureTagPageVo {
     private String name;
     @ApiModelProperty(value = "英文结构名称")
     private String nameEn;
+    @ApiModelProperty(value = "标签名称")
+    private String structureTagName;
     @ApiModelProperty(value = "颜色名称")
     private String color;
     @ApiModelProperty(value = "颜色值rgb")

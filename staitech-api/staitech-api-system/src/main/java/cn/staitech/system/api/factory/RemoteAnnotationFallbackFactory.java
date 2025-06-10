@@ -2,6 +2,7 @@ package cn.staitech.system.api.factory;
 
 import cn.staitech.common.core.domain.R;
 import cn.staitech.system.api.RemoteAnnotationService;
+import cn.staitech.system.api.domain.biz.CheckUserOperation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.cloud.openfeign.FallbackFactory;
@@ -25,6 +26,11 @@ public class RemoteAnnotationFallbackFactory implements FallbackFactory<RemoteAn
             @Override
             public R<Boolean> checkTagUsageStatus(Long id) throws Exception {
                 return R.fail("获取标签使用状态失败:" + cause.getMessage());
+            }
+
+            @Override
+            public R<Boolean> checkUserOperation(CheckUserOperation req) throws Exception {
+                return R.fail("检查是否存在用户的标注数据失败:" + cause.getMessage());
             }
         };
     }
