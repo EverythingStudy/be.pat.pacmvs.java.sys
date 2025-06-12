@@ -1,6 +1,9 @@
 package cn.staitech.common.security.utils;
 
 import javax.servlet.http.HttpServletRequest;
+
+import cn.staitech.system.api.domain.SysRole;
+import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import cn.staitech.common.core.constant.SecurityConstants;
 import cn.staitech.common.core.constant.TokenConstants;
@@ -8,6 +11,8 @@ import cn.staitech.common.core.context.SecurityContextHolder;
 import cn.staitech.common.core.utils.ServletUtils;
 import cn.staitech.common.core.utils.StringUtils;
 import cn.staitech.system.api.model.LoginUser;
+
+import java.util.List;
 
 /**
  * 权限获取工具类
@@ -42,6 +47,42 @@ public class SecurityUtils
     public static String getUserKey()
     {
         return SecurityContextHolder.getUserKey();
+    }
+
+    /**
+     * 获取组织机构id
+     */
+    public static Long getOrganizationId()
+    {
+        LoginUser loginUser = getLoginUser();
+        return loginUser.getSysUser().getOrganizationId();
+    }
+
+    /**
+     * 是否当前机构管理员
+     * @return
+     */
+    public static boolean isOrgAdmin(){
+        List<SysRole> roles = getRoles();
+        boolean isOrgAdmin = false;
+        if (CollectionUtils.isNotEmpty(roles)){
+            for (SysRole role : roles) {
+                if (role.getRoleLevel()==1){
+                    isOrgAdmin = true;
+                    break;
+                }
+            }
+        }
+        return isOrgAdmin;
+    }
+
+    /**
+     * 获取登录用户角色列表
+     */
+    public static List<SysRole> getRoles()
+    {
+        LoginUser loginUser = getLoginUser();
+        return loginUser.getRoleObjs();
     }
 
     /**

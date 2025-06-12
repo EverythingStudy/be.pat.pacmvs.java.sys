@@ -10,6 +10,7 @@ import cn.staitech.common.security.annotation.InnerAuth;
 import cn.staitech.common.security.annotation.Logical;
 import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.common.security.utils.SecurityUtils;
+import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.api.model.LoginUser;
 import cn.staitech.system.domain.SysOrganizationAuthorization;
@@ -18,6 +19,8 @@ import cn.staitech.system.domain.user.out.OrganizationListQueryOut;
 import cn.staitech.system.domain.user.out.UserQeuryOut;
 import cn.staitech.system.domain.user.out.data.UserInfoGetOut;
 import cn.staitech.system.domain.vo.organization.OrganizationSelectResVo;
+import cn.staitech.system.mapper.SysRoleMapper;
+import cn.staitech.system.mapper.SysUserExtMapper;
 import cn.staitech.system.service.ISysPermissionService;
 import cn.staitech.system.service.ISysUserService;
 import cn.staitech.system.service.SysOrganizationService;
@@ -26,14 +29,17 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiOperationSupport;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.Collection;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * 用户信息
@@ -56,6 +62,12 @@ public class SysUserController extends BaseController {
     @Resource
     private SysOrganizationService organizationService;
 
+    @Resource
+    private SysRoleMapper roleMapper;
+
+    @Resource
+    private SysUserExtMapper userExtMapper;
+
     /**
      * 获取用户列表
      *
@@ -67,6 +79,13 @@ public class SysUserController extends BaseController {
     @PostMapping("/list")
     public R<PageResponse<SysUser>> list(@RequestBody @Validated UserListQeuryIn req) {
         PageResponse<SysUser> resp = userService.selectUserListExt(req);
+        return R.ok(resp);
+    }
+
+    @ApiOperation(value = "用户列表接口")
+    @PostMapping("/query")
+    public R<List<SysUser>> query(@RequestBody SysUser SysUser) {
+        List<SysUser> resp = userExtMapper.selectUserList(SysUser);
         return R.ok(resp);
     }
 
@@ -87,10 +106,16 @@ public class SysUserController extends BaseController {
         }
         // 角色集合
         Set<String> roles = permissionService.getRolePermission(sysUser.getUserId());
+        List<SysRole> roleObjs = roleMapper.selectRolePermissionByUserId(sysUser.getUserId());
+        if (CollectionUtils.isNotEmpty(roleObjs)){
+            roleObjs = roleObjs.stream().distinct().collect(Collectors.toList());
+        }
+
         // 权限集合
         Set<String> permissions = permissionService.getMenuPermission(sysUser.getUserId());
 
         LoginUser loginUser = new LoginUser();
+        loginUser.setRoleObjs(roleObjs);
         loginUser.setSysUser(sysUser);
         loginUser.setRoles(roles);
         loginUser.setPermissions(permissions);

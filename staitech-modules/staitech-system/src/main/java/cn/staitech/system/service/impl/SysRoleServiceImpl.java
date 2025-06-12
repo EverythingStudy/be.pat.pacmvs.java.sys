@@ -340,14 +340,6 @@ public class SysRoleServiceImpl implements ISysRoleService {
             list.add(sysRoleMenu);
         }
 
-        List<Long> longs = Arrays.asList(role.getMenuIds());
-        if(CollectionUtils.isNotEmpty(longs)&&!longs.contains(role.getModuleId())){
-            SysRoleMenu sysRoleMenu = new SysRoleMenu();
-            sysRoleMenu.setRoleId(role.getRoleId());
-            sysRoleMenu.setMenuId(role.getModuleId());
-            list.add(sysRoleMenu);
-        }
-
         if (list.size() > 0) {
             rows = roleMenuMapper.batchRoleMenu(list);
         }

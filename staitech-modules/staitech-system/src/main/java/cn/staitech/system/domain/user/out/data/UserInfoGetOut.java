@@ -9,6 +9,8 @@ import java.util.Set;
 public class UserInfoGetOut {
     @ApiModelProperty("用户数据")
     private SysUser user;
+    @ApiModelProperty("是否当前机构管理员")
+    private boolean isOrgAdmin;
     @ApiModelProperty("角色数据")
     private Set<String> roles;
     @ApiModelProperty("权限数据")
@@ -38,5 +40,13 @@ public class UserInfoGetOut {
 
     public void setPermissions(Set<String> permissions) {
         this.permissions = permissions;
+    }
+
+    public boolean isOrgAdmin() {
+        return isOrgAdmin;
+    }
+
+    public void setOrgAdmin(boolean orgAdmin) {
+        isOrgAdmin = orgAdmin;
     }
 }

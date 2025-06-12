@@ -1,5 +1,6 @@
 package cn.staitech.system.api;
 
+import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,6 +17,8 @@ import cn.staitech.system.api.factory.RemoteUserFallbackFactory;
 import cn.staitech.system.api.model.LoginUser;
 import cn.staitech.system.api.model.OrganizationAuthorization;
 import cn.staitech.system.api.model.OrganizationRes;
+
+import java.util.List;
 
 /**
  * 用户服务
@@ -35,6 +38,12 @@ public interface RemoteUserService
     @GetMapping("/user/info/{username}")
     public R<LoginUser> getUserInfo(@PathVariable("username") String username, @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 
+
+
+    @PostMapping("/user/query")
+    R<List<SysUser>> query(@RequestBody SysUser SysUser);
+
+
     /**
      * 注册用户信息
      *
@@ -48,7 +57,6 @@ public interface RemoteUserService
     /**
      * 注册用户信息
      *
-     * @param sysUser 用户信息
      * @param source 请求来源
      * @return 结果
      */

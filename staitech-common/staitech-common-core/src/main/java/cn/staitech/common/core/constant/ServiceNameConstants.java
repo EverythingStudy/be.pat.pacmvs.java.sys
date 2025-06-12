@@ -23,6 +23,7 @@ public class ServiceNameConstants
     public static final String FILE_SERVICE = "staitech-file";
 
     public static final String SYSTEM_ANNO = "staitech-anno";
+    public static final String SYSTEM_FR = "staitech-fr";
 
 
 
