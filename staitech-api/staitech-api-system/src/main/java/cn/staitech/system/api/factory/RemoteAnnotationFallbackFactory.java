@@ -8,6 +8,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 /**
  * 用户服务降级处理
  * 
@@ -31,6 +33,21 @@ public class RemoteAnnotationFallbackFactory implements FallbackFactory<RemoteAn
             @Override
             public R<Boolean> checkUserOperation(CheckUserOperation req) throws Exception {
                 return R.fail("检查是否存在用户的标注数据失败:" + cause.getMessage());
+            }
+
+            @Override
+            public R<Long> countAnnoBySlide(Long slideId) throws Exception {
+                return R.fail("获取标注数量失败:" + cause.getMessage()) ;
+            }
+
+            @Override
+            public R<Long> countAnnoBySlides(List<Long> slideIds) throws Exception {
+                return R.fail("获取标注数量失败:" + cause.getMessage());
+            }
+
+            @Override
+            public R<Boolean> deleteBySlide(List<Long> slideIds) throws Exception {
+                return R.fail("删除标注失败:" + cause.getMessage());
             }
         };
     }
