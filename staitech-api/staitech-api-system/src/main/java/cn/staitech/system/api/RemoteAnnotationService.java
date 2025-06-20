@@ -15,7 +15,7 @@ import java.util.List;
  * 
  * @author staitech
  */
-@FeignClient(contextId = "remoteAnnotationService", value = "staitech-annotation", fallbackFactory = RemoteAnnotationFallbackFactory.class)
+@FeignClient(contextId = "remoteAnnotationService", value = "staitech-anno", fallbackFactory = RemoteAnnotationFallbackFactory.class)
 public interface RemoteAnnotationService
 {
     @PostMapping("/annotation/checkTagUsageStatus")
