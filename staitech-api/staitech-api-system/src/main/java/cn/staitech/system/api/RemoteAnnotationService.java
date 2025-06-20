@@ -26,6 +26,6 @@ public interface RemoteAnnotationService
     R<Long> countAnnoBySlide(@PathVariable("slideId") Long slideId) throws Exception;
     @PostMapping("/annotation/countAnnoBySlides")
     R<Long> countAnnoBySlides(@RequestBody List<Long> slideIds) throws Exception;
-    @PostMapping("/deleteBySlide")
+    @PostMapping("/annotation/deleteBySlide")
     R<Boolean> deleteBySlide(@RequestBody List<Long> slideIds) throws Exception;
 }
