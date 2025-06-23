@@ -196,10 +196,10 @@ public class SysMenuController extends BaseController {
         filterRouters( menus);
         return R.ok(menus);
     }
-    //去除menuId为652、670、698节点的子节点，652节点下子节点只保留655
+    //去除menuId为652节点的子节点，652节点下子节点只保留655
     private void filterRouters(List<SysMenu> menus) {
         for (SysMenu menu : menus){
-            if (menu.getMenuId().equals(652L) || menu.getMenuId().equals(670L) || menu.getMenuId().equals(698L)){
+            if (menu.getMenuId().equals(652L)){
                 if (menu.getChildren() != null && menu.getChildren().size() > 0){
                     menu.setChildren(menu.getChildren().stream().filter(child -> child.getMenuId().equals(655L)).collect(Collectors.toList()));
                 }

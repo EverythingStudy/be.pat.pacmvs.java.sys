@@ -352,12 +352,12 @@ public class SysRoleServiceImpl implements ISysRoleService {
         return rows;
     }
 
-    //menuId为652、670、698节点时查出所有子节点数据添加到list
+    //menuId为652节点时查出所有子节点数据添加到list
     public void getMenuList(SysRole role) {
         List<Long> menuIds = new ArrayList<>();
         for (Long menuId : role.getMenuIds()){
             menuIds.add(menuId);
-            if (menuId.equals(652L) || menuId.equals(670L) || menuId.equals(698L)){
+            if (menuId.equals(652L)){
                 List<SysMenu> menuList = sysMenuService.getRouters(SecurityUtils.getUserId());
                 getMenuList(menuList, menuId, menuIds);
             }
@@ -385,6 +385,8 @@ public class SysRoleServiceImpl implements ISysRoleService {
                         getMenuList(children, child.getMenuId(), result);
                     }
                 }
+            }else if (menu.getChildren() != null && menu.getChildren().size() > 0){
+                getMenuList(menu.getChildren(), menuId, result);
             }
         }
     }
