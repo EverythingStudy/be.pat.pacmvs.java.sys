@@ -16,16 +16,19 @@ import cn.staitech.system.domain.SysUserRole;
 import cn.staitech.system.domain.vo.RoleInfoOut;
 import cn.staitech.system.domain.vo.SysRoleQueryVO;
 import cn.staitech.system.mapper.*;
+import cn.staitech.system.service.ISysMenuService;
 import cn.staitech.system.service.ISysRoleService;
 import cn.staitech.system.utils.MessageSource;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang.ArrayUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static cn.staitech.common.core.constant.SysRoleConstant.*;
 import static cn.staitech.common.core.constant.UserConstants.*;
@@ -55,6 +58,8 @@ public class SysRoleServiceImpl implements ISysRoleService {
     private SysUserMapper sysUserMapper;
     @Resource
     private SysMenuMapper menuMapper;
+    @Resource
+    private ISysMenuService sysMenuService;
 
     /**
      * 根据条件分页查询角色数据
@@ -333,6 +338,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
         int rows = 1;
         // 新增用户与角色管理
         List<SysRoleMenu> list = new ArrayList<>();
+        getMenuList( role);
         for (Long menuId : role.getMenuIds()) {
             SysRoleMenu sysRoleMenu = new SysRoleMenu();
             sysRoleMenu.setRoleId(role.getRoleId());
@@ -345,6 +351,44 @@ public class SysRoleServiceImpl implements ISysRoleService {
         }
         return rows;
     }
+
+    //menuId为652、670、698节点时查出所有子节点数据添加到list
+    public void getMenuList(SysRole role) {
+        List<Long> menuIds = new ArrayList<>();
+        for (Long menuId : role.getMenuIds()){
+            menuIds.add(menuId);
+            if (menuId.equals(652L) || menuId.equals(670L) || menuId.equals(698L)){
+                List<SysMenu> menuList = sysMenuService.getRouters(SecurityUtils.getUserId());
+                getMenuList(menuList, menuId, menuIds);
+            }
+        }
+        //menuIds去重并转为数组
+        role.setMenuIds(menuIds.stream().distinct().toArray(Long[]::new));
+    }
+    /**
+     * 获取树状menuList数据集中指定节点下的所有子节点
+     *
+     * @param menuList 树状菜单列表
+     * @param menuId   目标节点ID
+     * @return 所有子节点列表（包含自身）
+     */
+    private void getMenuList(List<SysMenu> menuList, Long menuId,List<Long> result) {
+        for (SysMenu menu : menuList) {
+            if (menu.getMenuId().equals(menuId)) {
+                result.add(menu.getMenuId());
+                List<SysMenu> children = menu.getChildren(); // 获取子节点
+                if (CollectionUtils.isNotEmpty(children)) {
+                    for (SysMenu child : children){
+                        if (child.getMenuId() == 655){
+                            continue;
+                        }
+                        getMenuList(children, child.getMenuId(), result);
+                    }
+                }
+            }
+        }
+    }
+
 
     /**
      * 新增角色部门信息(数据权限)

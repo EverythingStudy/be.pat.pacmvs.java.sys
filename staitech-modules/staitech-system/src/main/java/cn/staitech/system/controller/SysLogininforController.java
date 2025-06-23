@@ -83,7 +83,7 @@ public class SysLogininforController extends BaseController {
     @InnerAuth
     @PostMapping
     public AjaxResult add(@RequestBody SysLogininfor logininfor) {
-        specialRoleService.logOutSpecial(logininfor.getUserName());
+        //specialRoleService.logOutSpecial(logininfor.getUserName());
         return toAjax(logininforService.insertLogininfor(logininfor));
     }
 }
