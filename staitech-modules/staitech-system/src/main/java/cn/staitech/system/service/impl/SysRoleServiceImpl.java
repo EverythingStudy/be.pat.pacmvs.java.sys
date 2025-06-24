@@ -358,7 +358,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
         for (Long menuId : role.getMenuIds()){
             menuIds.add(menuId);
             if (menuId.equals(652L)){
-                List<SysMenu> menuList = sysMenuService.getRouters(SecurityUtils.getUserId());
+                List<SysMenu> menuList = sysMenuService.selectMenuTree(SecurityUtils.getUserId());
                 getMenuList(menuList, menuId, menuIds);
             }
         }
