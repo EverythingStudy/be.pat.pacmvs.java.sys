@@ -917,7 +917,18 @@ public class SysUserServiceImpl implements ISysUserService {
         resp.setUser(selectUserById(userId));
         resp.setRoles(roles);
         resp.setPermissions(permissions);
-        resp.setOrgAdmin(SecurityUtils.isOrgAdmin());
+        boolean isOrgAdmin = false;
+        List<SysRole> roleList = roleMapper.selectRolePermissionByUserId(userId);
+        if (org.apache.commons.collections4.CollectionUtils.isNotEmpty(roleList)){
+            for (SysRole role : roleList) {
+                if (role.getRoleLevel() == 1) {
+                    isOrgAdmin = true;
+                    break;
+                }
+            }
+        }
+//        resp.setOrgAdmin(SecurityUtils.isOrgAdmin());
+        resp.setOrgAdmin(isOrgAdmin);
         return resp;
     }
 
