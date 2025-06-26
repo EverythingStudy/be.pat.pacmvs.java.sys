@@ -919,6 +919,7 @@ public class SysUserServiceImpl implements ISysUserService {
         resp.setPermissions(permissions);
         boolean isOrgAdmin = false;
         List<SysRole> roleList = roleMapper.selectRolePermissionByUserId(userId);
+        log.info("roleList:{}", roleList);
         if (org.apache.commons.collections4.CollectionUtils.isNotEmpty(roleList)){
             for (SysRole role : roleList) {
                 if (role.getRoleLevel() == 1) {
@@ -927,6 +928,7 @@ public class SysUserServiceImpl implements ISysUserService {
                 }
             }
         }
+        log.info("isOrgAdmin:{}", isOrgAdmin);
 //        resp.setOrgAdmin(SecurityUtils.isOrgAdmin());
         resp.setOrgAdmin(isOrgAdmin);
         return resp;
