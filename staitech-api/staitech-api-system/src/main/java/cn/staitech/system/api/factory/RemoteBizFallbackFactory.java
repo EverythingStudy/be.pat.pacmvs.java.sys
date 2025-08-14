@@ -52,6 +52,18 @@ public class RemoteBizFallbackFactory implements FallbackFactory<RemoteBizServic
             public R<Long> addSingleSlide(AddSingleSlide req) throws Exception {
                 return R.fail("添加脏器失败:" + cause.getMessage());
             }
+
+            /**
+             * 删除脏器
+             *
+             * @param req 删除脏器
+             * @return 脏器ID
+             * @throws Exception Exception
+             */
+            @Override
+            public R<String> delSingleSlide(DelSingleSlide req) throws Exception {
+                return R.fail("删除脏器失败:" + cause.getMessage());
+            }
         };
     }
 }

@@ -39,4 +39,14 @@ public interface RemoteBizService {
      */
     @PostMapping("/slide/addSingleSlide")
     R<Long> addSingleSlide(@RequestBody AddSingleSlide req) throws Exception;
+
+    /**
+     * 删除脏器
+     *
+     * @param req 删除脏器
+     * @return 脏器ID
+     * @throws Exception Exception
+     */
+    @PostMapping("/slide/delSingleSlide")
+    R<String> delSingleSlide(@RequestBody DelSingleSlide req) throws Exception;
 }
