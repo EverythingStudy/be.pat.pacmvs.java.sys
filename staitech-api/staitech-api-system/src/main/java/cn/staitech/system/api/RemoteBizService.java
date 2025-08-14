@@ -2,10 +2,7 @@ package cn.staitech.system.api;
 
 import cn.staitech.common.core.constant.ServiceNameConstants;
 import cn.staitech.common.core.domain.R;
-import cn.staitech.system.api.domain.biz.OrganTagQuery;
-import cn.staitech.system.api.domain.biz.OrganTagQueryVo;
-import cn.staitech.system.api.domain.biz.StructureTagPageQuery;
-import cn.staitech.system.api.domain.biz.StructureTagPageVo;
+import cn.staitech.system.api.domain.biz.*;
 import cn.staitech.system.api.factory.RemoteBizFallbackFactory;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,8 +25,18 @@ public interface RemoteBizService {
      *
      * @param req 查询脏器标签
      * @return 查询脏器标签
-     * @throws Exception
+     * @throws Exception Exception
      */
     @PostMapping("/organTag/queryOrganTag")
     R<List<OrganTagQueryVo>> queryOrganTag(@RequestBody OrganTagQuery req) throws Exception;
+
+    /**
+     * 添加脏器
+     *
+     * @param req 添加脏器
+     * @return 脏器ID
+     * @throws Exception Exception
+     */
+    @PostMapping("/slide/addSingleSlide")
+    R<Long> addSingleSlide(@RequestBody AddSingleSlide req) throws Exception;
 }

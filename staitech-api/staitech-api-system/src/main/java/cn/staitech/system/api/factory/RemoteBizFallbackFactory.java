@@ -2,10 +2,7 @@ package cn.staitech.system.api.factory;
 
 import cn.staitech.common.core.domain.R;
 import cn.staitech.system.api.RemoteBizService;
-import cn.staitech.system.api.domain.biz.OrganTagQuery;
-import cn.staitech.system.api.domain.biz.OrganTagQueryVo;
-import cn.staitech.system.api.domain.biz.StructureTagPageQuery;
-import cn.staitech.system.api.domain.biz.StructureTagPageVo;
+import cn.staitech.system.api.domain.biz.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.cloud.openfeign.FallbackFactory;
@@ -42,6 +39,18 @@ public class RemoteBizFallbackFactory implements FallbackFactory<RemoteBizServic
             @Override
             public R<List<OrganTagQueryVo>> queryOrganTag(OrganTagQuery req) throws Exception {
                 return R.fail("获取脏器标签失败:" + cause.getMessage());
+            }
+
+            /**
+             * 添加脏器
+             *
+             * @param req 添加脏器
+             * @return 脏器ID
+             * @throws Exception Exception
+             */
+            @Override
+            public R<Long> addSingleSlide(AddSingleSlide req) throws Exception {
+                return R.fail("添加脏器失败:" + cause.getMessage());
             }
         };
     }
