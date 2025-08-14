@@ -4,6 +4,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * 查询脏器标签
@@ -13,8 +14,8 @@ import java.io.Serializable;
 @Data
 public class OrganTagQuery implements Serializable {
     /**
-     * 脏器标签ID
+     * 脏器标签ID集合
      */
     @ApiModelProperty(value = "脏器标签ID")
-    private Long organTagId;
+    private List<Long> organTagIds;
 }
