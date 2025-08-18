@@ -11,6 +11,7 @@
         <result property="roleName" column="role_name"/>
         <result property="organizationId" column="organization_id"/>
         <result property="organizationName" column="organization_name"/>
+        <result property="organizationNumber" column="organization_number"/>
         <result property="userName" column="user_name"/>
         <result property="nickName" column="nick_name"/>
         <result property="userType" column="user_type"/>
@@ -111,6 +112,7 @@
     <select id="selectUserById" parameterType="java.lang.Long" resultMap="SysUserResult">
         select
         <include refid="Base_Column_List2"/>
+          ,o.organization_number
         from sys_user u left join sys_organization o
         on u.organization_id=o.organization_id
         where user_id = #{userId}

@@ -8,6 +8,7 @@ import cn.staitech.common.core.exception.ServiceException;
 import cn.staitech.common.core.utils.RSAUtils;
 import cn.staitech.common.core.utils.SpringUtils;
 import cn.staitech.common.core.utils.StringUtils;
+import cn.staitech.common.core.utils.SysRoleUtil;
 import cn.staitech.common.core.utils.bean.BeanUtils;
 import cn.staitech.common.datascope.annotation.DataScope;
 import cn.staitech.common.redis.service.RedisService;
@@ -914,7 +915,11 @@ public class SysUserServiceImpl implements ISysUserService {
         // 权限集合
         Set<String> permissions = permissionService.getMenuPermission(userId);
         UserInfoGetOut resp = new UserInfoGetOut();
-        resp.setUser(selectUserById(userId));
+        SysUser sysUser = selectUserById(userId);
+        if(null != sysUser.getOrganizationNumber()) {
+            sysUser.setOrganizationCode(SysRoleUtil.getOrganization03Code(sysUser.getOrganizationNumber()));
+        }
+        resp.setUser(sysUser);
         resp.setRoles(roles);
         resp.setPermissions(permissions);
         boolean isOrgAdmin = false;

@@ -53,6 +53,19 @@ public class SysUser extends BaseEntity {
     @ApiModelProperty(value = "机构名称")
     private String organizationName;
 
+    private Integer organizationNumber;
+
+    @ApiModelProperty(value = "机构编号")
+    private String organizationCode;
+
+    public String getOrganizationCode() {
+        return organizationCode;
+    }
+
+    public void setOrganizationCode(String organizationCode) {
+        this.organizationCode = organizationCode;
+    }
+
     /** 用户账号 */
     @ApiModelProperty(value = "用户名称")
     @Excel(name = "用户名称")
@@ -425,6 +438,14 @@ public class SysUser extends BaseEntity {
     }
 
     public SysUser() {
+    }
+
+    public Integer getOrganizationNumber() {
+        return organizationNumber;
+    }
+
+    public void setOrganizationNumber(Integer organizationNumber) {
+        this.organizationNumber = organizationNumber;
     }
 
     @Override
