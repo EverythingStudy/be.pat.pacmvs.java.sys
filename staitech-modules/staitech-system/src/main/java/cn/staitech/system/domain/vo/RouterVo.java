@@ -12,6 +12,10 @@ import java.util.List;
  */
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class RouterVo {
+    /** 类型（M目录 C菜单 F按钮） */
+    @ApiModelProperty(value = "类型（M目录 C菜单 F按钮）")
+    private String menuType;
+
     /**
      * 路由名字
      */
@@ -209,5 +213,13 @@ public class RouterVo {
 
     public void setIsFunctionalModules(String isFunctionalModules) {
         this.isFunctionalModules = isFunctionalModules;
+    }
+
+    public String getMenuType() {
+        return menuType;
+    }
+
+    public void setMenuType(String menuType) {
+        this.menuType = menuType;
     }
 }

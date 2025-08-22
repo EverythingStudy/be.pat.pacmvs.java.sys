@@ -296,6 +296,8 @@ public class SysMenu extends BaseEntity
         this.children = children;
     }
 
+
+
     public String getIsFunctionalModules() {
         return isFunctionalModules;
     }
