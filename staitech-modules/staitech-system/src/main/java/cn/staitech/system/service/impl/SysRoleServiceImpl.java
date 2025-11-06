@@ -360,11 +360,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
             menuIds.add(menuId);
             if (menuId.equals(652L)){
                 List<SysMenu> menuList = sysMenuService.selectMenuTree(SecurityUtils.getUserId());
-                //如果新增的角色是数字阅片，则去掉709节点
-                if(role.getRoleName().equals(SysRoleUtils.NUMBER_ADMIN)) {
-                    menuList.removeIf(menu -> menu.getMenuId().equals(709L));
-                }
-                getMenuList(menuList, menuId, menuIds);
+                getMenuList(menuList, menuId, menuIds, role);
             }
         }
         //menuIds去重并转为数组
@@ -377,7 +373,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
      * @param menuId   目标节点ID
      * @return 所有子节点列表（包含自身）
      */
-    private void getMenuList(List<SysMenu> menuList, Long menuId,List<Long> result) {
+    private void getMenuList(List<SysMenu> menuList, Long menuId,List<Long> result,SysRole role) {
         for (SysMenu menu : menuList) {
             if (menu.getMenuId().equals(menuId)) {
                 result.add(menu.getMenuId());
@@ -387,11 +383,15 @@ public class SysRoleServiceImpl implements ISysRoleService {
                         if (child.getMenuId() == 655){
                             continue;
                         }
-                        getMenuList(children, child.getMenuId(), result);
+                        //如果新增的角色是数字阅片，则去掉709节点
+                        if(child.getMenuId().equals(709L) && role.getRoleName().equals(SysRoleUtils.NUMBER_ADMIN)) {
+                            continue;
+                        }
+                        getMenuList(children, child.getMenuId(), result, role);
                     }
                 }
             }else if (menu.getChildren() != null && menu.getChildren().size() > 0){
-                getMenuList(menu.getChildren(), menuId, result);
+                getMenuList(menu.getChildren(), menuId, result, role);
             }
         }
     }
