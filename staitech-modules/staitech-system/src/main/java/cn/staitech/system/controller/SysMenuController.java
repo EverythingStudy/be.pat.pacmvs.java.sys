@@ -193,19 +193,19 @@ public class SysMenuController extends BaseController {
     public R<List<SysMenu>> getRoutersCustom() {
         Long userId = SecurityUtils.getUserId();
         List<SysMenu> menus = menuService.selectMenuTreeByUserId(userId);
+        //去除标签管理父节点
+        menus.removeIf(menu -> menu.getMenuId().equals(3L));
         filterRouters( menus);
         return R.ok(menus);
     }
     //去除menuId为652节点的子节点，652节点下子节点只保留655
-    //去除标签管理父节点
+
     private void filterRouters(List<SysMenu> menus) {
         for (SysMenu menu : menus){
             if (menu.getMenuId().equals(652L)){
                 if (menu.getChildren() != null && menu.getChildren().size() > 0){
                     menu.setChildren(menu.getChildren().stream().filter(child -> child.getMenuId().equals(655L)).collect(Collectors.toList()));
                 }
-            } else if(menu.getMenuId().equals(3L)){
-                menus.remove(menu);
             }else{
                 if (menu.getChildren() != null && menu.getChildren().size() > 0){
                     filterRouters(menu.getChildren());
