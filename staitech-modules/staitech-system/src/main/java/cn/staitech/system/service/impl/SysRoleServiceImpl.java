@@ -19,6 +19,7 @@ import cn.staitech.system.mapper.*;
 import cn.staitech.system.service.ISysMenuService;
 import cn.staitech.system.service.ISysRoleService;
 import cn.staitech.system.utils.MessageSource;
+import cn.staitech.system.utils.SysRoleUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang.ArrayUtils;
@@ -359,6 +360,10 @@ public class SysRoleServiceImpl implements ISysRoleService {
             menuIds.add(menuId);
             if (menuId.equals(652L)){
                 List<SysMenu> menuList = sysMenuService.selectMenuTree(SecurityUtils.getUserId());
+                //如果新增的角色是数字阅片，则去掉709节点
+                if(role.getRoleName().equals(SysRoleUtils.NUMBER_ADMIN)) {
+                    menuList.removeIf(menu -> menu.getMenuId().equals(709L));
+                }
                 getMenuList(menuList, menuId, menuIds);
             }
         }
