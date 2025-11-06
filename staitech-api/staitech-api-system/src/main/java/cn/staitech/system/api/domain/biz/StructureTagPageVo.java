@@ -14,8 +14,10 @@ public class StructureTagPageVo {
     @JsonProperty("organId")
     private String organCode;
     @ApiModelProperty(value = "中文结构名称")
+    @JsonProperty("structureName")
     private String name;
     @ApiModelProperty(value = "英文结构名称")
+    @JsonProperty("structureNameEn")
     private String nameEn;
     @ApiModelProperty(value = "标签名称")
     private String structureTagName;
@@ -35,5 +37,6 @@ public class StructureTagPageVo {
     @ApiModelProperty(value = "创建时间")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
+    @JsonProperty("categoryId")
     private Long structureTagId;
 }
