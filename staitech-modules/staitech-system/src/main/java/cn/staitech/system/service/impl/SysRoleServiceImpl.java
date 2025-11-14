@@ -384,7 +384,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
                             continue;
                         }
                         //如果新增的角色是数字阅片，则去掉709节点
-                        if(child.getMenuId().equals(709L) && role.getRoleName().equals(SysRoleUtils.NUMBER_ADMIN)) {
+                        if(child.getMenuId().equals(709L) && (role.getRoleName().equals(SysRoleUtils.NUMBER_ADMIN) || role.getRoleName().equals(SysRoleUtils.IS_ORG_ADMIN))){
                             continue;
                         }
                         getMenuList(children, child.getMenuId(), result, role);
