@@ -2,6 +2,8 @@ package cn.staitech.auth.util;
 
 import org.springframework.http.server.reactive.ServerHttpRequest;
 
+import javax.servlet.http.HttpServletRequest;
+
 /**
  * @author: wangfeng
  * @create: 2023-10-17 17:11:48
@@ -16,7 +18,7 @@ public class LanguageUtils {
         return false;
     }
 
-    public static String getLanguage(ServerHttpRequest request) {
-        return request.getHeaders().getFirst("Language") != null ? request.getHeaders().getFirst("Language") : "zh-cn";
+    public static String getLanguage(HttpServletRequest request) {
+        return request.getHeader("language") != null ? request.getHeader("language") : "zh-cn";
     }
 }

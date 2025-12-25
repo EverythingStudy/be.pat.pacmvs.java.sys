@@ -24,6 +24,7 @@ import cn.staitech.system.mapper.SysUserExtMapper;
 import cn.staitech.system.service.ISysPermissionService;
 import cn.staitech.system.service.ISysUserService;
 import cn.staitech.system.service.SysOrganizationService;
+import cn.staitech.system.utils.LanguageUtils;
 import cn.staitech.system.utils.MessageSource;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -36,6 +37,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;
@@ -98,11 +100,12 @@ public class SysUserController extends BaseController {
      */
     @ApiOperation(value = "获取当前用户信息", response = LoginUser.class)
     @GetMapping("/info/{username}")
-    public R<LoginUser> info(@PathVariable("username") String username) {
+    public R<LoginUser> info(@PathVariable("username") String username, HttpServletRequest request) {
         SysUser sysUser = userService.selectUserByUserNameExt(username);
         if (StringUtils.isNull(sysUser)) {
-            return R.fail("用户不存在!");
-            //return R.fail(MessageSource.M("NO_USER"));
+           // return R.fail("用户不存在!");
+            String language = LanguageUtils.getLanguage(request);
+            return R.fail(MessageSource.M("NO_USER",language));
         }
         // 角色集合
         Set<String> roles = permissionService.getRolePermission(sysUser.getUserId());

@@ -5,6 +5,8 @@ import cn.staitech.auth.form.RegisterBody;
 import cn.staitech.auth.form.out.LoginOut;
 import cn.staitech.auth.form.out.PublicKeyGetOut;
 import cn.staitech.auth.service.SysLoginService;
+import cn.staitech.auth.util.LanguageUtils;
+import cn.staitech.auth.util.MessageSource;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.core.utils.JwtUtils;
 import cn.staitech.common.core.utils.StringUtils;
@@ -36,22 +38,22 @@ public class TokenController {
 
     @ApiOperation(value = "用户名称密码校验", notes = "用户名称密码校验-gjt")
     @PostMapping("userLoginVerify")
-    public R<String> userLoginVerify(@RequestBody LoginBody form) {
+    public R<String> userLoginVerify(@RequestBody LoginBody form, HttpServletRequest request) {
         // 用户登录
-        boolean res = sysLoginService.userLoginVerify(form.getUsername(), form.getPassword());
-
+        boolean res = sysLoginService.userLoginVerify(form.getUsername(), form.getPassword(),request);
+        String language = LanguageUtils.getLanguage(request);
         if (res) {
-            return R.ok("校验通过");
+            return R.ok(MessageSource.M("VERIFICATION_PASSED",language));
         } else {
-            return R.fail("校验失败");
+            return R.fail(MessageSource.M("VERIFICATION_FAILED",language));
         }
     }
 
     @ApiOperation(value = "登录2.0", notes = "登录-wudi")
     @PostMapping("/login")
-    public R<LoginOut> login(@RequestBody LoginBody form) {
+    public R<LoginOut> login(@RequestBody LoginBody form, HttpServletRequest request) {
         // 用户登录
-        LoginUser userInfo = sysLoginService.login(form.getUsername(), form.getPassword());
+        LoginUser userInfo = sysLoginService.login(form.getUsername(), form.getPassword(),request);
         userInfo.setLanguage(form.getLanguage());
         // 获取登录token
         LoginOut resp = new LoginOut();

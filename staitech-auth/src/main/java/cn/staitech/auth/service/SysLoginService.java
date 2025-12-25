@@ -2,6 +2,8 @@ package cn.staitech.auth.service;
 
 import cn.staitech.auth.elasticsearchRepositories.LoginInfoLogESRepository;
 import cn.staitech.auth.form.out.PublicKeyGetOut;
+import cn.staitech.auth.util.LanguageUtils;
+import cn.staitech.auth.util.MessageSource;
 import cn.staitech.common.core.utils.DateUtils;
 import cn.staitech.common.core.utils.RSAUtils;
 import cn.staitech.common.redis.service.RedisService;
@@ -62,18 +64,19 @@ public class SysLoginService {
 	@Autowired
 	private HttpServletRequest request;
 
-	public Boolean userLoginVerify(String username, String pwd) {
+	public Boolean userLoginVerify(String username, String pwd,  HttpServletRequest request) {
+		String language = LanguageUtils.getLanguage(request);
 		// 获取密钥对解密密码
 		String cacheObject = redisService.getCacheObject(RSA_KEYS + username);
 		if (Objects.isNull(cacheObject)) {
-			throw new ServiceException("当前用户名和密码错误，请核对");
+			throw new ServiceException(MessageSource.M("CHECK_USERNAME_PASSWORD",language));
 		}
 		String password;
 		//解析
 		try {
 			password = RSAUtils.getStringByPrivateKey(cacheObject, pwd);
 		} catch (Exception e) {
-			throw new ServiceException("密码解密异常" + e);
+			throw new ServiceException(MessageSource.M("PASSWORD_DECRYPTION",language) + e);
 		}
 		//每次解析完删除密钥对
 		redisService.deleteObject(RSA_KEYS + username);
@@ -81,20 +84,20 @@ public class SysLoginService {
 		//log.info("解密后的密码" + password);
 		// 用户名或密码为空 错误
 		if (StringUtils.isAnyBlank(username, password)) {
-			recordLogininfor(username, Constants.LOGIN_FAIL, "用户/密码必须填写");
-			throw new ServiceException("用户/密码必须填写");
+			recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("USER_PASSWORD_REQUIRED",language));
+			throw new ServiceException(MessageSource.M("USER_PASSWORD_REQUIRED",language));
 		}
 		// 密码如果不在指定范围内 错误
 		if (password.length() < UserConstants.PASSWORD_MIN_LENGTH
 				|| password.length() > UserConstants.PASSWORD_MAX_LENGTH) {
-			recordLogininfor(username, Constants.LOGIN_FAIL, "用户密码不在指定范围");
-			throw new ServiceException("用户密码不在指定范围");
+			recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("PASSWORD_RANGE",language));
+			throw new ServiceException(MessageSource.M("PASSWORD_RANGE",language));
 		}
 		// 用户名不在指定范围内 错误
 		if (username.length() < UserConstants.USERNAME_MIN_LENGTH
 				|| username.length() > UserConstants.USERNAME_MAX_LENGTH) {
-			recordLogininfor(username, Constants.LOGIN_FAIL, "用户名不在指定范围");
-			throw new ServiceException("用户名不在指定范围");
+			recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("USERNAME_RANGE",language));
+			throw new ServiceException(MessageSource.M("USERNAME_RANGE",language));
 		}
 		// 查询用户信息
 		R<LoginUser> userResult = remoteUserService.getUserInfo(username, SecurityConstants.INNER);
@@ -104,22 +107,22 @@ public class SysLoginService {
 		}
 		//用户数据为空
 		if (StringUtils.isNull(userResult) || StringUtils.isNull(userResult.getData())) {
-			recordLogininfor(username, Constants.LOGIN_FAIL, "登录用户不存在");
-			throw new ServiceException("登录用户：" + username + " 不存在");
+			recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("USER_NOT_EXIST",new Object[]{username},language));
+			throw new ServiceException(MessageSource.M("USER_NOT_EXIST",new Object[]{username},language));
 		}
 
 		SysUser user = userResult.getData().getSysUser();
 		if (UserStatus.DISABLE.getCode().equals(user.getDelFlag())) {
-			recordLogininfor(username, Constants.LOGIN_FAIL, "对不起，您的账号已被删除");
-			throw new ServiceException("对不起，您的账号：" + username + " 已被删除");
+			recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("ACCOUNT_DELETED",new Object[]{username},language));
+			throw new ServiceException(MessageSource.M("ACCOUNT_DELETED",new Object[]{username},language));
 		}
 		if (UserStatus.DISABLE.getCode().equals(user.getStatus())) {
-			recordLogininfor(username, Constants.LOGIN_FAIL, "用户已停用，请联系管理员");
-			throw new ServiceException("对不起，您的账号：" + username + " 已停用");
+			recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("ACCOUNT_DISABLED",new Object[]{username},language));
+			throw new ServiceException(MessageSource.M("ACCOUNT_DISABLED",new Object[]{username},language));
 		}
 		if (!SecurityUtils.matchesPassword(password, user.getPassword())) {
-			recordLogininfor(username, Constants.LOGIN_FAIL, "用户密码错误");
-			throw new ServiceException("用户不存在/密码错误");
+			recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("PASSWORD_ERROR",language));
+			throw new ServiceException(MessageSource.M("PASSWORD_ERROR",language));
 		}
 		return true;
 	}
@@ -127,18 +130,19 @@ public class SysLoginService {
 	/**
 	 * 登录
 	 */
-	 public LoginUser login(String username, String pwd) {
+	 public LoginUser login(String username, String pwd, HttpServletRequest request) {
+		 String language = LanguageUtils.getLanguage(request);
 		 //获取密钥对解密密码
 		 String cacheObject = redisService.getCacheObject(RSA_KEYS + username);
 		 if (Objects.isNull(cacheObject)) {
-			 throw new ServiceException("获得redis密钥对异常");
+			 throw new ServiceException(MessageSource.M("ACQUISITION",language));
 		 }
 		 String password;
 		 //解析
 		 try {
 			 password = RSAUtils.getStringByPrivateKey(cacheObject, pwd);
 		 } catch (Exception e) {
-			 throw new ServiceException("密码解密异常" + e);
+			 throw new ServiceException(MessageSource.M("PASSWORD_DECRYPTION",language) + e);
 		 }
 		 //每次解析完删除密钥对
 		 redisService.deleteObject(RSA_KEYS + username);
@@ -146,20 +150,20 @@ public class SysLoginService {
 		 //log.info("解密后的密码" + password);
 		 // 用户名或密码为空 错误
 		 if (StringUtils.isAnyBlank(username, password)) {
-			 recordLogininfor(username, Constants.LOGIN_FAIL, "用户/密码必须填写");
-			 throw new ServiceException("用户/密码必须填写");
+			 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("USER_PASSWORD_REQUIRED",language));
+			 throw new ServiceException(MessageSource.M("USER_PASSWORD_REQUIRED",language));
 		 }
 		 // 密码如果不在指定范围内 错误
 		 if (password.length() < UserConstants.PASSWORD_MIN_LENGTH
 				 || password.length() > UserConstants.PASSWORD_MAX_LENGTH) {
-			 recordLogininfor(username, Constants.LOGIN_FAIL, "用户密码不在指定范围");
-			 throw new ServiceException("用户密码不在指定范围");
+			 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("PASSWORD_RANGE",language));
+			 throw new ServiceException(MessageSource.M("PASSWORD_RANGE",language));
 		 }
 		 // 用户名不在指定范围内 错误
 		 if (username.length() < UserConstants.USERNAME_MIN_LENGTH
 				 || username.length() > UserConstants.USERNAME_MAX_LENGTH) {
-			 recordLogininfor(username, Constants.LOGIN_FAIL, "用户名不在指定范围");
-			 throw new ServiceException("用户名不在指定范围");
+			 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("USERNAME_RANGE",language));
+			 throw new ServiceException(MessageSource.M("USERNAME_RANGE",language));
 		 }
 		 // 查询用户信息
 		 R<LoginUser> userResult = remoteUserService.getUserInfo(username, SecurityConstants.INNER);
@@ -169,8 +173,8 @@ public class SysLoginService {
 		 }
 		 //用户数据为空
 		 if (StringUtils.isNull(userResult) || StringUtils.isNull(userResult.getData())) {
-			 recordLogininfor(username, Constants.LOGIN_FAIL, "登录用户不存在");
-			 throw new ServiceException("登录用户：" + username + " 不存在");
+			 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("USER_NOT_EXIST",new Object[]{username},language));
+			 throw new ServiceException(MessageSource.M("USER_NOT_EXIST",new Object[]{username},language));
 		 }
 		 //登陆人数据
 		 LoginUser userInfo = userResult.getData();
@@ -192,8 +196,8 @@ public class SysLoginService {
 
 			 //机构数据为空
 			 if (StringUtils.isNull(organizationSelectRes) || StringUtils.isNull(organizationSelectRes.getData())) {
-				 recordLogininfor(username, Constants.LOGIN_FAIL, "当前机构授权不存在，请联系管理员");
-				 throw new ServiceException("登录用户：" + username + " 机构不存在");
+				 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("USER_INSTITUTION_NOT_EXIST",new Object[]{username},language));
+				 throw new ServiceException(MessageSource.M("USER_INSTITUTION_NOT_EXIST",new Object[]{username},language));
 			 }
 
 			 long status = resData.getStatus();
@@ -201,8 +205,8 @@ public class SysLoginService {
 
 			 if(status == 1 || delFlag == 2){
 				 //失效
-				 recordLogininfor(username, Constants.LOGIN_FAIL, "当前机构授权已到期，请联系管理员");
-				 throw new ServiceException("登录用户：" + username + " 当前机构授权已到期，请联系管理员");
+				 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("AUTHORIZATION_INSTITUTION",new Object[]{username},language));
+				 throw new ServiceException(MessageSource.M("AUTHORIZATION_INSTITUTION",new Object[]{username},language));
 			 }
 
 			 //查询结构是否过期
@@ -216,31 +220,31 @@ public class SysLoginService {
 
 			 //机构数据为空
 			 if (StringUtils.isNull(organizationResult) || StringUtils.isNull(organizationResult.getData())) {
-				 recordLogininfor(username, Constants.LOGIN_FAIL, "当前机构授权不存在，请联系管理员");
-				 throw new ServiceException("登录用户：" + username + " 机构不存在");
+				 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("AUTHORIZATION_INSTITUTION",new Object[]{username},language));
+				 throw new ServiceException(MessageSource.M("AUTHORIZATION_INSTITUTION",new Object[]{username},language));
 			 }
 
 			 String expirationTime = organizationAuthorization.getExpirationTime();
 			 Date expirationTimeDate = DateUtils.dateTime("yyyy-MM-dd HH:mm:ss", expirationTime);
 			 if(expirationTimeDate.compareTo(new Date()) <1){
 				 //失效
-				 recordLogininfor(username, Constants.LOGIN_FAIL, "当前机构授权已到期，请联系管理员");
-				 throw new ServiceException("登录用户：" + username + " 当前机构授权已到期，请联系管理员");
+				 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("AUTHORIZATION_INSTITUTION",new Object[]{username},language));
+				 throw new ServiceException(MessageSource.M("AUTHORIZATION_INSTITUTION",new Object[]{username},language));
 			 }
 		 }
 		 
 		 	
 		 if (UserStatus.DISABLE.getCode().equals(user.getDelFlag())) {
-			 recordLogininfor(username, Constants.LOGIN_FAIL, "对不起，您的账号已被删除");
-			 throw new ServiceException("对不起，您的账号：" + username + " 已被删除");
+			 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("ACCOUNT_DELETED",new Object[]{username},language));
+			 throw new ServiceException(MessageSource.M("ACCOUNT_DELETED",new Object[]{username},language));
 		 }
 		 if (UserStatus.DISABLE.getCode().equals(user.getStatus())) {
-			 recordLogininfor(username, Constants.LOGIN_FAIL, "用户已停用，请联系管理员");
-			 throw new ServiceException("对不起，您的账号：" + username + " 已停用");
+			 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("ACCOUNT_DISABLED",new Object[]{username},language));
+			 throw new ServiceException(MessageSource.M("ACCOUNT_DISABLED",new Object[]{username},language));
 		 }
 		 if (!SecurityUtils.matchesPassword(password, user.getPassword())) {
-			 recordLogininfor(username, Constants.LOGIN_FAIL, "用户密码错误");
-			 throw new ServiceException("密码错误");
+			 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("USER_ACCOUNT_IS_LOCKED_CONTACT_THE_ADMINISTRATOR",language));
+			 throw new ServiceException(MessageSource.M("USER_ACCOUNT_IS_LOCKED_CONTACT_THE_ADMINISTRATOR",language));
 		 }
 		 recordLogininfor(username, Constants.LOGIN_SUCCESS, "登录成功");
 		 return userInfo;

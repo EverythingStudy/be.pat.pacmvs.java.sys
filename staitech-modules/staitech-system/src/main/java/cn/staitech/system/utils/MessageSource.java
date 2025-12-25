@@ -65,5 +65,22 @@ public class MessageSource {
         Locale locale = new Locale(language);
         return messageSource.getMessage(code, null, locale);
     }
+    /**
+     * 自定义Local Language
+     *
+     * @param code
+     * @param language zh-cn 中文、en-us 英文
+     * @return
+     */
+    public static String M(String code, String language) {
 
+        if (language.equals("en-us")) {
+            language = "en";
+        } else {
+            language = "zh";
+        }
+
+        Locale locale = new Locale(language);
+        return messageSource.getMessage(code, null, locale);
+    }
 }

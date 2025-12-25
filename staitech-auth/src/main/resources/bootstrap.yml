@@ -3,7 +3,12 @@ server:
   port: 9002
 
 # Spring
-spring: 
+spring:
+  messages:
+    basename: messages/messages
+    cache-seconds: 3600
+    encoding: UTF-8
+    fallbackToSystemLocale: false
   application:
     # 应用名称
     name: staitech-auth

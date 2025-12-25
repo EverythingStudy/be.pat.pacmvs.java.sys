@@ -58,4 +58,15 @@ public class MessageSource {
         Locale locale = new Locale(language);
         return messageSource.getMessage(code, null, locale);
     }
+    public static String M(String code, Object [] objects, String language) {
+
+        if (language.equals("en-us")) {
+            language = "en";
+        } else {
+            language = "zh";
+        }
+
+        Locale locale = new Locale(language);
+        return messageSource.getMessage(code, objects, locale);
+    }
 }
