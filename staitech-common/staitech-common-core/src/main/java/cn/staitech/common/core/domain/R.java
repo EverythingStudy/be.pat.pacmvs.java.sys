@@ -24,6 +24,11 @@ public class R<T> implements Serializable
     private String msg;
     @ApiModelProperty("返回数据")
     private T data;
+    /**
+     * 返回数据加密信息：接口上有注解@EncryptResponse才会进行加密处理
+     */
+    @ApiModelProperty("返回数据加密信息")
+    private String encrypt;
 
     public static <T> R<T> ok()
     {
