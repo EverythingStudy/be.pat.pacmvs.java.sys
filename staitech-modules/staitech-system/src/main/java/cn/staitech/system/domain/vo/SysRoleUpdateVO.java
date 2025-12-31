@@ -1,6 +1,10 @@
 package cn.staitech.system.domain.vo;
 
 import cn.staitech.common.core.annotation.Excel;
+import cn.staitech.common.core.enums.RoleLevel;
+import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
+import cn.staitech.sft.logaudit.annotation.LogFieldEnumConvert;
+import cn.staitech.system.utils.LogFieldConvertConstants;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -30,9 +34,11 @@ public class SysRoleUpdateVO implements Serializable {
     /**
      * 角色ID
      */
+    @IgnoreLogField
     @ApiModelProperty(value = "角色ID", required = true)
     private Long roleId;
 
+    @IgnoreLogField
     @ApiModelProperty("模块id")
     private Long moduleId;
 
@@ -68,5 +74,6 @@ public class SysRoleUpdateVO implements Serializable {
     private String remark;
 
     @ApiModelProperty(value = "系统管理级别：1：是0：否")
+    @LogFieldEnumConvert(enumClass = RoleLevel.class, valueField = LogFieldConvertConstants.CODE, convertField = LogFieldConvertConstants.INFO)
     private Integer roleLevel;
 }

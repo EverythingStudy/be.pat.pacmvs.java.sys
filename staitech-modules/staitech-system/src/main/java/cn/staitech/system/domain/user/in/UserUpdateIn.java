@@ -1,6 +1,13 @@
 package cn.staitech.system.domain.user.in;
 
 import cn.staitech.common.core.annotation.Excel;
+import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
+import cn.staitech.sft.logaudit.annotation.LogFieldDBConvert;
+import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
+import cn.staitech.system.domain.user.out.UserQeuryOut;
+import cn.staitech.system.mapper.SysRoleMapper;
+import cn.staitech.system.mapper.SysUserMapper;
+import cn.staitech.system.utils.LogFieldConvertConstants;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import org.hibernate.validator.constraints.Length;
@@ -12,12 +19,13 @@ import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 
 @Data
-public class UserUpdateIn {
+public class UserUpdateIn extends LogAuditBaseReq<UserQeuryOut> {
     /**
      * 用户账号
      */
     @ApiModelProperty(value = "用户id")
     @NotNull(message = "{ChangeStatusIn.userId.isnull}")
+    @LogFieldDBConvert(mapper = SysUserMapper.class, convertField = LogFieldConvertConstants.USER_NAME)
     private Long userId;
 
     @ApiModelProperty(value = "姓名")
@@ -49,9 +57,11 @@ public class UserUpdateIn {
     private String email;
 
     @ApiModelProperty(value = "系统角色id")
+    @IgnoreLogField
     private Long roleId;
 
     @NotNull(message = "{UserAddIn.roleIds.notNull}")
     @ApiModelProperty(value = "角色组")
+    @LogFieldDBConvert(mapper = SysRoleMapper.class, convertField = LogFieldConvertConstants.ROLE_NAME)
     private Long[] roleIds;
 }

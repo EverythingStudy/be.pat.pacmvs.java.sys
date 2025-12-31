@@ -4,6 +4,7 @@ import java.util.List;
 
 import cn.staitech.system.domain.user.in.UserSelectBy;
 import cn.staitech.system.domain.user.out.UserQueryByOut;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Param;
 import cn.staitech.system.api.domain.SysUser;
 
@@ -12,7 +13,7 @@ import cn.staitech.system.api.domain.SysUser;
  *
  * @author staitech
  */
-public interface SysUserMapper {
+public interface SysUserMapper extends BaseMapper<SysUser> {
     /**
      * 根据条件分页查询用户列表
      *

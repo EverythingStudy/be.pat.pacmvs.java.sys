@@ -3,6 +3,10 @@ package cn.staitech.system.api.domain;
 import cn.staitech.common.core.annotation.Excel;
 import cn.staitech.common.core.web.domain.BaseEntity;
 import cn.staitech.common.core.xss.Xss;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
@@ -14,14 +18,17 @@ import javax.validation.constraints.Size;
 import java.util.Date;
 import java.util.List;
 
+@TableName("sys_user")
 public class SysUser extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /** 用户ID */
     @ApiModelProperty(value = "用户ID")
     @Excel(name = "用户序号", cellType = Excel.ColumnType.NUMERIC, prompt = "用户编号")
+    @TableId(value = "user_id", type = IdType.AUTO)
     private Long userId;
 
+    @TableField(exist = false)
     private Long deptId;
     /** 用户编码 */
     @ApiModelProperty(value = "用户编码")
@@ -30,6 +37,7 @@ public class SysUser extends BaseEntity {
 
     @ApiModelProperty(value = "用户编码展示字段")
     //@Excel(name = "用户编码", cellType = ColumnType.STRING, prompt = "用户编码")
+    @TableField(exist = false)
     private String userCodeDesc;
     /**
      * 角色ID
@@ -40,6 +48,7 @@ public class SysUser extends BaseEntity {
      * 角色名称
      */
     @ApiModelProperty(value = "角色名称")
+    @TableField(exist = false)
     private String roleName;
 
     /**
@@ -51,10 +60,11 @@ public class SysUser extends BaseEntity {
      * 机构名称
      */
     @ApiModelProperty(value = "机构名称")
+    @TableField(exist = false)
     private String organizationName;
-
+    @TableField(exist = false)
     private Integer organizationNumber;
-
+    @TableField(exist = false)
     @ApiModelProperty(value = "机构编号")
     private String organizationCode;
 
@@ -133,28 +143,31 @@ public class SysUser extends BaseEntity {
 
 
     /** 角色对象 */
+    @TableField(exist = false)
     @ApiModelProperty(value = "角色对象")
     private List<SysRole> roles;
-
+    @TableField(exist = false)
     /** 角色组 不需要验证空否则Excel导入用户时报错*/
     @ApiModelProperty(value = "角色组")
     private Long[] roleIds;
-
+    @TableField(exist = false)
     /** 岗位组 */
     @ApiModelProperty(value = "岗位组")
     private Long[] postIds;
     /**
      * 登录角色
      */
+    @TableField(exist = false)
     private Long loginRole;
     /**
      * 登录人机构
      */
+    @TableField(exist = false)
     private Long loginOrganization;
-
+    @TableField(exist = false)
     @ApiModelProperty(value = "起始创建时间")
     private Date beginTime;
-
+    @TableField(exist = false)
     @ApiModelProperty(value = "终止创建时间")
     private Date endTime;
 

@@ -3,6 +3,9 @@ package cn.staitech.system.api.domain;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -24,6 +27,7 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@TableName("sys_role")
 public class SysRole implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -32,6 +36,7 @@ public class SysRole implements Serializable {
      */
     @ApiModelProperty(value = "角色ID")
     @Excel(name = "角色ID", cellType = ColumnType.NUMERIC)
+    @TableId("role_id")
     private Long roleId;
 
     /**
@@ -68,6 +73,7 @@ public class SysRole implements Serializable {
      * 角色级别名称
      */
     @ApiModelProperty(value = "角色级别名称")
+    @TableField(exist = false)
     private String roleLevelName;
 
     /**
@@ -101,6 +107,7 @@ public class SysRole implements Serializable {
      */
     @ApiModelProperty(value = "角色状态名称（0正常 1停用）")
     @Excel(name = "角色状态", readConverterExp = "0=正常,1=停用")
+    @TableField(exist = false)
     private String statusName;
 
     /**
@@ -112,6 +119,7 @@ public class SysRole implements Serializable {
     /**
      * 用户是否存在此角色标识 默认不存在
      */
+    @TableField(exist = false)
     @ApiModelProperty(value = "用户是否存在此角色标识 默认不存在", hidden = true)
     private boolean flag = false;
 
@@ -119,15 +127,18 @@ public class SysRole implements Serializable {
      * 功能权限
      */
     @ApiModelProperty(value = "功能权限", required = true)
+    @TableField(exist = false)
     private Long[] menuIds;
 
 
     @ApiModelProperty(value ="模块id", hidden = true)
+    @TableField(exist = false)
     private Long moduleId;
     /**
      * 部门组（数据权限）
      */
     @ApiModelProperty(value = "部门组（数据权限）", hidden = true)
+    @TableField(exist = false)
     private Long[] deptIds;
 
     /**

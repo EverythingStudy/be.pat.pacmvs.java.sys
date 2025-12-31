@@ -1,5 +1,8 @@
 package cn.staitech.system.domain;
 
+import cn.staitech.sft.logaudit.annotation.LogFieldDBConvert;
+import cn.staitech.system.mapper.SysUserMapper;
+import cn.staitech.system.utils.LogFieldConvertConstants;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -15,6 +18,7 @@ public class SysUserRole
 {
     /** 用户ID */
     @ApiModelProperty(value = "用户ID")
+    @LogFieldDBConvert(mapper = SysUserMapper.class, convertField = LogFieldConvertConstants.USER_NAME)
     private Long userId;
     
     /** 角色ID */

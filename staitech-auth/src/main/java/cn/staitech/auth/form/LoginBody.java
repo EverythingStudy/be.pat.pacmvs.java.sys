@@ -1,5 +1,6 @@
 package cn.staitech.auth.form;
 
+import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
 import io.swagger.annotations.ApiModelProperty;
 
 /**
@@ -7,7 +8,7 @@ import io.swagger.annotations.ApiModelProperty;
  * 
  * @author staitech
  */
-public class LoginBody
+public class LoginBody extends LogAuditBaseReq
 {
     /**
      * 用户名

@@ -10,6 +10,7 @@ import cn.staitech.common.security.annotation.InnerAuth;
 import cn.staitech.common.security.annotation.Logical;
 import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.common.security.utils.SecurityUtils;
+import cn.staitech.sft.logaudit.annotation.EncryptResponse;
 import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.api.model.LoginUser;
@@ -32,6 +33,7 @@ import io.swagger.annotations.ApiOperationSupport;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
+import org.elasticsearch.client.security.DeleteUserRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -158,9 +160,10 @@ public class SysUserController extends BaseController {
     /**
      * 根据用户编号获取详细信息
      */
-    @ApiOperation(value = "根据用户编号获取详细信息:修改前查询")
+    @ApiOperation(value = "根据用户编号获取详细信息:修改前查询", tags = {"I18n"})
     //@RequiresPermissions("system:user:query")
     @GetMapping(value = {"{userId}"})
+    @EncryptResponse
     public R<UserQeuryOut> getInfo(@PathVariable(value = "userId", required = false) Long userId) {
 
         UserQeuryOut resp = new UserQeuryOut();
@@ -176,7 +179,7 @@ public class SysUserController extends BaseController {
     /**
      * 新增用户
      */
-    @ApiOperation(value = "用户管理：新增用户")
+    @ApiOperation(value = "用户管理：新增用户",tags = "I18n")
     @RequiresPermissions("system:user:add")
     @Log(title = "新增", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.INSERT)
     @PostMapping
@@ -187,7 +190,7 @@ public class SysUserController extends BaseController {
     /**
      * 修改用户
      */
-    @ApiOperation(value = "修改用户")
+    @ApiOperation(value = "修改用户",tags = "I18n")
     @RequiresPermissions("system:user:edit")
     @Log(title = "修改", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping
@@ -198,15 +201,15 @@ public class SysUserController extends BaseController {
     /**
      * 删除用户
      */
-    @ApiOperation(value = "用户删除")
+    @ApiOperation(value = "用户删除",tags = "I18n")
     @RequiresPermissions("system:user:remove")
     @Log(title = "删除", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{userIds}")
-    public R remove(@PathVariable Long[] userIds) {
-        if (ArrayUtils.contains(userIds, SecurityUtils.getUserId())) {
+    @PostMapping("/delete")
+    public R remove(@RequestBody DeleteUserReq req) {
+        if (ArrayUtils.contains(req.getUserIds(), SecurityUtils.getUserId())) {
             return R.fail(MessageSource.M("USER_DELETE_ERROR"));
         }
-        return R.ok(userService.deleteUserByIds(userIds));
+        return R.ok(userService.deleteUserByIds(req.getUserIds()));
     }
 
 

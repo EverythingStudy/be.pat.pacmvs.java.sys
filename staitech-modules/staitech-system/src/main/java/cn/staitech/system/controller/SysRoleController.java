@@ -82,7 +82,7 @@ public class SysRoleController extends BaseController {
      * @param role
      * @return
      */
-    @ApiOperation(value = "新增角色", notes = "YangLei", response = SysRole.class)
+    @ApiOperation(value = "新增角色", notes = "YangLei", response = SysRole.class, tags = {"i18n"})
     @RequiresPermissions("system:role:add")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.INSERT)
     @PostMapping("/add")
@@ -104,7 +104,7 @@ public class SysRoleController extends BaseController {
      * @param role
      * @return
      */
-    @ApiOperation(value = "修改角色", notes = "YangLei", response = SysRole.class)
+    @ApiOperation(value = "修改角色", notes = "YangLei", response = SysRole.class, tags = {"i18n"})
     @RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/edit")
@@ -265,7 +265,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiIgnore
-    @ApiOperation(value = "取消授权用户")
+    @ApiOperation(value = "取消授权用户",tags = {"I18n"})
     // @RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.GRANT)
     @PutMapping("/authUser/cancel")

@@ -11,14 +11,17 @@ import org.apache.commons.lang3.StringUtils;
  * @Date ：2023/5/29 星期一 17:36
  */
 public enum RoleLevel {
-    SYSTEM_LEVEL(1, "系统级别"),
-    SPECIAL_LEVEL(2, "专题级别");
+    SYSTEM_LEVEL(1, "系统级别", "System Level"),
+    SPECIAL_LEVEL(2, "专题级别", "Special Level");
     private final int code;
     private final String info;
+    private final String infoEn;
 
-    RoleLevel(int code, String info) {
+
+    RoleLevel(int code, String info, String infoEn) {
         this.code = code;
         this.info = info;
+        this.infoEn = infoEn;
     }
 
     public static String getInfoByCode(Integer code) {
@@ -38,5 +41,9 @@ public enum RoleLevel {
     }
     public String getInfo() {
         return info;
+    }
+
+    public String getInfoEn() {
+        return infoEn;
     }
 }

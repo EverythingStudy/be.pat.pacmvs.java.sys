@@ -4,13 +4,14 @@ import java.util.List;
 
 import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.domain.vo.SysRoleQueryVO;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 角色表 数据层
  *
  * @author staitech
  */
-public interface SysRoleMapper {
+public interface SysRoleMapper extends BaseMapper<SysRole> {
     /**
      * 根据条件分页查询角色数据
      *
