@@ -108,4 +108,12 @@ public class R<T> implements Serializable
     {
         this.data = data;
     }
+
+    public String getEncrypt() {
+        return encrypt;
+    }
+
+    public void setEncrypt(String encrypt) {
+        this.encrypt = encrypt;
+    }
 }
