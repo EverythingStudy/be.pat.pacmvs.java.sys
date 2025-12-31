@@ -5,7 +5,6 @@ import cn.staitech.common.security.annotation.EnableRyFeignClients;
 import cn.staitech.common.swagger.annotation.EnableCustomSwagger2;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 
 import java.util.TimeZone;
 
@@ -16,7 +15,7 @@ import java.util.TimeZone;
  */
 @EnableCustomSwagger2
 @EnableRyFeignClients
-@SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})
+@SpringBootApplication
 public class StaiTechAuthApplication {
     public StaiTechAuthApplication(org.springframework.context.MessageSource messageSource) {
         MessageSource.init(messageSource);
