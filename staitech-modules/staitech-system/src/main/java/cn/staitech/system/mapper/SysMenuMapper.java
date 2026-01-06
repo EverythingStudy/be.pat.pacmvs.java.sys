@@ -1,6 +1,8 @@
 package cn.staitech.system.mapper;
 
 import java.util.List;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Param;
 import cn.staitech.system.domain.SysMenu;
 
@@ -9,7 +11,7 @@ import cn.staitech.system.domain.SysMenu;
  * 
  * @author staitech
  */
-public interface SysMenuMapper
+public interface SysMenuMapper extends BaseMapper<SysMenu>
 {
     /**
      * 查询系统菜单列表

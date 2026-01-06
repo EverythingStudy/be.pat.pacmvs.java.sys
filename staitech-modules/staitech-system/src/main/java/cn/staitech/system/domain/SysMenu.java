@@ -6,6 +6,10 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -18,12 +22,14 @@ import cn.staitech.common.core.web.domain.BaseEntity;
  * @author staitech
  */
 @Api(value="菜单权限表",tags="菜单权限表")
+@TableName("sys_menu")
 public class SysMenu extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** 菜单ID */
     @ApiModelProperty(value = "菜单ID")
+    @TableId(value = "menu_id",type = IdType.AUTO)
     private Long menuId;
 
     /** 菜单名称 */
@@ -32,6 +38,7 @@ public class SysMenu extends BaseEntity
 
     /** 父菜单名称 */
     @ApiModelProperty(value = "父菜单名称")
+    @TableField(exist = false)
     private String parentName;
 
     /** 父菜单ID */
@@ -95,6 +102,7 @@ public class SysMenu extends BaseEntity
     private String noHeader;
 
     /** 子菜单 */
+    @TableField(exist = false)
     private List<SysMenu> children = new ArrayList<SysMenu>();
 
     public String getFullWidth() {

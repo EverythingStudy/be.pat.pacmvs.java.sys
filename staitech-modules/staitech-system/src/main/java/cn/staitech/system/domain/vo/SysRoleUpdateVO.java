@@ -3,7 +3,10 @@ package cn.staitech.system.domain.vo;
 import cn.staitech.common.core.annotation.Excel;
 import cn.staitech.common.core.enums.RoleLevel;
 import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
+import cn.staitech.sft.logaudit.annotation.LogFieldDBConvert;
 import cn.staitech.sft.logaudit.annotation.LogFieldEnumConvert;
+import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
+import cn.staitech.system.mapper.SysMenuMapper;
 import cn.staitech.system.utils.LogFieldConvertConstants;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -27,7 +30,7 @@ import java.io.Serializable;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class SysRoleUpdateVO implements Serializable {
+public class SysRoleUpdateVO extends LogAuditBaseReq implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -64,6 +67,7 @@ public class SysRoleUpdateVO implements Serializable {
      * 功能权限
      */
     @ApiModelProperty(value = "功能权限", required = true)
+    @LogFieldDBConvert(mapper = SysMenuMapper.class, convertField = LogFieldConvertConstants.MENU_NAME)
     private Long[] menuIds;
 
     /**

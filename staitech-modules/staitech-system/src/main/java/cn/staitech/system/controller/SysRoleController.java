@@ -1,6 +1,7 @@
 package cn.staitech.system.controller;
 
 import cn.hutool.core.util.ObjectUtil;
+import cn.staitech.common.core.constant.Constants;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.core.exception.ServiceException;
 import cn.staitech.common.core.utils.PageUtils;
@@ -12,15 +13,21 @@ import cn.staitech.common.core.web.page.TableDataInfo;
 import cn.staitech.common.log.annotation.Log;
 import cn.staitech.common.log.enums.BusinessType;
 import cn.staitech.common.security.annotation.RequiresPermissions;
+import cn.staitech.common.security.utils.SecurityUtils;
+import cn.staitech.sft.logaudit.annotation.EncryptResponse;
+import cn.staitech.sft.logaudit.annotation.LogAudit;
 import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.domain.SysUserRole;
+import cn.staitech.system.domain.user.in.DelRoleReq;
+import cn.staitech.system.domain.user.in.RoleChangeStatusReq;
 import cn.staitech.system.domain.vo.RoleInfoOut;
 import cn.staitech.system.domain.vo.SysRoleInsertVO;
 import cn.staitech.system.domain.vo.SysRoleQueryVO;
 import cn.staitech.system.domain.vo.SysRoleUpdateVO;
 import cn.staitech.system.service.ISysRoleService;
 import cn.staitech.system.service.ISysUserService;
+import cn.staitech.system.utils.LanguageUtils;
 import cn.staitech.system.utils.MessageSource;
 import cn.staitech.system.utils.PageMaster;
 import io.swagger.annotations.Api;
@@ -54,6 +61,7 @@ public class SysRoleController extends BaseController {
     @ApiOperation(value = "角色列表(不分页)", notes = "gjt", response = SysRole.class)
     //@RequiresPermissions("system:role:query")
     @GetMapping("/roleList")
+    @EncryptResponse
     public R<List<SysRole>> list() {
         SysRoleQueryVO role = new SysRoleQueryVO();
         List<SysRole> list = roleService.selectRoleList(role);
@@ -82,10 +90,11 @@ public class SysRoleController extends BaseController {
      * @param role
      * @return
      */
-    @ApiOperation(value = "新增角色", notes = "YangLei", response = SysRole.class, tags = {"i18n"})
+    @ApiOperation(value = "新增角色", notes = "YangLei", response = SysRole.class, tags = {"I18n"})
     @RequiresPermissions("system:role:add")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.INSERT)
     @PostMapping("/add")
+    @LogAudit
     public R<Integer> add(@Validated @RequestBody SysRoleInsertVO role) {
         SysRole sysRole = new SysRole();
         BeanUtils.copyProperties(role, sysRole);
@@ -95,7 +104,14 @@ public class SysRoleController extends BaseController {
         if (!roleService.checkRoleKeyUnique(sysRole)) {
             throw new ServiceException(MessageSource.M("SYS_ROLE_CODE_HAD"));
         }
-        return R.ok(roleService.insertRole(sysRole), MessageSource.M("OPERATE_SUCCEED"));
+        int i = roleService.insertRole(sysRole);
+
+        if(LanguageUtils.isEn()) {
+            role.setOperationObjectValueEn(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + sysRole.getRoleSort() + "（" + sysRole.getRoleNameEn() + "）");
+        } else {
+            role.setOperationObjectValue(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + sysRole.getRoleSort() + "（" + sysRole.getRoleName() + "）");
+        }
+        return R.ok(i,MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
@@ -104,10 +120,11 @@ public class SysRoleController extends BaseController {
      * @param role
      * @return
      */
-    @ApiOperation(value = "修改角色", notes = "YangLei", response = SysRole.class, tags = {"i18n"})
+    @ApiOperation(value = "修改角色", notes = "YangLei", response = SysRole.class, tags = {"I18n"})
     @RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/edit")
+    @LogAudit
     public R<Integer> edit(@Validated @RequestBody SysRoleUpdateVO role) {
         SysRole sysRole = new SysRole();
         BeanUtils.copyProperties(role, sysRole);
@@ -121,35 +138,51 @@ public class SysRoleController extends BaseController {
         if (!roleService.checkRoleKeyUnique(sysRole)) {
             throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_CODE_HAD")));
         }
+        if(LanguageUtils.isEn()) {
+            role.setOperationObjectValueEn(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + roleById.getRoleSort() + "（" + roleById.getRoleNameEn() + "）");
+        } else {
+            role.setOperationObjectValue(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + roleById.getRoleSort() + "（" + roleById.getRoleName() + "）");
+        }
         return R.ok(roleService.updateRole(sysRole), MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
      * 修改角色状态
-     *
-     * @param roleId 角色ID
      * @return
      */
-    @ApiOperation(value = "修改角色状态", notes = "YangLei", response = SysRole.class)
+    @ApiOperation(value = "修改角色状态", notes = "YangLei", response = SysRole.class, tags = {"I18n"})
     @RequiresPermissions("system:role:status")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/changeStatus")
-    public R<Integer> changeStatus(@ApiParam(name = "roleId", value = "角色ID") @RequestParam("roleId") Long roleId) {
-        return R.ok(roleService.updateRoleStatus(roleId), MessageSource.M("OPERATE_SUCCEED"));
+    @LogAudit
+    public R<Integer> changeStatus(@RequestBody RoleChangeStatusReq req) {
+        SysRole role = roleService.selectRoleById(req.getRoleId());
+        if(LanguageUtils.isEn()) {
+            req.setOperationObjectValueEn(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + role.getRoleSort() + "（" + role.getRoleNameEn() + "）");
+        } else {
+            req.setOperationObjectValue(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + role.getRoleSort() + "（" + role.getRoleName() + "）");
+        }
+
+        return R.ok(roleService.updateRoleStatus(req.getRoleId()), MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
      * 删除角色
      *
-     * @param roleId
      * @return
      */
-    @ApiOperation(value = "删除角色", notes = "YangLei")
+    @ApiOperation(value = "删除角色", notes = "YangLei", tags = {"I18n"})
     @RequiresPermissions("system:role:remove")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.DELETE)
-    @DeleteMapping("/del/{roleId}")
-    public R<Integer> remove(@ApiParam(name = "roleId", value = "角色ID") @PathVariable Long roleId) {
-        return R.ok(roleService.deleteRoleById(roleId), MessageSource.M("OPERATE_SUCCEED"));
+    @PostMapping("/del")
+    public R<Integer> remove(@RequestBody DelRoleReq req) {
+        SysRole role = roleService.selectRoleById(req.getRoleId());
+        if(LanguageUtils.isEn()) {
+            req.setOperationObjectValueEn(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + role.getRoleSort() + "（" + role.getRoleNameEn() + "）");
+        } else {
+            req.setOperationObjectValue(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + role.getRoleSort() + "（" + role.getRoleName() + "）");
+        }
+        return R.ok(roleService.deleteRoleById(req.getRoleId()), MessageSource.M("OPERATE_SUCCEED"));
     }
 
     /**
@@ -183,9 +216,10 @@ public class SysRoleController extends BaseController {
      * @param roleId
      * @return
      */
-    @ApiOperation(value = "根据角色ID获取详细信息")
+    @ApiOperation(value = "根据角色ID获取详细信息",tags = {"i18n"})
     @RequiresPermissions("system:role:query")
     @GetMapping(value = "/{roleId}")
+    @EncryptResponse
     public R<RoleInfoOut> getInfo(@PathVariable Long roleId) {
         roleService.checkRoleDataScope(roleId);
         return roleService.getInfoById(roleId);
@@ -265,7 +299,7 @@ public class SysRoleController extends BaseController {
      * @return
      */
     @ApiIgnore
-    @ApiOperation(value = "取消授权用户",tags = {"I18n"})
+    @ApiOperation(value = "取消授权用户")
     // @RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.GRANT)
     @PutMapping("/authUser/cancel")

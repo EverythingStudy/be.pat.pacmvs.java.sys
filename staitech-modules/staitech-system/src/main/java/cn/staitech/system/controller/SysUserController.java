@@ -1,5 +1,6 @@
 package cn.staitech.system.controller;
 
+import cn.staitech.common.core.constant.Constants;
 import cn.staitech.common.core.domain.PageResponse;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.core.utils.StringUtils;
@@ -11,6 +12,7 @@ import cn.staitech.common.security.annotation.Logical;
 import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.sft.logaudit.annotation.EncryptResponse;
+import cn.staitech.sft.logaudit.annotation.LogAudit;
 import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.api.model.LoginUser;
@@ -22,6 +24,7 @@ import cn.staitech.system.domain.user.out.data.UserInfoGetOut;
 import cn.staitech.system.domain.vo.organization.OrganizationSelectResVo;
 import cn.staitech.system.mapper.SysRoleMapper;
 import cn.staitech.system.mapper.SysUserExtMapper;
+import cn.staitech.system.mapper.SysUserMapper;
 import cn.staitech.system.service.ISysPermissionService;
 import cn.staitech.system.service.ISysUserService;
 import cn.staitech.system.service.SysOrganizationService;
@@ -33,14 +36,12 @@ import io.swagger.annotations.ApiOperationSupport;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
-import org.elasticsearch.client.security.DeleteUserRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
-import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -72,15 +73,19 @@ public class SysUserController extends BaseController {
     @Resource
     private SysUserExtMapper userExtMapper;
 
+    @Resource
+    private SysUserMapper userMapper;
+
     /**
      * 获取用户列表
      *
      * @param req
      * @return 用户列表
      */
-    @ApiOperation(value = "用户列表接口-分页")
+    @ApiOperation(value = "用户列表接口-分页", tags = "I18n")
     // @RequiresPermissions(value = {"system:user:query", "projectConfig:users:list"}, logical = Logical.OR)
     @PostMapping("/list")
+    @EncryptResponse
     public R<PageResponse<SysUser>> list(@RequestBody @Validated UserListQeuryIn req) {
         PageResponse<SysUser> resp = userService.selectUserListExt(req);
         return R.ok(resp);
@@ -183,6 +188,7 @@ public class SysUserController extends BaseController {
     @RequiresPermissions("system:user:add")
     @Log(title = "新增", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.INSERT)
     @PostMapping
+    @LogAudit
     public R add(@Validated @RequestBody UserAddIn user) throws Exception {
         return userService.insertUserExt(user);
     }
@@ -194,6 +200,7 @@ public class SysUserController extends BaseController {
     @RequiresPermissions("system:user:edit")
     @Log(title = "修改", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping
+    @LogAudit
     public R edit(@Validated @RequestBody UserUpdateIn req) {
         return userService.updateUserExt(req);
     }
@@ -205,9 +212,14 @@ public class SysUserController extends BaseController {
     @RequiresPermissions("system:user:remove")
     @Log(title = "删除", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.DELETE)
     @PostMapping("/delete")
+    @LogAudit
     public R remove(@RequestBody DeleteUserReq req) {
         if (ArrayUtils.contains(req.getUserIds(), SecurityUtils.getUserId())) {
             return R.fail(MessageSource.M("USER_DELETE_ERROR"));
+        }
+        for (Long userId : req.getUserIds()) {
+            SysUser sysUser = userMapper.selectById(userId);
+            req.setOperationObjectValue(Constants.USER_CODE, MessageSource.M("USER_CODE") + sysUser.getUserCode() + "（" + sysUser.getUserName() + "）");
         }
         return R.ok(userService.deleteUserByIds(req.getUserIds()));
     }
@@ -221,6 +233,7 @@ public class SysUserController extends BaseController {
     @RequiresPermissions("system:user:resetpwd")
     @Log(title = "重置密码", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping("/resetPwd")
+    @LogAudit
     public R resetPwd(@RequestBody ResetPwdIn req) {
         try {
             return userService.resetPwd(req.getUserId());
@@ -232,10 +245,11 @@ public class SysUserController extends BaseController {
     /**
      * 状态修改
      */
-    @ApiOperation(value = "状态修改2.0", notes = "状态修改-wudi")
+    @ApiOperation(value = "状态修改2.0", notes = "状态修改-wudi", tags = "I18n")
     @RequiresPermissions("system:user:status")
     @Log(title = "状态修改", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping("/changeStatus")
+    @LogAudit
     public R changeStatus(@RequestBody ChangeStatusIn req) {
         return R.ok(userService.updateUserStatusExt(req));
     }
@@ -243,7 +257,7 @@ public class SysUserController extends BaseController {
     /**
      * 修改密码
      */
-    @ApiOperation(value = "修改密码2.0", notes = "密码修改-wudi")
+    @ApiOperation(value = "修改密码2.0", notes = "密码修改-wudi",tags = "I18n")
     //@RequiresPermissions("system:user:resetpwd")
     @Log(title = "修改密码", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping("/updatePwd")

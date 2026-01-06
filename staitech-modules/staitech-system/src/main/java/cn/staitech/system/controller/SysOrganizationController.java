@@ -3,6 +3,8 @@ package cn.staitech.system.controller;
 
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.security.annotation.RequiresPermissions;
+import cn.staitech.sft.logaudit.annotation.EncryptResponse;
+import cn.staitech.system.domain.user.in.DeleteOrganizationReq;
 import cn.staitech.system.domain.vo.organization.*;
 import cn.staitech.system.service.SysOrganizationService;
 import cn.staitech.system.utils.MessageSource;
@@ -40,6 +42,7 @@ public class SysOrganizationController {
     @ApiOperation(value = "根据机构id查询详情信息")
     @ApiImplicitParams({@ApiImplicitParam(name = "organizationId", value = "机构id", required = true, dataType = "Long", paramType = "query")})
     @GetMapping("/selectBy")
+    @EncryptResponse
     public R<OrganizationSelectResVo> selectBy(Long organizationId) {
         return R.ok(organizationService.selectPrimaryKey(organizationId));
 
@@ -68,7 +71,7 @@ public class SysOrganizationController {
         return R.ok(pageMaster);
     }
 
-    @ApiOperation(value = "添加机构信息")
+    @ApiOperation(value = "添加机构信息",tags = "I18n")
     @RequiresPermissions("system:organization:add")
     @PostMapping("/insert")
     public R<String> insert(@Validated @RequestBody OrganizationInsertVo req) {
@@ -83,16 +86,16 @@ public class SysOrganizationController {
      * @return true||False
      * 逻辑删除,更新机构表中del_flag状态
      */
-    @ApiOperation(value = "删除机构信息")
+    @ApiOperation(value = "删除机构信息",tags = "I18n")
     @RequiresPermissions("system:organization:remove")
     @PostMapping("/delete")
     @ApiImplicitParams({@ApiImplicitParam(name = "organizationId", value = "机构id", required = true, dataType = "Long", paramType = "query")})
-    public R<String> delete(@RequestParam("organizationId") Long organizationId) throws ParseException {
-        organizationService.delete(organizationId);
+    public R<String> delete(@RequestBody DeleteOrganizationReq req) throws ParseException {
+        organizationService.delete(req.getOrganizationId());
         return R.ok(null, MessageSource.M("OPERATE_SUCCEED"));
     }
 
-    @ApiOperation(value = "修改机构信息")
+    @ApiOperation(value = "修改机构信息",tags = "I18n")
     @RequiresPermissions("system:organization:edit")
     @PostMapping("/update")
     public R<String> update(@Validated @RequestBody OrganizationUpdateVo req) {

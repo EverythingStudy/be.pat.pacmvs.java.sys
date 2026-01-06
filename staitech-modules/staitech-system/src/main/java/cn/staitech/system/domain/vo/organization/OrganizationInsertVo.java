@@ -1,5 +1,6 @@
 package cn.staitech.system.domain.vo.organization;
 
+import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -12,7 +13,7 @@ import javax.validation.constraints.Size;
  * @author gjt.
  */
 @Data
-public class OrganizationInsertVo {
+public class OrganizationInsertVo extends LogAuditBaseReq {
 
     @NotNull(message = "{OrganizationInsertVo.organizationName.notNull}")
     @Pattern(regexp = "^[\\u4e00-\\u9fa5a-zA-Z\\d]{1,20}$",message = "{OrganizationInsertVo.organizationName.pattern}")

@@ -1,6 +1,7 @@
 package cn.staitech.system.service.impl;
 
 import cn.staitech.common.core.constant.CacheConstants;
+import cn.staitech.common.core.constant.Constants;
 import cn.staitech.common.core.constant.UserConstants;
 import cn.staitech.common.core.domain.PageResponse;
 import cn.staitech.common.core.domain.R;
@@ -450,7 +451,7 @@ public class SysUserServiceImpl implements ISysUserService {
         // 新增用户与角色管理
         insertUserRole(user);
 
-
+        req.setOperationObjectValue(Constants.USER_CODE, MessageSource.M("USER_CODE") + user.getUserCode() + "（" + user.getUserName() + "）");
         return R.ok(rows);
     }
 
@@ -551,6 +552,8 @@ public class SysUserServiceImpl implements ISysUserService {
         }
         //修改机构授权人数
         sysUserExtMapper.updateOrganizationNum(user.getOrganizationId());
+
+        req.setOperationObjectValue(Constants.USER_CODE, MessageSource.M("USER_CODE") + user.getUserCode() + "（" + user.getUserName() + "）");
         return R.ok(i);
     }
 
@@ -652,7 +655,7 @@ public class SysUserServiceImpl implements ISysUserService {
             }
 
         }
-
+        req.setOperationObjectValue(Constants.USER_CODE, MessageSource.M("USER_CODE") + sysUser.getUserCode() + "（" + sysUser.getUserName() + "）");
         return R.ok();
     }
 

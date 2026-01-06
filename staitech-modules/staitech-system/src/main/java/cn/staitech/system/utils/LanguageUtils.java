@@ -1,5 +1,6 @@
 package cn.staitech.system.utils;
 
+import cn.staitech.common.security.utils.SecurityUtils;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 
 import javax.servlet.http.HttpServletRequest;
@@ -17,7 +18,9 @@ public class LanguageUtils {
         }
         return false;
     }
-
+    public static boolean isEn() {
+        return SecurityUtils.getLoginUser().getLanguage() != null && "en-us".equals(SecurityUtils.getLoginUser().getLanguage());
+    }
     public static String getLanguage(HttpServletRequest request) {
         return request.getHeader("Language") != null ? request.getHeader("Language") : "zh-cn";
     }

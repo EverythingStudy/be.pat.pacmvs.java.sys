@@ -2,8 +2,11 @@ package cn.staitech.system.domain.vo;
 
 import cn.staitech.common.core.annotation.Excel;
 import cn.staitech.common.core.enums.RoleLevel;
+import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
+import cn.staitech.sft.logaudit.annotation.LogFieldDBConvert;
 import cn.staitech.sft.logaudit.annotation.LogFieldEnumConvert;
 import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
+import cn.staitech.system.mapper.SysMenuMapper;
 import cn.staitech.system.utils.LogFieldConvertConstants;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -55,15 +58,17 @@ public class SysRoleInsertVO extends LogAuditBaseReq implements Serializable {
      * 功能权限
      */
     @ApiModelProperty(value = "功能权限", required = true)
+    @LogFieldDBConvert(mapper = SysMenuMapper.class, convertField = LogFieldConvertConstants.MENU_NAME)
     private Long[] menuIds;
 
 
     @ApiModelProperty(value ="模块id", hidden = true)
+    @IgnoreLogField
     private Long moduleId;
     /**
      * 角色描述
      */
     @ApiModelProperty(value = "角色描述")
-    @Size(min = 0, max = 500, message = "{SysRoleInsertVO.remark.length}")
+    @Size(min = 0, max = 500, message = " {SysRoleInsertVO.remark.length}")
     private String remark;
 }
