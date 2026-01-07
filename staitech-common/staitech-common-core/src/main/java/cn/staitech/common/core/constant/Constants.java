@@ -143,6 +143,9 @@ public class Constants
     public static final String DEL_FLAG_DELETED = "1";
 
     public static final String USER_CODE = "userCode";
+    public static final String USER_NAME = "userName";
     public static final String ROLE_CODE = "roleCode";
+    public static final String ROLE_NAME = "roleName";
     public static final String ORGANIZATION_NUMBER = "organizationNumber";
+    public static final String ORGANIZATION_NAME= "organizationName";
 }
