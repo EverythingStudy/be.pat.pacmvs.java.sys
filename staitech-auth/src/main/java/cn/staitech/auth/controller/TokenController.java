@@ -9,17 +9,25 @@ import cn.staitech.auth.util.LanguageUtils;
 import cn.staitech.auth.util.MessageSource;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.core.utils.JwtUtils;
+import cn.staitech.common.core.utils.ServletUtils;
 import cn.staitech.common.core.utils.StringUtils;
+import cn.staitech.common.core.utils.ip.IpUtils;
 import cn.staitech.common.security.auth.AuthUtil;
 import cn.staitech.common.security.service.TokenService;
 import cn.staitech.common.security.utils.SecurityUtils;
+import cn.staitech.sft.logaudit.pojo.LogAuditObj;
+import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
+import cn.staitech.sft.logaudit.service.LogAuditService;
 import cn.staitech.system.api.model.LoginUser;
 import io.swagger.annotations.*;
+import org.slf4j.MDC;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.constraints.NotNull;
+import java.util.Date;
 import java.util.Map;
 
 /**
@@ -35,6 +43,8 @@ public class TokenController {
 
     @Autowired
     private SysLoginService sysLoginService;
+    @Autowired
+    private LogAuditService logAuditService;
 
     @ApiOperation(value = "用户名称密码校验", notes = "用户名称密码校验-gjt")
     @PostMapping("userLoginVerify")
@@ -61,19 +71,51 @@ public class TokenController {
         resp.setAccessToken((String) token.get("access_token"));
         resp.setExpiresIn((Long) token.get("expires_in"));
         resp.setLoginState(userInfo.getSysUser().getLoginStatus());
+
+        LogAuditObj logAuditObj = this.buildLogAuditObj(userInfo, new Date());
+        logAuditObj.setOperationTypeId(1);
+        logAuditObj.setLogType(1);
+        // 入库
+        this.logAuditService.save(logAuditObj);
         return R.ok(resp);
     }
+    private LogAuditObj buildLogAuditObj(LoginUser userInfo, Date logDate) {
+        LogAuditObj logAuditObj = new LogAuditObj();
+        Long organizationId = userInfo.getSysUser().getOrganizationId();
+        if (null != organizationId) {
+            logAuditObj.setOrganizationId(organizationId);
+        }
 
+        Long userId = userInfo.getSysUser().getUserId();
+
+        logAuditObj.setIp(IpUtils.getIpAddr(ServletUtils.getRequest()));
+        logAuditObj.setTraceId(null);
+
+        logAuditObj.setCreateBy(userId);
+        logAuditObj.setCreateTime(logDate);
+        logAuditObj.setUpdateBy(userId);
+        logAuditObj.setUpdateTime(logDate);
+        logAuditObj.setDelFlag("0");
+
+        return logAuditObj;
+    }
     @DeleteMapping("logout")
     public R<?> logout(HttpServletRequest request) {
 
         String token = SecurityUtils.getToken(request);
+        LoginUser loginUser = SecurityUtils.getLoginUser();
         if (StringUtils.isNotEmpty(token)) {
             String username = JwtUtils.getUserName(token);
             // 删除用户缓存记录
             AuthUtil.logoutByToken(token);
             // 记录用户退出日志
             sysLoginService.logout(username);
+            // 记录日志
+            LogAuditObj logAuditObj = this.buildLogAuditObj(loginUser, new Date());
+            logAuditObj.setOperationTypeId(2);
+            logAuditObj.setLogType(1);
+            // 入库
+            this.logAuditService.save(logAuditObj);
         }
         return R.ok();
     }

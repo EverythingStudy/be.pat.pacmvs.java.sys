@@ -144,4 +144,5 @@ public class Constants
 
     public static final String USER_CODE = "userCode";
     public static final String ROLE_CODE = "roleCode";
+    public static final String ORGANIZATION_NUMBER = "organizationNumber";
 }

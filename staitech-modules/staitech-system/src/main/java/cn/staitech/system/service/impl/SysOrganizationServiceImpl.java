@@ -1,6 +1,7 @@
 package cn.staitech.system.service.impl;
 
 
+import cn.staitech.common.core.constant.Constants;
 import cn.staitech.common.core.exception.ServiceException;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.domain.SysOrganization;
@@ -10,6 +11,7 @@ import cn.staitech.system.enums.OrganizationStatusEnum;
 import cn.staitech.system.mapper.SysOrganizationAuthorizationMapper;
 import cn.staitech.system.mapper.SysOrganizationMapper;
 import cn.staitech.system.service.SysOrganizationService;
+import cn.staitech.system.utils.LanguageUtils;
 import cn.staitech.system.utils.MessageSource;
 import com.ibm.icu.text.SimpleDateFormat;
 import org.apache.commons.collections.CollectionUtils;
@@ -102,6 +104,12 @@ public class SysOrganizationServiceImpl implements SysOrganizationService {
             organizationAuthorizationMapper.insert(organizationAuthorization);
             // 机构添加成功后，创建机构下的初始化文件
             createInitFile(organization.getOrganizationId());
+        }
+
+        if(LanguageUtils.isEn()) {
+            req.setOperationObjectValueEn(Constants.ORGANIZATION_NUMBER, MessageSource.M("ORGANIZATION_NUMBER") + organizationList.getOrganizationNumber() + "（" + organization.getOrganizationName() + "）");
+        } else {
+            req.setOperationObjectValue(Constants.ORGANIZATION_NUMBER, MessageSource.M("ORGANIZATION_NUMBER") + organizationList.getOrganizationNumber() + "（" + organization.getOrganizationName() + "）");
         }
         return res;
     }
