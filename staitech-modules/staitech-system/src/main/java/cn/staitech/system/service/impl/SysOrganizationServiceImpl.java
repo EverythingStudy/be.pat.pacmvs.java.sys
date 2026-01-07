@@ -105,12 +105,7 @@ public class SysOrganizationServiceImpl implements SysOrganizationService {
             // 机构添加成功后，创建机构下的初始化文件
             createInitFile(organization.getOrganizationId());
         }
-
-        if(LanguageUtils.isEn()) {
-            req.setOperationObjectValueEn(Constants.ORGANIZATION_NUMBER, MessageSource.M("ORGANIZATION_NUMBER") + organizationList.getOrganizationNumber() + "（" + organization.getOrganizationName() + "）");
-        } else {
-            req.setOperationObjectValue(Constants.ORGANIZATION_NUMBER, MessageSource.M("ORGANIZATION_NUMBER") + organizationList.getOrganizationNumber() + "（" + organization.getOrganizationName() + "）");
-        }
+        req.setOperationObjectValue(Constants.ORGANIZATION_NUMBER, "机构编号：" + organizationList.getOrganizationNumber() + "，机构名称：" + organization.getOrganizationName());
         return res;
     }
 

@@ -8,7 +8,6 @@ import cn.staitech.common.core.web.controller.BaseController;
 import cn.staitech.common.log.annotation.Log;
 import cn.staitech.common.log.enums.BusinessType;
 import cn.staitech.common.security.annotation.InnerAuth;
-import cn.staitech.common.security.annotation.Logical;
 import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.sft.logaudit.annotation.EncryptResponse;
@@ -217,10 +216,12 @@ public class SysUserController extends BaseController {
         if (ArrayUtils.contains(req.getUserIds(), SecurityUtils.getUserId())) {
             return R.fail(MessageSource.M("USER_DELETE_ERROR"));
         }
+        StringBuffer str = new StringBuffer();
         for (Long userId : req.getUserIds()) {
             SysUser sysUser = userMapper.selectById(userId);
-            req.setOperationObjectValue(Constants.USER_CODE, MessageSource.M("USER_CODE") + sysUser.getUserCode() + "（" + sysUser.getUserName() + "）");
+            str.append("用户编号：" + sysUser.getUserCode() + "，用户名称：" + sysUser.getUserName());
         }
+        req.setOperationObjectValue(Constants.USER_CODE, str.toString());
         return R.ok(userService.deleteUserByIds(req.getUserIds()));
     }
 
@@ -257,7 +258,7 @@ public class SysUserController extends BaseController {
     /**
      * 修改密码
      */
-    @ApiOperation(value = "修改密码2.0", notes = "密码修改-wudi",tags = "I18n")
+    @ApiOperation(value = "修改密码2.0", notes = "密码修改-wudi")
     //@RequiresPermissions("system:user:resetpwd")
     @Log(title = "修改密码", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping("/updatePwd")

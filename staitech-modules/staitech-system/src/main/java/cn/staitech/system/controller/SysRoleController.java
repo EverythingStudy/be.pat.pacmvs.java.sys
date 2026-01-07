@@ -106,11 +106,7 @@ public class SysRoleController extends BaseController {
         }
         int i = roleService.insertRole(sysRole);
 
-        if(LanguageUtils.isEn()) {
-            role.setOperationObjectValueEn(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + sysRole.getRoleSort() + "（" + sysRole.getRoleNameEn() + "）");
-        } else {
-            role.setOperationObjectValue(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + sysRole.getRoleSort() + "（" + sysRole.getRoleName() + "）");
-        }
+        role.setOperationObjectValue(Constants.ROLE_CODE, "角色编号：" + sysRole.getRoleSort() + "，角色名称：" + sysRole.getRoleName());
         return R.ok(i,MessageSource.M("OPERATE_SUCCEED"));
     }
 
@@ -138,11 +134,7 @@ public class SysRoleController extends BaseController {
         if (!roleService.checkRoleKeyUnique(sysRole)) {
             throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_CODE_HAD")));
         }
-        if(LanguageUtils.isEn()) {
-            role.setOperationObjectValueEn(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + roleById.getRoleSort() + "（" + roleById.getRoleNameEn() + "）");
-        } else {
-            role.setOperationObjectValue(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + roleById.getRoleSort() + "（" + roleById.getRoleName() + "）");
-        }
+        role.setOperationObjectValue(Constants.ROLE_CODE, "角色编号：" + sysRole.getRoleSort() + "，角色名称：" + sysRole.getRoleName());
         return R.ok(roleService.updateRole(sysRole), MessageSource.M("OPERATE_SUCCEED"));
     }
 
@@ -157,12 +149,7 @@ public class SysRoleController extends BaseController {
     @LogAudit
     public R<Integer> changeStatus(@RequestBody RoleChangeStatusReq req) {
         SysRole role = roleService.selectRoleById(req.getRoleId());
-        if(LanguageUtils.isEn()) {
-            req.setOperationObjectValueEn(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + role.getRoleSort() + "（" + role.getRoleNameEn() + "）");
-        } else {
-            req.setOperationObjectValue(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + role.getRoleSort() + "（" + role.getRoleName() + "）");
-        }
-
+        req.setOperationObjectValue(Constants.ROLE_CODE, "角色编号：" + role.getRoleSort() + "，角色名称：" + role.getRoleName());
         return R.ok(roleService.updateRoleStatus(req.getRoleId()), MessageSource.M("OPERATE_SUCCEED"));
     }
 
@@ -177,11 +164,8 @@ public class SysRoleController extends BaseController {
     @PostMapping("/del")
     public R<Integer> remove(@RequestBody DelRoleReq req) {
         SysRole role = roleService.selectRoleById(req.getRoleId());
-        if(LanguageUtils.isEn()) {
-            req.setOperationObjectValueEn(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + role.getRoleSort() + "（" + role.getRoleNameEn() + "）");
-        } else {
-            req.setOperationObjectValue(Constants.ROLE_CODE, MessageSource.M("ROLE_CODE") + role.getRoleSort() + "（" + role.getRoleName() + "）");
-        }
+        req.setOperationObjectValue(Constants.ROLE_CODE, "角色编号：" + role.getRoleSort() + "，角色名称：" + role.getRoleName());
+
         return R.ok(roleService.deleteRoleById(req.getRoleId()), MessageSource.M("OPERATE_SUCCEED"));
     }
 
