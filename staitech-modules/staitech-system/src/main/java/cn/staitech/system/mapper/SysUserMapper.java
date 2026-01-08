@@ -3,6 +3,7 @@ package cn.staitech.system.mapper;
 import java.util.List;
 
 import cn.staitech.system.domain.user.in.UserSelectBy;
+import cn.staitech.system.domain.user.out.GetPermsOut;
 import cn.staitech.system.domain.user.out.UserQueryByOut;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Param;
@@ -145,4 +146,8 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
      int countUserRoleByRoleId(Long roleId);
 
     SysUser selectById (Long userId);
+
+    List<GetPermsOut> getNewPermsByUserId(Long userId);
+    List<GetPermsOut> getAdminPerms();
+
 }

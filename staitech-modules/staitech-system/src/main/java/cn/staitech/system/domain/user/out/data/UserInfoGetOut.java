@@ -1,9 +1,11 @@
 package cn.staitech.system.domain.user.out.data;
 
 import cn.staitech.system.api.domain.SysUser;
+import cn.staitech.system.domain.user.out.GetPermsOut;
 import io.swagger.annotations.ApiModelProperty;
 
 
+import java.util.List;
 import java.util.Set;
 
 public class UserInfoGetOut {
@@ -13,8 +15,8 @@ public class UserInfoGetOut {
     private boolean isOrgAdmin;
     @ApiModelProperty("角色数据")
     private Set<String> roles;
-    @ApiModelProperty("权限数据")
-    private Set<String> permissions;
+    @ApiModelProperty("权限数据（新）")
+    private List<GetPermsOut> permissions;
 
     public SysUser getUser() {
         return user;
@@ -34,11 +36,11 @@ public class UserInfoGetOut {
         this.roles = roles;
     }
 
-    public Set<String> getPermissions() {
+    public List<GetPermsOut> getPermissions() {
         return permissions;
     }
 
-    public void setPermissions(Set<String> permissions) {
+    public void setPermissions(List<GetPermsOut> permissions) {
         this.permissions = permissions;
     }
 

@@ -153,7 +153,7 @@ public class SysUserController extends BaseController {
      *
      * @return 用户信息
      */
-    @ApiOperation(value = "获取用户信息")
+    @ApiOperation(value = "获取用户信息",tags = "I18n")
 //    @RequiresPermissions("system:user:query")
     @GetMapping("/getInfo")
     public R<UserInfoGetOut> getInfo() {

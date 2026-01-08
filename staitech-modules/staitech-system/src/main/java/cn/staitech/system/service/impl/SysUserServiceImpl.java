@@ -24,6 +24,7 @@ import cn.staitech.system.domain.SysPost;
 import cn.staitech.system.domain.SysUserPost;
 import cn.staitech.system.domain.SysUserRole;
 import cn.staitech.system.domain.user.in.*;
+import cn.staitech.system.domain.user.out.GetPermsOut;
 import cn.staitech.system.domain.user.out.OrganizationListQueryOut;
 import cn.staitech.system.domain.user.out.UserQueryByOut;
 import cn.staitech.system.domain.user.out.data.UserInfoGetOut;
@@ -920,7 +921,8 @@ public class SysUserServiceImpl implements ISysUserService {
         // 角色集合
         Set<String> roles = permissionService.getRolePermission(userId);
         // 权限集合
-        Set<String> permissions = permissionService.getMenuPermission(userId);
+        //Set<String> permissions = permissionService.getMenuPermission(userId);
+        List<GetPermsOut> newPermissions = getNewPermissions(userId);
         UserInfoGetOut resp = new UserInfoGetOut();
         SysUser sysUser = selectUserById(userId);
         if(null != sysUser.getOrganizationNumber()) {
@@ -928,7 +930,7 @@ public class SysUserServiceImpl implements ISysUserService {
         }
         resp.setUser(sysUser);
         resp.setRoles(roles);
-        resp.setPermissions(permissions);
+        resp.setPermissions(newPermissions);
         boolean isOrgAdmin = false;
         List<SysRole> roleList = roleMapper.selectRolePermissionByUserId(userId);
         log.info("roleList:{}", roleList);
@@ -946,6 +948,15 @@ public class SysUserServiceImpl implements ISysUserService {
         return resp;
     }
 
+    private List<GetPermsOut> getNewPermissions(Long userId) {
+        // 管理员拥有所有权限
+        if (SecurityUtils.isAdmin(userId)) {
+            return userMapper.getAdminPerms();
+        } else {
+            return userMapper.getNewPermsByUserId(userId);
+        }
+
+    }
 
     /**
      * 查用户角色
