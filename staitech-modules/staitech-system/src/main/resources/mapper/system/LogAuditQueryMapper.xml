@@ -27,25 +27,25 @@
         <if test = "moduleIds != null and moduleIds.size() > 0">
             AND module_id IN
             <foreach collection="moduleIds" item="id" separator="," open="(" close=")">
-                id
+                #{id}
             </foreach>
         </if>
         <if test = "pageIds != null and pageIds.size() > 0">
             AND page_id IN
             <foreach collection="pageIds" item="id" separator="," open="(" close=")">
-                id
+                #{id}
             </foreach>
         </if>
         <if test = "operationTypeIds != null and operationTypeIds.size() > 0">
             AND operation_type_id IN
             <foreach collection="operationTypeIds" item="id" separator="," open="(" close=")">
-                id
+                #{id}
             </foreach>
         </if>
         <if test = "createBys != null and createBys.size() > 0">
             AND create_by IN
             <foreach collection="createBys" item="id" separator="," open="(" close=")">
-                id
+                #{id}
             </foreach>
         </if>
         <if test="ip != null and ip != ''">
