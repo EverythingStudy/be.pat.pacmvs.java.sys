@@ -6,6 +6,7 @@ import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.domain.LogAuditPageQueryReq;
 import cn.staitech.system.domain.vo.LogAuditPageQueryResp;
 import cn.staitech.system.service.LogAuditQueryService;
+import io.swagger.annotations.Api;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
@@ -28,7 +29,7 @@ import java.io.IOException;
 @Slf4j
 @RestController
 @RequestMapping("/logAudit")
-@Tag(name = "日志管理")
+@Api(value = "日志管理", tags = "I18n")
 public class LogAuditController {
     @Resource
     private LogAuditQueryService logAuditQueryService;
