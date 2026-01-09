@@ -7,6 +7,8 @@ import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.domain.LogAuditPageQueryReq;
 import cn.staitech.system.domain.SysMenu;
 import cn.staitech.system.domain.vo.LogAuditPageQueryResp;
+import cn.staitech.system.domain.vo.MenuResp;
+import cn.staitech.system.domain.vo.ProjectResp;
 import cn.staitech.system.enums.LogTypeEnum;
 import cn.staitech.system.enums.OperationTypeEnum;
 import cn.staitech.system.mapper.LogAuditQueryMapper;
@@ -14,12 +16,14 @@ import cn.staitech.system.mapper.ProjectQueryMapper;
 import cn.staitech.system.mapper.SysMenuMapper;
 import cn.staitech.system.mapper.SysUserMapper;
 import cn.staitech.system.service.LogAuditQueryService;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.PageHelper;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -36,6 +40,65 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
     private SysMenuMapper menuMapper;
     @Resource
     private SysUserMapper userMapper;
+
+    @Override
+    public List<ProjectResp> projectList(Long organizationId) {
+        List<ProjectResp> resps = new ArrayList<>();
+        LambdaQueryWrapper<Project> qw = new LambdaQueryWrapper<>();
+        qw.eq(Project::getOrganizationId, organizationId);
+        qw.eq(Project::getDelFlag, "0");
+        List<Project> list = this.projectQueryMapper.selectList(qw);
+        if (!CollectionUtils.isEmpty(list)) {
+            for (Project project : list) {
+                ProjectResp projectResp = new ProjectResp();
+                projectResp.setProjectId(project.getProjectId());
+                projectResp.setProjectName(project.getTopicName());
+                resps.add(projectResp);
+            }
+        }
+        return resps;
+    }
+
+    @Override
+    public List<MenuResp> moduleList(Long organizationId) {
+        List<MenuResp> resps = new ArrayList<>();
+        LambdaQueryWrapper<SysMenu> qw = new LambdaQueryWrapper<>();
+        qw.in(SysMenu::getMenuName, "系统管理", "切片管理", "数字阅片");
+        List<SysMenu> list = this.menuMapper.selectList(qw);
+        if (!CollectionUtils.isEmpty(list)) {
+            for (SysMenu menu : list) {
+                MenuResp resp = new MenuResp();
+                resp.setMenuId(menu.getMenuId());
+                resp.setMenuName(menu.getMenuName());
+                resp.setMenuNameEn(menu.getMenuNameEn());
+                resps.add(resp);
+            }
+        }
+        return resps;
+    }
+
+    @Override
+    public List<MenuResp> pageList(Long organizationId) {
+        List<MenuResp> resps = new ArrayList<>();
+        LambdaQueryWrapper<SysMenu> qw = new LambdaQueryWrapper<>();
+        qw.in(SysMenu::getMenuName, "用户管理", "角色管理", "机构管理", "原始切片", "项目阅片", "基础信息", "配置切片", "用户配置");
+        List<SysMenu> list = this.menuMapper.selectList(qw);
+        if (!CollectionUtils.isEmpty(list)) {
+            for (SysMenu menu : list) {
+                MenuResp resp = new MenuResp();
+                resp.setMenuId(menu.getMenuId());
+                resp.setMenuName(menu.getMenuName());
+                resp.setMenuNameEn(menu.getMenuNameEn());
+                resps.add(resp);
+            }
+        }
+        MenuResp resp = new MenuResp();
+        resp.setMenuId(0L);
+        resp.setMenuName("Viewer");
+        resp.setMenuNameEn("Viewer");
+        resps.add(resp);
+        return resps;
+    }
 
     @Override
     public PageResponse<LogAuditPageQueryResp> selectAll(LogAuditPageQueryReq req) {

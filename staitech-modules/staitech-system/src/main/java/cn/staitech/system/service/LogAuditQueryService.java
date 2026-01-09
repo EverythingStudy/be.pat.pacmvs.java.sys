@@ -4,7 +4,11 @@ import cn.staitech.common.core.domain.PageResponse;
 import cn.staitech.sft.logaudit.pojo.LogAuditObj;
 import cn.staitech.system.domain.LogAuditPageQueryReq;
 import cn.staitech.system.domain.vo.LogAuditPageQueryResp;
+import cn.staitech.system.domain.vo.MenuResp;
+import cn.staitech.system.domain.vo.ProjectResp;
 import com.baomidou.mybatisplus.extension.service.IService;
+
+import java.util.List;
 
 /**
  * 日志管理Service
@@ -13,6 +17,21 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * @since 2026-01-07
  */
 public interface LogAuditQueryService extends IService<LogAuditObj> {
+    /**
+     * 所属项目列表
+     */
+    List<ProjectResp> projectList(Long organizationId);
+
+    /**
+     * 模块列表
+     */
+    List<MenuResp> moduleList(Long organizationId);
+
+    /**
+     * 页面列表
+     */
+    List<MenuResp> pageList(Long organizationId);
+
     /**
      * 分页查询列表
      *
