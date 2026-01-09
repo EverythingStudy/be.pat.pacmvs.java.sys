@@ -60,7 +60,7 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
     }
 
     @Override
-    public List<MenuResp> moduleList(Long organizationId) {
+    public List<MenuResp> moduleList() {
         List<MenuResp> resps = new ArrayList<>();
         LambdaQueryWrapper<SysMenu> qw = new LambdaQueryWrapper<>();
         qw.in(SysMenu::getMenuName, "系统管理", "切片管理", "数字阅片");
@@ -78,7 +78,7 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
     }
 
     @Override
-    public List<MenuResp> pageList(Long organizationId) {
+    public List<MenuResp> pageList() {
         List<MenuResp> resps = new ArrayList<>();
         LambdaQueryWrapper<SysMenu> qw = new LambdaQueryWrapper<>();
         qw.in(SysMenu::getMenuName, "用户管理", "角色管理", "机构管理", "原始切片", "项目阅片", "基础信息", "配置切片", "用户配置");

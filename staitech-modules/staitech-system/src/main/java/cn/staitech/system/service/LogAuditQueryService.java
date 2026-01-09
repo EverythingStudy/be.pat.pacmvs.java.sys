@@ -25,12 +25,12 @@ public interface LogAuditQueryService extends IService<LogAuditObj> {
     /**
      * 模块列表
      */
-    List<MenuResp> moduleList(Long organizationId);
+    List<MenuResp> moduleList();
 
     /**
      * 页面列表
      */
-    List<MenuResp> pageList(Long organizationId);
+    List<MenuResp> pageList();
 
     /**
      * 分页查询列表

@@ -46,14 +46,14 @@ public class LogAuditController {
     @ApiOperation(value = "模块列表")
     @PostMapping("/moduleList")
     public R<List<MenuResp>> moduleList() {
-        List<MenuResp> resp = this.logAuditQueryService.moduleList(SecurityUtils.getOrganizationId());
+        List<MenuResp> resp = this.logAuditQueryService.moduleList();
         return R.ok(resp);
     }
 
     @ApiOperation(value = "页面列表")
     @PostMapping("/pageList")
     public R<List<MenuResp>> pageList() {
-        List<MenuResp> resp = this.logAuditQueryService.pageList(SecurityUtils.getOrganizationId());
+        List<MenuResp> resp = this.logAuditQueryService.pageList();
         return R.ok(resp);
     }
 
