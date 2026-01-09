@@ -7,8 +7,7 @@ import cn.staitech.system.domain.LogAuditPageQueryReq;
 import cn.staitech.system.domain.vo.LogAuditPageQueryResp;
 import cn.staitech.system.service.LogAuditQueryService;
 import io.swagger.annotations.Api;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,12 +28,12 @@ import java.io.IOException;
 @Slf4j
 @RestController
 @RequestMapping("/logAudit")
-@Api(value = "日志管理", tags = "I18n")
+@Api(value = "日志管理", tags = "日志管理")
 public class LogAuditController {
     @Resource
     private LogAuditQueryService logAuditQueryService;
 
-    @Operation(summary = "分页查询列表")
+    @ApiOperation(value = "分页查询列表")
     @PostMapping("/list")
     public R<PageResponse<LogAuditPageQueryResp>> list(@RequestBody @Validated LogAuditPageQueryReq req) {
         // 机构ID赋值
@@ -43,7 +42,7 @@ public class LogAuditController {
         return R.ok(resp);
     }
 
-    @Operation(summary = "导出")
+    @ApiOperation(value = "导出")
     @PostMapping("/export")
     public void export(@RequestBody @Validated LogAuditPageQueryReq req, HttpServletResponse response) throws IOException {
 
