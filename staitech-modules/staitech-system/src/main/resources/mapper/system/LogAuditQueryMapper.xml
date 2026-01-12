@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.staitech.system.mapper.LogAuditQueryMapper">
+   <resultMap id="SelectAllMap" type="cn.staitech.system.domain.vo.LogAuditPageQueryResp">
+       <result column="logAuditId" property="logAuditId" />
+       <result column="logType" property="logType" />
+       <result column="projectId" property="projectId" />
+       <result column="moduleId" property="moduleId" />
+       <result column="pageId" property="pageId" />
+       <result column="operationTypeId" property="operationTypeId" />
+       <result column="operationObjects" property="operationObjects" typeHandler="cn.staitech.sft.logaudit.handler.JsonbTypeHandler"/>
+       <result column="changeData" property="changeData" typeHandler="cn.staitech.sft.logaudit.handler.JsonbTypeHandler"/>
+       <result column="reason" property="reason" />
+       <result column="createBy" property="createBy" />
+       <result column="ip" property="ip" />
+       <result column="createTime" property="createTime" />
+   </resultMap>
+    <sql id="whereConditions">
+        WHERE
+        del_flag = '0'
+        <if test="logType != null">
+            AND log_type = #{logType}
+        </if>
+        <if test="projectId != null">
+            AND project_id = #{projectId}
+        </if>
+        <if test = "moduleIds != null and moduleIds.size() > 0">
+            AND module_id IN
+            <foreach collection="moduleIds" item="id" separator="," open="(" close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test = "pageIds != null and pageIds.size() > 0">
+            AND page_id IN
+            <foreach collection="pageIds" item="id" separator="," open="(" close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test = "operationTypeIds != null and operationTypeIds.size() > 0">
+            AND operation_type_id IN
+            <foreach collection="operationTypeIds" item="id" separator="," open="(" close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test = "createBys != null and createBys.size() > 0">
+            AND create_by IN
+            <foreach collection="createBys" item="id" separator="," open="(" close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="ip != null and ip != ''">
+            AND ip like concat('%', #{ip}, '%')
+        </if>
+        <if test="createTimeParams != null">
+            <if test="createTimeParams.beginTime !=null and createTimeParams.beginTime != ''">
+                AND create_time &gt;= to_timestamp(concat(#{createTimeParams.beginTime},' 00:00:00'), 'YYYY-MM-DD HH24:MI:SS')
+            </if>
+            <if test="createTimeParams.endTime !=null and createTimeParams.endTime != ''">
+                AND create_time &lt;= to_timestamp(concat(#{createTimeParams.endTime},' 23:59:59'), 'YYYY-MM-DD HH24:MI:SS')
+            </if>
+        </if>
+        <if test="organizationId != null">
+            AND organization_id = #{organizationId}
+        </if>
+    </sql>
+    <select id="selectAll" resultMap="SelectAllMap" parameterType="cn.staitech.system.domain.LogAuditPageQueryReq">
+        <if test="operationObject != null and operationObject != ''">
+            WITH candidate_ids AS (
+            SELECT
+            log_audit_id
+            FROM
+            sys_log_audit
+            <include refid="whereConditions"/>
+            AND ( operation_objects :: TEXT LIKE concat('%', #{operationObject}, '%') OR change_data :: TEXT LIKE concat('%', #{operationObject}, '%') )
+            )
+        </if>
+
+        SELECT
+        a.log_audit_id AS logAuditId,
+        a.log_type AS logType,
+        a.project_id AS projectId,
+        a.module_id AS moduleId,
+        a.page_id AS pageId,
+        a.operation_type_id AS operationTypeId,
+        a.operation_objects AS operationObjects,
+        a.change_data AS changeData,
+        a.reason AS reason,
+        a.create_by AS createBy,
+        a.ip AS ip,
+        a.create_time AS createTime
+        FROM
+        sys_log_audit a
+
+        <if test="operationObject != null and operationObject != ''">
+            JOIN
+            (
+            WITH RECURSIVE change_data_cte AS (
+            SELECT
+            a.log_audit_id,
+            change_field,
+            operation_objects
+            FROM
+            sys_log_audit a JOIN candidate_ids b ON a.log_audit_id = b.log_audit_id,
+            jsonb_array_elements ( change_data -> 'changeFields' ) AS change_field
+            WHERE
+            change_data ->> 'changeFields' IS NOT NULL
+            AND jsonb_array_length ( change_data -> 'changeFields' ) > 0
+            UNION ALL
+            SELECT
+            log_audit_id,
+            child_change_field AS change_field,
+            child -> 'operationObjects' AS operation_objects
+            FROM
+            change_data_cte,
+            jsonb_array_elements ( change_field -> 'children' ) AS child,
+            jsonb_array_elements ( child -> 'changeFields' ) AS child_change_field
+            WHERE
+            change_field ->> 'children' IS NOT NULL
+            ) SELECT DISTINCT
+            log_audit_id
+            FROM
+            change_data_cte,
+            jsonb_array_elements ( operation_objects ) AS operation_object
+            WHERE
+            operation_object ->> 'name' LIKE concat('%', #{operationObject}, '%')
+            OR operation_object ->> 'nameEn' LIKE concat('%', #{operationObject}, '%')
+            OR operation_object ->> 'value' LIKE concat('%', #{operationObject}, '%')
+            OR operation_object ->> 'valueEn' LIKE concat('%', #{operationObject}, '%')
+            UNION ALL
+            SELECT DISTINCT
+            a.log_audit_id
+            FROM
+            sys_log_audit a JOIN candidate_ids b ON a.log_audit_id = b.log_audit_id,
+            jsonb_array_elements ( operation_objects ) AS operation_object
+            WHERE
+            ( change_data ->> 'changeFields' IS NULL OR jsonb_array_length ( change_data -> 'changeFields' ) = 0 )
+            AND ( operation_object ->> 'name' LIKE concat('%', #{operationObject}, '%')
+                OR operation_object ->> 'nameEn' LIKE concat('%', #{operationObject}, '%')
+                OR operation_object ->> 'value' LIKE concat('%', #{operationObject}, '%')
+                OR operation_object ->> 'valueEn' LIKE concat('%', #{operationObject}, '%') )
+            ) cte
+            ON a.log_audit_id = cte.log_audit_id
+        </if>
+
+        <if test="operationObject == null or operationObject == ''">
+            <include refid="whereConditions"/>
+        </if>
+        ORDER BY a.log_audit_id DESC
+    </select>
+</mapper>

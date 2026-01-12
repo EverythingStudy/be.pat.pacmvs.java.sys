@@ -203,7 +203,7 @@ public class SysRoleController extends BaseController {
      * @param roleId
      * @return
      */
-    @ApiOperation(value = "根据角色ID获取详细信息",tags = {"i18n"})
+    @ApiOperation(value = "根据角色ID获取详细信息",tags = {"I18n"})
     @RequiresPermissions("system:role:query")
     @GetMapping(value = "/{roleId}")
     @EncryptResponse
