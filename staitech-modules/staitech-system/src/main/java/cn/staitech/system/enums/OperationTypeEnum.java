@@ -67,7 +67,7 @@ public enum OperationTypeEnum {
     /**
      * 修改图像信息
      */
-    MODIFY_IMAGE_INFO_16(16, "修改图像信息", "Modify Image Info"),
+    MODIFY_IMAGE_INFO_16(16, "修改图像信息", "Modify Image Info."),
     /**
      * 删除图像
      */
@@ -87,7 +87,7 @@ public enum OperationTypeEnum {
     /**
      * 修改项目信息
      */
-    MODIFY_PROJECT_INFO_21(21, "修改项目信息", "Modify Project Info"),
+    MODIFY_PROJECT_INFO_21(21, "修改项目信息", "Modify Project Info."),
     /**
      * 访问
      */
@@ -119,7 +119,7 @@ public enum OperationTypeEnum {
     /**
      * 下载
      */
-    DELETE_MEASUREMENT_29(29, "下载", "Download"),
+    DELETE_MEASUREMENT_29(29, "下载", "Download Measurement"),
     /**
      * 截图
      */
