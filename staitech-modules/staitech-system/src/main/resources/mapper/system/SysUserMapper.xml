@@ -320,8 +320,8 @@
             resultType="cn.staitech.system.domain.user.out.GetPermsOut">
         select distinct m.menu_id, m.perms,m.menu_name menuName,m.menu_name_en menuNameEn
         from sys_menu m
-        left join sys_role_menu_rel rm on m.menu_id = rm.menu_id
-        left join sys_user_role_rel sur on sur.role_id=rm.role_id
+        left join sys_role_menu rm on m.menu_id = rm.menu_id
+        left join sys_user_role sur on sur.role_id=rm.role_id
         left join sys_user ur on sur.user_id = ur.user_id
         left join sys_role r on r.role_id = sur.role_id
         where m.status = '0'
