@@ -119,7 +119,7 @@ public enum OperationTypeEnum {
     /**
      * 下载
      */
-    DELETE_MEASUREMENT_29(29, "下载", "Download Measurement"),
+    DOWNLOAD_MEASUREMENT_29(29, "下载", "Download Measurement"),
     /**
      * 截图
      */
