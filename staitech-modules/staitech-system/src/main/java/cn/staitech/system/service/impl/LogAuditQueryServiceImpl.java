@@ -24,6 +24,8 @@ import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -47,6 +49,7 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
         LambdaQueryWrapper<Project> qw = new LambdaQueryWrapper<>();
         qw.eq(Project::getOrganizationId, organizationId);
         qw.eq(Project::getDelFlag, "0");
+        qw.orderByDesc(Project::getProjectId);
         List<Project> list = this.projectQueryMapper.selectList(qw);
         if (!CollectionUtils.isEmpty(list)) {
             for (Project project : list) {
@@ -62,10 +65,13 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
     @Override
     public List<MenuResp> moduleList() {
         List<MenuResp> resps = new ArrayList<>();
+        List<String> order = Arrays.asList("系统管理", "切片管理", "数字阅片");
         LambdaQueryWrapper<SysMenu> qw = new LambdaQueryWrapper<>();
-        qw.in(SysMenu::getMenuName, "系统管理", "切片管理", "数字阅片");
+        qw.in(SysMenu::getMenuName, order);
+        qw.select(SysMenu::getMenuId, SysMenu::getMenuName, SysMenu::getMenuNameEn);
         List<SysMenu> list = this.menuMapper.selectList(qw);
         if (!CollectionUtils.isEmpty(list)) {
+            list.sort(Comparator.comparingInt(item -> order.indexOf(item.getMenuName())));
             for (SysMenu menu : list) {
                 MenuResp resp = new MenuResp();
                 resp.setMenuId(menu.getMenuId());
@@ -80,10 +86,13 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
     @Override
     public List<MenuResp> pageList() {
         List<MenuResp> resps = new ArrayList<>();
+        List<String> order = Arrays.asList("用户管理", "角色管理", "机构管理", "原始切片", "项目阅片", "基础信息", "配置切片", "用户配置");
         LambdaQueryWrapper<SysMenu> qw = new LambdaQueryWrapper<>();
-        qw.in(SysMenu::getMenuName, "用户管理", "角色管理", "机构管理", "原始切片", "项目阅片", "基础信息", "配置切片", "用户配置");
+        qw.in(SysMenu::getMenuName, order);
+        qw.select(SysMenu::getMenuId, SysMenu::getMenuName, SysMenu::getMenuNameEn);
         List<SysMenu> list = this.menuMapper.selectList(qw);
         if (!CollectionUtils.isEmpty(list)) {
+            list.sort(Comparator.comparingInt(item -> order.indexOf(item.getMenuName())));
             for (SysMenu menu : list) {
                 MenuResp resp = new MenuResp();
                 resp.setMenuId(menu.getMenuId());
