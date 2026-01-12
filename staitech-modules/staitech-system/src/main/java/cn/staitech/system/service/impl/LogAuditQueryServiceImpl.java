@@ -150,9 +150,14 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
                     }
                 }
                 if (resp.getCreateBy() != null) {
-                    SysUser user = this.userMapper.selectById(resp.getCreateBy());
-                    if (user != null) {
-                        resp.setCreateByName(user.getUserName());
+                    if (resp.getCreateBy() == 0) {
+                        resp.setCreateByName("系统自动");
+                        resp.setCreateByNameEn("System Auto");
+                    } else {
+                        SysUser user = this.userMapper.selectById(resp.getCreateBy());
+                        if (user != null) {
+                            resp.setCreateByName(user.getUserName());
+                        }
                     }
                 }
             }
