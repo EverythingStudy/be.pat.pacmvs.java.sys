@@ -120,6 +120,11 @@ public class LogAuditPageQueryResp implements Serializable {
     @Schema(description = "创建者名称")
     private String createByName;
     /**
+     * 创建者名称-英文
+     */
+    @Schema(description = "创建者名称-英文")
+    private String createByNameEn;
+    /**
      * IP
      */
     @Schema(description = "IP")
