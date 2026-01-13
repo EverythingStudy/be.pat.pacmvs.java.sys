@@ -1,7 +1,10 @@
 package cn.staitech.system.domain;
 
+import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
@@ -10,6 +13,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -23,7 +27,7 @@ import cn.staitech.common.core.web.domain.BaseEntity;
  */
 @Api(value="菜单权限表",tags="菜单权限表")
 @TableName("sys_menu")
-public class SysMenu extends BaseEntity
+public class SysMenu implements Serializable
 {
     private static final long serialVersionUID = 1L;
 
@@ -104,6 +108,44 @@ public class SysMenu extends BaseEntity
     /** 子菜单 */
     @TableField(exist = false)
     private List<SysMenu> children = new ArrayList<SysMenu>();
+
+
+    /** 搜索值 */
+    @TableField(exist = false)
+    @ApiModelProperty(value = "搜索值")
+    private String searchValue;
+
+    /** 创建者 */
+    @ApiModelProperty(value = "创建者")
+    private Long createBy;
+
+    /** 创建时间 */
+    @ApiModelProperty(value = "创建时间")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date createTime;
+
+    /** 更新者 */
+    @ApiModelProperty(value = "更新者")
+    private Long updateBy;
+
+    /** 更新时间 */
+    @ApiModelProperty(value = "更新时间")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date updateTime;
+
+    /** 备注 */
+    @Size(min = 0, max = 500, message = "备注长度不能超过500个字符")
+    @ApiModelProperty(value = "备注")
+    @TableField(exist = false)
+    private String remark;
+
+    /** 请求参数 */
+    // 用法 params.beginTime | params.endTime
+    @ApiModelProperty(value = "请求参数")
+    @TableField(exist = false)
+    private Map<String, Object> params;
+
+
 
     public String getFullWidth() {
         return fullWidth;
@@ -312,6 +354,62 @@ public class SysMenu extends BaseEntity
 
     public void setIsFunctionalModules(String isFunctionalModules) {
         this.isFunctionalModules = isFunctionalModules;
+    }
+
+    public String getSearchValue() {
+        return searchValue;
+    }
+
+    public void setSearchValue(String searchValue) {
+        this.searchValue = searchValue;
+    }
+
+    public Long getCreateBy() {
+        return createBy;
+    }
+
+    public void setCreateBy(Long createBy) {
+        this.createBy = createBy;
+    }
+
+    public Date getCreateTime() {
+        return createTime;
+    }
+
+    public void setCreateTime(Date createTime) {
+        this.createTime = createTime;
+    }
+
+    public Long getUpdateBy() {
+        return updateBy;
+    }
+
+    public void setUpdateBy(Long updateBy) {
+        this.updateBy = updateBy;
+    }
+
+    public Date getUpdateTime() {
+        return updateTime;
+    }
+
+    public void setUpdateTime(Date updateTime) {
+        this.updateTime = updateTime;
+    }
+
+    public String getRemark() {
+        return remark;
+    }
+
+    public void setRemark(String remark) {
+        this.remark = remark;
+    }
+
+    public Map<String, Object> getParams() {
+        return params;
+    }
+
+    public void setParams(Map<String, Object> params) {
+        this.params = params;
     }
 
     @Override
