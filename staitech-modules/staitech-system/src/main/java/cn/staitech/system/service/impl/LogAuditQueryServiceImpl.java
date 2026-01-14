@@ -259,7 +259,7 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
                         child.setOperationObject(this.buildOperationObject(changeData.getOperationObjects(), false));
                         vos.add(child);
                         // 子字段行
-                        for (int k = 0; i < changeData.getChangeFields().size(); k++) {
+                        for (int k = 0; k < changeData.getChangeFields().size(); k++) {
                             ChangeField childchangeField = changeData.getChangeFields().get(k);
                             LogAuditExcelVO childField = new LogAuditExcelVO();
                             BeanUtils.copyProperties(child, childField);
@@ -373,7 +373,7 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
                         child.setOperationObject(this.buildOperationObject(changeData.getOperationObjects(), true));
                         vos.add(child);
                         // 子字段行
-                        for (int k = 0; i < changeData.getChangeFields().size(); k++) {
+                        for (int k = 0; k < changeData.getChangeFields().size(); k++) {
                             ChangeField childchangeField = changeData.getChangeFields().get(k);
                             LogAuditExcelEnVO childField = new LogAuditExcelEnVO();
                             BeanUtils.copyProperties(child, childField);
