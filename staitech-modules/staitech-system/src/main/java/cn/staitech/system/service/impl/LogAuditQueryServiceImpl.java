@@ -177,6 +177,11 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
     public String export(String language, PageResponse<LogAuditPageQueryResp> list, HttpServletResponse response) {
         String fileName = "Log_" + System.currentTimeMillis() + ".xlsx";
         try {
+            response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            // 设置文件名（防止中文乱码）
+            String encodeFileName = URLEncoder.encode(fileName, StandardCharsets.UTF_8.toString());
+            // 兼容不同浏览器
+            response.setHeader("Content-disposition", "attachment;filename*=utf-8''" + encodeFileName);
             List<Object> data = new ArrayList<>();
             if (!CollectionUtils.isEmpty(list.getList())) {
                 for (LogAuditPageQueryResp resp : list.getList()) {
@@ -194,11 +199,6 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
                     EasyExcel.write(response.getOutputStream(), LogAuditExcelVO.class).sheet().doWrite(data);
                 }
             }
-            response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-            // 设置文件名（防止中文乱码）
-            String encodeFileName = URLEncoder.encode(fileName, StandardCharsets.UTF_8.toString());
-            // 兼容不同浏览器
-            response.setHeader("Content-disposition", "attachment;filename*=utf-8''" + encodeFileName);
         } catch (Exception e) {
             log.error("日志导出异常:", e);
         }
