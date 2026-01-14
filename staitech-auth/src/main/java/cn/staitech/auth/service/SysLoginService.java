@@ -179,7 +179,6 @@ public class SysLoginService {
 		 //登陆人数据
 		 LoginUser userInfo = userResult.getData();
 		 SysUser user = userResult.getData().getSysUser();
-		 
 		
 		 if(!user.getUserName().equalsIgnoreCase("admin")) {
 			 //机构id

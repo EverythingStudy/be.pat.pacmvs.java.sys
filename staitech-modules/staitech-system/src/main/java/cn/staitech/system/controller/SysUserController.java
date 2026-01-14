@@ -230,7 +230,7 @@ public class SysUserController extends BaseController {
      * 重置密码
      */
     @ApiOperationSupport(author = "wudi")
-    @ApiOperation(value = "重置密码(修改账号密码状态)")
+    @ApiOperation(value = "重置密码(修改账号密码状态)", tags = "I18n")
     @RequiresPermissions("system:user:resetpwd")
     @Log(title = "重置密码", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping("/resetPwd")
