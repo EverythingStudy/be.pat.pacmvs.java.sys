@@ -229,20 +229,23 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
                 BeanUtils.copyProperties(parent, field);
                 field.setIndex(parent.getIndex() + "-" + (i + 1));
                 field.setFieldName(changeField.getFieldName());
-                if (changeField.getBefore() != null) {
-                    if (changeField.getBefore() instanceof BigDecimal) {
-                        String before = ((BigDecimal) changeField.getBefore()).stripTrailingZeros().toPlainString();
-                        field.setBefore(before);
-                    } else {
-                        field.setBefore(changeField.getBefore().toString());
+                // 字段类型：1-基础类型才能比较
+                if (changeField.getFieldType() == 1) {
+                    if (changeField.getBefore() != null) {
+                        if (changeField.getBefore() instanceof BigDecimal) {
+                            String before = ((BigDecimal) changeField.getBefore()).stripTrailingZeros().toPlainString();
+                            field.setBefore(before);
+                        } else {
+                            field.setBefore(changeField.getBefore().toString());
+                        }
                     }
-                }
-                if (changeField.getAfter() != null) {
-                    if (changeField.getAfter() instanceof BigDecimal) {
-                        String after = ((BigDecimal) changeField.getAfter()).stripTrailingZeros().toPlainString();
-                        field.setAfter(after);
-                    } else {
-                        field.setAfter(changeField.getAfter().toString());
+                    if (changeField.getAfter() != null) {
+                        if (changeField.getAfter() instanceof BigDecimal) {
+                            String after = ((BigDecimal) changeField.getAfter()).stripTrailingZeros().toPlainString();
+                            field.setAfter(after);
+                        } else {
+                            field.setAfter(changeField.getAfter().toString());
+                        }
                     }
                 }
                 vos.add(field);
@@ -326,34 +329,37 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
                 BeanUtils.copyProperties(parent, field);
                 field.setIndex(parent.getIndex() + "-" + (i + 1));
                 field.setFieldName(changeField.getFieldNameEn());
-                if (changeField.getBeforeEn() != null) {
-                    if (changeField.getBeforeEn() instanceof BigDecimal) {
-                        String before = ((BigDecimal) changeField.getBeforeEn()).stripTrailingZeros().toPlainString();
-                        field.setBefore(before);
-                    } else {
-                        field.setBefore(changeField.getBeforeEn().toString());
+                // 字段类型：1-基础类型才能比较
+                if (changeField.getFieldType() == 1) {
+                    if (changeField.getBeforeEn() != null) {
+                        if (changeField.getBeforeEn() instanceof BigDecimal) {
+                            String before = ((BigDecimal) changeField.getBeforeEn()).stripTrailingZeros().toPlainString();
+                            field.setBefore(before);
+                        } else {
+                            field.setBefore(changeField.getBeforeEn().toString());
+                        }
+                    } else if (changeField.getBefore() != null) {
+                        if (changeField.getBefore() instanceof BigDecimal) {
+                            String before = ((BigDecimal) changeField.getBefore()).stripTrailingZeros().toPlainString();
+                            field.setBefore(before);
+                        } else {
+                            field.setBefore(changeField.getBefore().toString());
+                        }
                     }
-                } else if (changeField.getBefore() != null) {
-                    if (changeField.getBefore() instanceof BigDecimal) {
-                        String before = ((BigDecimal) changeField.getBefore()).stripTrailingZeros().toPlainString();
-                        field.setBefore(before);
-                    } else {
-                        field.setBefore(changeField.getBefore().toString());
-                    }
-                }
-                if (changeField.getAfterEn() != null) {
-                    if (changeField.getAfterEn() instanceof BigDecimal) {
-                        String after = ((BigDecimal) changeField.getAfterEn()).stripTrailingZeros().toPlainString();
-                        field.setAfter(after);
-                    } else {
-                        field.setAfter(changeField.getAfterEn().toString());
-                    }
-                } else if (changeField.getAfter() != null) {
-                    if (changeField.getAfter() instanceof BigDecimal) {
-                        String after = ((BigDecimal) changeField.getAfter()).stripTrailingZeros().toPlainString();
-                        field.setAfter(after);
-                    } else {
-                        field.setAfter(changeField.getAfter().toString());
+                    if (changeField.getAfterEn() != null) {
+                        if (changeField.getAfterEn() instanceof BigDecimal) {
+                            String after = ((BigDecimal) changeField.getAfterEn()).stripTrailingZeros().toPlainString();
+                            field.setAfter(after);
+                        } else {
+                            field.setAfter(changeField.getAfterEn().toString());
+                        }
+                    } else if (changeField.getAfter() != null) {
+                        if (changeField.getAfter() instanceof BigDecimal) {
+                            String after = ((BigDecimal) changeField.getAfter()).stripTrailingZeros().toPlainString();
+                            field.setAfter(after);
+                        } else {
+                            field.setAfter(changeField.getAfter().toString());
+                        }
                     }
                 }
                 vos.add(field);
