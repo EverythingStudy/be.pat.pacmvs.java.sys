@@ -94,7 +94,7 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
     @Override
     public List<MenuResp> pageList() {
         List<MenuResp> resps = new ArrayList<>();
-        List<String> order = Arrays.asList("用户管理", "角色管理", "机构管理", "原始切片", "项目阅片", "基础信息", "配置切片", "用户配置");
+        List<String> order = Arrays.asList("用户管理", "角色管理", "机构管理", "原始切片", "项目阅片", "基础信息", "配置切片", "用户配置", "日志管理");
         LambdaQueryWrapper<SysMenu> qw = new LambdaQueryWrapper<>();
         qw.in(SysMenu::getMenuName, order);
         qw.select(SysMenu::getMenuId, SysMenu::getMenuName, SysMenu::getMenuNameEn);
