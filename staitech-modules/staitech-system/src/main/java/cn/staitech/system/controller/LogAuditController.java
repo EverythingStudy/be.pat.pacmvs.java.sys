@@ -71,7 +71,7 @@ public class LogAuditController {
 
     @ApiOperation(value = "导出")
     @PostMapping("/export")
-    @LogAudit
+    @LogAudit(compareField = false)
     public void export(@RequestBody @Validated LogAuditPageDownloadReq req, HttpServletResponse response) throws IOException {
         String language = SecurityUtils.getLoginUser().getLanguage();
         // 机构ID赋值
