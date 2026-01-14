@@ -43,5 +43,5 @@ public interface LogAuditQueryService extends IService<LogAuditObj> {
      */
     PageResponse<LogAuditPageQueryResp> selectAll(LogAuditPageQueryReq req);
 
-    void export(String language, PageResponse<LogAuditPageQueryResp> list, HttpServletResponse response);
+    String export(String language, PageResponse<LogAuditPageQueryResp> list, HttpServletResponse response);
 }

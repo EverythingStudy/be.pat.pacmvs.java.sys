@@ -174,9 +174,9 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
     }
 
     @Override
-    public void export(String language, PageResponse<LogAuditPageQueryResp> list, HttpServletResponse response) {
+    public String export(String language, PageResponse<LogAuditPageQueryResp> list, HttpServletResponse response) {
+        String fileName = "Log_" + System.currentTimeMillis() + ".xlsx";
         try {
-            String fileName = "Log_" + System.currentTimeMillis() + ".xlsx";
             List<Object> data = new ArrayList<>();
             if (!CollectionUtils.isEmpty(list.getList())) {
                 for (LogAuditPageQueryResp resp : list.getList()) {
@@ -202,6 +202,7 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
         } catch (Exception e) {
             log.error("日志导出异常:", e);
         }
+        return fileName;
     }
 
     private List<LogAuditExcelVO> buildExcel(LogAuditPageQueryResp resp) {
