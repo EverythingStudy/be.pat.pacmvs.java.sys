@@ -69,11 +69,12 @@ public class LogAuditController {
     @ApiOperation(value = "导出")
     @PostMapping("/export")
     public void export(@RequestBody @Validated LogAuditPageQueryReq req, HttpServletResponse response) throws IOException {
+        String language = SecurityUtils.getLoginUser().getLanguage();
         // 机构ID赋值
         req.setOrganizationId(SecurityUtils.getOrganizationId());
         req.setPageNum(1);
         req.setPageSize(10000);
-        PageResponse<LogAuditPageQueryResp> resp = this.logAuditQueryService.selectAll(req);
-
+        PageResponse<LogAuditPageQueryResp> list = this.logAuditQueryService.selectAll(req);
+        this.logAuditQueryService.export(language, list, response);
     }
 }

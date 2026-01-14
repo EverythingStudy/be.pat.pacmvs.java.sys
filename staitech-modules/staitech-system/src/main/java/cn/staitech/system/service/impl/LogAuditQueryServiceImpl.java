@@ -1,14 +1,15 @@
 package cn.staitech.system.service.impl;
 
 import cn.staitech.common.core.domain.PageResponse;
+import cn.staitech.sft.logaudit.pojo.ChangeData;
+import cn.staitech.sft.logaudit.pojo.ChangeField;
 import cn.staitech.sft.logaudit.pojo.LogAuditObj;
+import cn.staitech.sft.logaudit.req.OperationObjectReq;
 import cn.staitech.system.api.domain.Project;
 import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.domain.LogAuditPageQueryReq;
 import cn.staitech.system.domain.SysMenu;
-import cn.staitech.system.domain.vo.LogAuditPageQueryResp;
-import cn.staitech.system.domain.vo.MenuResp;
-import cn.staitech.system.domain.vo.ProjectResp;
+import cn.staitech.system.domain.vo.*;
 import cn.staitech.system.enums.LogTypeEnum;
 import cn.staitech.system.enums.OperationTypeEnum;
 import cn.staitech.system.mapper.LogAuditQueryMapper;
@@ -16,13 +17,20 @@ import cn.staitech.system.mapper.ProjectQueryMapper;
 import cn.staitech.system.mapper.SysMenuMapper;
 import cn.staitech.system.mapper.SysUserMapper;
 import cn.staitech.system.service.LogAuditQueryService;
+import com.alibaba.excel.EasyExcel;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.PageHelper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
+import java.math.BigDecimal;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -163,5 +171,243 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
             }
         }
         return PageResponse.buildPageResponse(result);
+    }
+
+    @Override
+    public void export(String language, PageResponse<LogAuditPageQueryResp> list, HttpServletResponse response) {
+        try {
+            String fileName = "Log_" + System.currentTimeMillis() + ".xlsx";
+            List<Object> data = new ArrayList<>();
+            if (!CollectionUtils.isEmpty(list.getList())) {
+                for (LogAuditPageQueryResp resp : list.getList()) {
+                    if ("en".equals(language)) {
+                        List<LogAuditExcelEnVO> enExcel = this.buildEnExcel(resp);
+                        data.addAll(enExcel);
+                    } else {
+                        List<LogAuditExcelVO> excel = this.buildExcel(resp);
+                        data.addAll(excel);
+                    }
+                }
+                if ("en".equals(language)) {
+                    EasyExcel.write(response.getOutputStream(), LogAuditExcelEnVO.class).sheet().doWrite(data);
+                } else {
+                    EasyExcel.write(response.getOutputStream(), LogAuditExcelVO.class).sheet().doWrite(data);
+                }
+            }
+            response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            // 设置文件名（防止中文乱码）
+            String encodeFileName = URLEncoder.encode(fileName, StandardCharsets.UTF_8.toString());
+            // 兼容不同浏览器
+            response.setHeader("Content-disposition", "attachment;filename*=utf-8''" + encodeFileName);
+        } catch (Exception e) {
+            log.error("日志导出异常:", e);
+        }
+    }
+
+    private List<LogAuditExcelVO> buildExcel(LogAuditPageQueryResp resp) {
+        List<LogAuditExcelVO> vos = new ArrayList<>();
+        // 主行
+        LogAuditExcelVO parent = new LogAuditExcelVO();
+        parent.setIndex(resp.getLogAuditId().toString());
+        parent.setLogTypeName(resp.getLogTypeName());
+        parent.setProjectName(resp.getProjectName());
+        parent.setModuleName(resp.getModuleName());
+        parent.setPageName(resp.getPageName());
+        parent.setOperationTypeName(resp.getOperationTypeName());
+        parent.setOperationObject(this.buildOperationObject(resp.getOperationObjects(), false));
+        parent.setReason(resp.getReason());
+        parent.setCreateByName(resp.getCreateByName());
+        parent.setIp(resp.getIp());
+        parent.setCreateTime(resp.getCreateTime());
+        vos.add(parent);
+        // 字段行
+        if (resp.getChangeData() != null && !CollectionUtils.isEmpty(resp.getChangeData().getChangeFields())) {
+            for (int i = 0; i < resp.getChangeData().getChangeFields().size(); i++) {
+                ChangeField changeField = resp.getChangeData().getChangeFields().get(i);
+                LogAuditExcelVO field = new LogAuditExcelVO();
+                BeanUtils.copyProperties(parent, field);
+                field.setIndex(parent.getIndex() + "-" + (i + 1));
+                field.setFieldName(changeField.getFieldName());
+                if (changeField.getBefore() != null) {
+                    if (changeField.getBefore() instanceof BigDecimal) {
+                        String before = ((BigDecimal) changeField.getBefore()).stripTrailingZeros().toPlainString();
+                        field.setBefore(before);
+                    } else {
+                        field.setBefore(changeField.getBefore().toString());
+                    }
+                }
+                if (changeField.getAfter() != null) {
+                    if (changeField.getAfter() instanceof BigDecimal) {
+                        String after = ((BigDecimal) changeField.getAfter()).stripTrailingZeros().toPlainString();
+                        field.setAfter(after);
+                    } else {
+                        field.setAfter(changeField.getAfter().toString());
+                    }
+                }
+                vos.add(field);
+                // 子行
+                if (!CollectionUtils.isEmpty(changeField.getChildren())) {
+                    for (int j = 0; j < changeField.getChildren().size(); j++) {
+                        ChangeData changeData = changeField.getChildren().get(j);
+                        LogAuditExcelVO child = new LogAuditExcelVO();
+                        BeanUtils.copyProperties(parent, child);
+                        child.setIndex(field.getIndex() + "-" + (j + 1));
+                        child.setOperationObject(this.buildOperationObject(changeData.getOperationObjects(), false));
+                        vos.add(child);
+                        // 子字段行
+                        for (int k = 0; i < changeData.getChangeFields().size(); k++) {
+                            ChangeField childchangeField = changeData.getChangeFields().get(k);
+                            LogAuditExcelVO childField = new LogAuditExcelVO();
+                            BeanUtils.copyProperties(child, childField);
+                            childField.setIndex(child.getIndex() + "-" + (k + 1));
+                            childField.setFieldName(childchangeField.getFieldName());
+                            if (childchangeField.getBefore() != null) {
+                                if (childchangeField.getBefore() instanceof BigDecimal) {
+                                    String before = ((BigDecimal) childchangeField.getBefore()).stripTrailingZeros().toPlainString();
+                                    childField.setBefore(before);
+                                } else {
+                                    childField.setBefore(childchangeField.getBefore().toString());
+                                }
+                            }
+                            if (childchangeField.getAfter() != null) {
+                                if (childchangeField.getAfter() instanceof BigDecimal) {
+                                    String after = ((BigDecimal) childchangeField.getAfter()).stripTrailingZeros().toPlainString();
+                                    childField.setAfter(after);
+                                } else {
+                                    childField.setAfter(childchangeField.getAfter().toString());
+                                }
+                            }
+                            vos.add(childField);
+                        }
+                    }
+                }
+            }
+        }
+        return vos;
+    }
+
+    private String buildOperationObject(List<OperationObjectReq> operationObjects, boolean isEn) {
+        StringBuilder stringBuilder = new StringBuilder();
+        if (!CollectionUtils.isEmpty(operationObjects)) {
+            for (OperationObjectReq o : operationObjects) {
+                if (isEn) {
+                    stringBuilder.append(o.getNameEn()).append(":").append(StringUtils.isEmpty(o.getValueEn()) ? o.getValue() : o.getValueEn()).append(",");
+                } else {
+                    stringBuilder.append(o.getName()).append("：").append(o.getValue()).append("，");
+                }
+            }
+            stringBuilder.setLength(stringBuilder.length() - 1);
+        }
+        return stringBuilder.toString();
+    }
+
+    private List<LogAuditExcelEnVO> buildEnExcel(LogAuditPageQueryResp resp) {
+        List<LogAuditExcelEnVO> vos = new ArrayList<>();
+        // 主行
+        LogAuditExcelEnVO parent = new LogAuditExcelEnVO();
+        parent.setIndex(resp.getLogAuditId().toString());
+        parent.setLogTypeName(resp.getLogTypeNameEn());
+        parent.setProjectName(resp.getProjectName());
+        parent.setModuleName(resp.getModuleNameEn());
+        parent.setPageName(resp.getPageNameEn());
+        parent.setOperationTypeName(resp.getOperationTypeNameEn());
+        parent.setOperationObject(this.buildOperationObject(resp.getOperationObjects(), true));
+        parent.setReason(resp.getReason());
+        parent.setCreateByName(resp.getCreateByNameEn() != null ? resp.getCreateByNameEn() : resp.getCreateByName());
+        parent.setIp(resp.getIp());
+        parent.setCreateTime(resp.getCreateTime());
+        vos.add(parent);
+        // 字段行
+        if (resp.getChangeData() != null && !CollectionUtils.isEmpty(resp.getChangeData().getChangeFields())) {
+            for (int i = 0; i < resp.getChangeData().getChangeFields().size(); i++) {
+                ChangeField changeField = resp.getChangeData().getChangeFields().get(i);
+                LogAuditExcelEnVO field = new LogAuditExcelEnVO();
+                BeanUtils.copyProperties(parent, field);
+                field.setIndex(parent.getIndex() + "-" + (i + 1));
+                field.setFieldName(changeField.getFieldNameEn());
+                if (changeField.getBeforeEn() != null) {
+                    if (changeField.getBeforeEn() instanceof BigDecimal) {
+                        String before = ((BigDecimal) changeField.getBeforeEn()).stripTrailingZeros().toPlainString();
+                        field.setBefore(before);
+                    } else {
+                        field.setBefore(changeField.getBeforeEn().toString());
+                    }
+                } else if (changeField.getBefore() != null) {
+                    if (changeField.getBefore() instanceof BigDecimal) {
+                        String before = ((BigDecimal) changeField.getBefore()).stripTrailingZeros().toPlainString();
+                        field.setBefore(before);
+                    } else {
+                        field.setBefore(changeField.getBefore().toString());
+                    }
+                }
+                if (changeField.getAfterEn() != null) {
+                    if (changeField.getAfterEn() instanceof BigDecimal) {
+                        String after = ((BigDecimal) changeField.getAfterEn()).stripTrailingZeros().toPlainString();
+                        field.setAfter(after);
+                    } else {
+                        field.setAfter(changeField.getAfterEn().toString());
+                    }
+                } else if (changeField.getAfter() != null) {
+                    if (changeField.getAfter() instanceof BigDecimal) {
+                        String after = ((BigDecimal) changeField.getAfter()).stripTrailingZeros().toPlainString();
+                        field.setAfter(after);
+                    } else {
+                        field.setAfter(changeField.getAfter().toString());
+                    }
+                }
+                vos.add(field);
+                // 子行
+                if (!CollectionUtils.isEmpty(changeField.getChildren())) {
+                    for (int j = 0; j < changeField.getChildren().size(); j++) {
+                        ChangeData changeData = changeField.getChildren().get(j);
+                        LogAuditExcelEnVO child = new LogAuditExcelEnVO();
+                        BeanUtils.copyProperties(parent, child);
+                        child.setIndex(field.getIndex() + "-" + (j + 1));
+                        child.setOperationObject(this.buildOperationObject(changeData.getOperationObjects(), true));
+                        vos.add(child);
+                        // 子字段行
+                        for (int k = 0; i < changeData.getChangeFields().size(); k++) {
+                            ChangeField childchangeField = changeData.getChangeFields().get(k);
+                            LogAuditExcelEnVO childField = new LogAuditExcelEnVO();
+                            BeanUtils.copyProperties(child, childField);
+                            childField.setIndex(child.getIndex() + "-" + (k + 1));
+                            childField.setFieldName(childchangeField.getFieldNameEn());
+                            if (childchangeField.getBeforeEn() != null) {
+                                if (childchangeField.getBeforeEn() instanceof BigDecimal) {
+                                    String before = ((BigDecimal) childchangeField.getBeforeEn()).stripTrailingZeros().toPlainString();
+                                    childField.setBefore(before);
+                                } else {
+                                    childField.setBefore(childchangeField.getBeforeEn().toString());
+                                }
+                            } else if (childchangeField.getBefore() != null) {
+                                if (childchangeField.getBefore() instanceof BigDecimal) {
+                                    String before = ((BigDecimal) childchangeField.getBefore()).stripTrailingZeros().toPlainString();
+                                    childField.setBefore(before);
+                                } else {
+                                    childField.setBefore(childchangeField.getBefore().toString());
+                                }
+                            }
+                            if (childchangeField.getAfterEn() != null) {
+                                if (childchangeField.getAfterEn() instanceof BigDecimal) {
+                                    String after = ((BigDecimal) childchangeField.getAfterEn()).stripTrailingZeros().toPlainString();
+                                    childField.setAfter(after);
+                                } else {
+                                    childField.setAfter(childchangeField.getAfterEn().toString());
+                                }
+                            } else if (childchangeField.getAfter() != null) {
+                                if (childchangeField.getAfter() instanceof BigDecimal) {
+                                    String after = ((BigDecimal) childchangeField.getAfter()).stripTrailingZeros().toPlainString();
+                                    childField.setAfter(after);
+                                } else {
+                                    childField.setAfter(childchangeField.getAfter().toString());
+                                }
+                            }
+                            vos.add(childField);
+                        }
+                    }
+                }
+            }
+        }
+        return vos;
     }
 }
