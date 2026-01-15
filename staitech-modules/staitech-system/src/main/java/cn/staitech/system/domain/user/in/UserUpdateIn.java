@@ -26,19 +26,23 @@ public class UserUpdateIn extends LogAuditBaseReq<UserQeuryOut> {
     @ApiModelProperty(value = "用户id")
     @NotNull(message = "{ChangeStatusIn.userId.isnull}")
     @LogFieldDBConvert(mapper = SysUserMapper.class, convertField = LogFieldConvertConstants.USER_NAME)
+    @IgnoreLogField
     private Long userId;
 
     @ApiModelProperty(value = "姓名")
     @NotNull(message = "{UserUpdateIn.nickName.notNull}")
     @Length(max = 500,message = "{UserAddIn.userName.length}")
+    @IgnoreLogField
     private String nickName;
 
     @ApiModelProperty(value = "用户性别", notes = "0=男,1=女")
+    @IgnoreLogField
     private String sex;
 
     @ApiModelProperty(value = "手机号码")
     @Size(min = 0, max = 500, message = "{UserUpdateIn.phonenumber.length}")
     @Length(min = 0,max = 500,message = "{UserUpdateIn.phonenumber.length}")
+    @IgnoreLogField
     private String phonenumber;
 
     @ApiModelProperty(value = "机构id")
@@ -54,6 +58,8 @@ public class UserUpdateIn extends LogAuditBaseReq<UserQeuryOut> {
     @ApiModelProperty(value = "用户邮箱")
     @Excel(name = "用户邮箱")
     @Email(message = "{UserAddIn.email.email}")
+
+    @IgnoreLogField
     private String email;
 
     @ApiModelProperty(value = "系统角色id")
@@ -63,5 +69,6 @@ public class UserUpdateIn extends LogAuditBaseReq<UserQeuryOut> {
     @NotNull(message = "{UserAddIn.roleIds.notNull}")
     @ApiModelProperty(value = "角色组")
     @LogFieldDBConvert(mapper = SysRoleMapper.class, convertField = LogFieldConvertConstants.ROLE_NAME)
+    @IgnoreLogField
     private Long[] roleIds;
 }
