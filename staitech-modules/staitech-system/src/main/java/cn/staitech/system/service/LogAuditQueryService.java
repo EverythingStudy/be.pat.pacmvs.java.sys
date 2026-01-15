@@ -8,6 +8,7 @@ import cn.staitech.system.domain.vo.MenuResp;
 import cn.staitech.system.domain.vo.ProjectResp;
 import com.baomidou.mybatisplus.extension.service.IService;
 
+import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
 /**
@@ -41,4 +42,6 @@ public interface LogAuditQueryService extends IService<LogAuditObj> {
      * @since 2026-01-07
      */
     PageResponse<LogAuditPageQueryResp> selectAll(LogAuditPageQueryReq req);
+
+    String export(String language, PageResponse<LogAuditPageQueryResp> list, HttpServletResponse response);
 }

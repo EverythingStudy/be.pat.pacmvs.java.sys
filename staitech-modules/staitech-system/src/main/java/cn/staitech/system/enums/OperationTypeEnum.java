@@ -123,7 +123,11 @@ public enum OperationTypeEnum {
     /**
      * 截图
      */
-    SNAPSHOT_30(30, "截图", "Snapshot");
+    SNAPSHOT_30(30, "截图", "Snapshot"),
+    /**
+     * 导出日志
+     */
+    EXPORT_LOGS_31(31, "导出日志", "Export Logs");
     private final Integer code;
     private final String info;
     private final String infoEn;

@@ -3,6 +3,8 @@ package cn.staitech.system.controller;
 import cn.staitech.common.core.domain.PageResponse;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.security.utils.SecurityUtils;
+import cn.staitech.sft.logaudit.annotation.LogAudit;
+import cn.staitech.system.domain.LogAuditPageDownloadReq;
 import cn.staitech.system.domain.LogAuditPageQueryReq;
 import cn.staitech.system.domain.vo.LogAuditPageQueryResp;
 import cn.staitech.system.domain.vo.MenuResp;
@@ -11,6 +13,7 @@ import cn.staitech.system.service.LogAuditQueryService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -68,12 +71,17 @@ public class LogAuditController {
 
     @ApiOperation(value = "导出")
     @PostMapping("/export")
-    public void export(@RequestBody @Validated LogAuditPageQueryReq req, HttpServletResponse response) throws IOException {
+    @LogAudit(compareField = false)
+    public void export(@RequestBody @Validated LogAuditPageDownloadReq req, HttpServletResponse response) throws IOException {
+        String language = SecurityUtils.getLoginUser().getLanguage();
         // 机构ID赋值
         req.setOrganizationId(SecurityUtils.getOrganizationId());
         req.setPageNum(1);
         req.setPageSize(10000);
-        PageResponse<LogAuditPageQueryResp> resp = this.logAuditQueryService.selectAll(req);
-
+        LogAuditPageQueryReq queryReq = new LogAuditPageQueryReq();
+        BeanUtils.copyProperties(req, queryReq);
+        PageResponse<LogAuditPageQueryResp> list = this.logAuditQueryService.selectAll(queryReq);
+        String fileName = this.logAuditQueryService.export(language, list, response);
+        req.setOperationObjectValue("fileName", fileName);
     }
 }
