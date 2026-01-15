@@ -35,6 +35,7 @@ import io.swagger.annotations.ApiOperationSupport;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -169,13 +170,13 @@ public class SysUserController extends BaseController {
     @GetMapping(value = {"{userId}"})
     @EncryptResponse
     public R<UserQeuryOut> getInfo(@PathVariable(value = "userId", required = false) Long userId) {
-
         UserQeuryOut resp = new UserQeuryOut();
         if (StringUtils.isNotNull(userId)) {
             SysUser sysUser = userService.selectUserById(userId);
             List<Long> longs = userService.selectRoleByUser(userId);
             sysUser.setRoleIds(longs.stream().toArray(Long[]::new));
             resp.setUserInfo(sysUser);
+            BeanUtils.copyProperties(resp.getUserInfo(), resp);
         }
         return R.ok(resp);
     }

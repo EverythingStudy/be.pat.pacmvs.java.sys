@@ -4,6 +4,7 @@ import cn.staitech.common.core.enums.RoleLevel;
 import cn.staitech.sft.logaudit.annotation.LogFieldDBConvert;
 import cn.staitech.sft.logaudit.annotation.LogFieldEnumConvert;
 import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
+import cn.staitech.system.domain.user.out.UserQeuryOut;
 import cn.staitech.system.enums.AccountStatusEnum;
 import cn.staitech.system.mapper.SysUserMapper;
 import cn.staitech.system.utils.LogFieldConvertConstants;
@@ -11,7 +12,7 @@ import io.swagger.annotations.ApiModelProperty;
 
 import javax.validation.constraints.NotNull;
 
-public class ChangeStatusIn extends LogAuditBaseReq {
+public class ChangeStatusIn extends LogAuditBaseReq<UserQeuryOut> {
     /** 用户ID */
     @ApiModelProperty(value = "用户ID")
     @NotNull(message = "{ChangeStatusIn.userId.isnull}")

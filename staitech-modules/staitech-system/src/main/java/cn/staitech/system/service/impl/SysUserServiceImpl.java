@@ -452,9 +452,8 @@ public class SysUserServiceImpl implements ISysUserService {
         // 新增用户与角色管理
         insertUserRole(user);
 
-        req.setOperationObjectValue(Constants.USER_CODE, user.getUserCode()+"");
+        req.setOperationObjectValue(Constants.USER_CODE, user.getUserId()+"");
         req.setOperationObjectValue(Constants.USER_NAME, user.getUserName());
-        //req.setOperationObjectValueEn(Constants.USER_CODE, "用户编号：" + user.getUserCode() + "（" + user.getUserName() + "）");
         return R.ok(rows);
     }
 
@@ -556,8 +555,6 @@ public class SysUserServiceImpl implements ISysUserService {
         //修改机构授权人数
         sysUserExtMapper.updateOrganizationNum(user.getOrganizationId());
 
-        req.setOperationObjectValue(Constants.USER_CODE, user.getUserCode()+"");
-        req.setOperationObjectValue(Constants.USER_NAME, user.getUserName());
         return R.ok(i);
     }
 
