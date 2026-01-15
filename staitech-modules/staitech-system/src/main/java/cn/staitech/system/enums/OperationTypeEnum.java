@@ -127,7 +127,15 @@ public enum OperationTypeEnum {
     /**
      * 导出日志
      */
-    EXPORT_LOGS_31(31, "导出日志", "Export Logs");
+    EXPORT_LOGS_31(31, "导出日志", "Export Logs"),
+    /**
+     * 重置密码
+     */
+    RESET_PASSWORD_32(32, "重置密码", "Reset Password"),
+    /**
+     * 修改密码
+     */
+    MODIFY_PASSWORD_33(33, "修改密码", "Modify Password");
     private final Integer code;
     private final String info;
     private final String infoEn;
