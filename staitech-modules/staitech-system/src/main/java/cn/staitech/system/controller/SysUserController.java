@@ -229,8 +229,8 @@ public class SysUserController extends BaseController {
     @ApiOperation(value = "重置密码(修改账号密码状态)", tags = "I18n")
     @RequiresPermissions("system:user:resetpwd")
     @Log(title = "重置密码", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
-    @PutMapping("/resetPwd")
-    @LogAudit
+    @PostMapping("/resetPwd")
+    @LogAudit(compareField = false)
     public R resetPwd(@RequestBody ResetPwdIn req) {
         try {
             return userService.resetPwd(req.getUserId());
@@ -257,7 +257,7 @@ public class SysUserController extends BaseController {
     @ApiOperation(value = "修改密码2.0", notes = "密码修改-wudi")
     //@RequiresPermissions("system:user:resetpwd")
     @Log(title = "修改密码", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
-    @PutMapping("/updatePwd")
+    @PostMapping("/updatePwd")
     public R updatePwd(@RequestBody @Validated PassWordUpdateIn req) {
         return userService.updatePwd(req);
     }

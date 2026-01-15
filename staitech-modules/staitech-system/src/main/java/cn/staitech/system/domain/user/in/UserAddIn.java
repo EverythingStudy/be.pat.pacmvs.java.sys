@@ -33,6 +33,7 @@ public class UserAddIn extends LogAuditBaseReq {
     /**
      * 机构ID
      */
+    @LogFieldDBConvert(mapper = SysOrganizationMapper.class, convertField = LogFieldConvertConstants.ORGANIZATION_NAME)
     @ApiModelProperty(value = "机构id")
     private Long organizationId;
 

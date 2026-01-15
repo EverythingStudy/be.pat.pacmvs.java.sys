@@ -1,6 +1,7 @@
 package cn.staitech.system.domain.user.in;
 
 import cn.staitech.common.core.enums.RoleLevel;
+import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
 import cn.staitech.sft.logaudit.annotation.LogFieldDBConvert;
 import cn.staitech.sft.logaudit.annotation.LogFieldEnumConvert;
 import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
@@ -17,6 +18,7 @@ public class ChangeStatusIn extends LogAuditBaseReq<UserQeuryOut> {
     @ApiModelProperty(value = "用户ID")
     @NotNull(message = "{ChangeStatusIn.userId.isnull}")
     @LogFieldDBConvert(mapper = SysUserMapper.class, convertField = LogFieldConvertConstants.USER_NAME)
+    @IgnoreLogField
     private Long userId;
 
     @ApiModelProperty(value = "帐号状态（0正常 1停用）")

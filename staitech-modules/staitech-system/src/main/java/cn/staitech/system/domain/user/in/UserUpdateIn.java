@@ -5,6 +5,7 @@ import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
 import cn.staitech.sft.logaudit.annotation.LogFieldDBConvert;
 import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
 import cn.staitech.system.domain.user.out.UserQeuryOut;
+import cn.staitech.system.mapper.SysOrganizationMapper;
 import cn.staitech.system.mapper.SysRoleMapper;
 import cn.staitech.system.mapper.SysUserMapper;
 import cn.staitech.system.utils.LogFieldConvertConstants;
@@ -47,6 +48,7 @@ public class UserUpdateIn extends LogAuditBaseReq<UserQeuryOut> {
 
     @ApiModelProperty(value = "机构id")
     @NotNull(message = "{UserUpdateIn.organizationId.notNull}")
+    @LogFieldDBConvert(mapper = SysOrganizationMapper.class, convertField = LogFieldConvertConstants.ORGANIZATION_NAME)
     private Long organizationId;
 
     @ApiModelProperty(value = "部门名称")

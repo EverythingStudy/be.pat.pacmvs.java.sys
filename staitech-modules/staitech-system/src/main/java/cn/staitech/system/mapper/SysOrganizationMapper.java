@@ -7,13 +7,14 @@ import cn.staitech.system.domain.SubImage;
 import cn.staitech.system.domain.SysOrganization;
 import cn.staitech.system.domain.vo.organization.OrganizationSelectResVo;
 import cn.staitech.system.domain.vo.organization.OrganizationSelectVo;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 import java.util.List;
 
 /**
  * @author gjt
  */
-public interface SysOrganizationMapper {
+public interface SysOrganizationMapper extends BaseMapper<SysOrganization> {
 
     /**
      * 根据主键查询详情
