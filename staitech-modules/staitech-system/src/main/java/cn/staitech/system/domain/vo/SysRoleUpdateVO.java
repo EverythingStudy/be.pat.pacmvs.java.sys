@@ -30,7 +30,7 @@ import java.io.Serializable;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class SysRoleUpdateVO extends LogAuditBaseReq implements Serializable {
+public class SysRoleUpdateVO extends LogAuditBaseReq<RoleInfoOut> implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

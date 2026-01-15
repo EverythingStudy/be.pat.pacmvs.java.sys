@@ -121,7 +121,7 @@ public class SysRoleController extends BaseController {
     @RequiresPermissions("system:role:edit")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/edit")
-    @LogAudit
+    @LogAudit(compareField = true)
     public R<Integer> edit(@Validated @RequestBody SysRoleUpdateVO role) {
         SysRole sysRole = new SysRole();
         BeanUtils.copyProperties(role, sysRole);
