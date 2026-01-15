@@ -15,9 +15,11 @@ import cn.staitech.system.api.RemoteFileService;
 import cn.staitech.system.api.domain.SysFile;
 import cn.staitech.system.api.domain.SysUser;
 import cn.staitech.system.api.model.LoginUser;
+import cn.staitech.system.domain.user.in.UpdatePwdReq;
 import cn.staitech.system.service.ISysUserService;
 import cn.staitech.system.utils.MessageSource;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -90,21 +92,22 @@ public class SysProfileController extends BaseController {
      * 重置密码
      */
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
-    @PutMapping("/updatePwd")
-    public AjaxResult updatePwd(String oldPassword, String newPassword) {
+    @ApiOperation(value = "个人信息",tags = "I18n")
+    @PostMapping("/updatePwd")
+    public AjaxResult updatePwd(@RequestBody UpdatePwdReq req) {
         String username = SecurityUtils.getUsername();
         SysUser user = userService.selectUserByUserName(username);
         String password = user.getPassword();
-        if (!SecurityUtils.matchesPassword(oldPassword, password)) {
+        if (!SecurityUtils.matchesPassword(req.getOldPassword(), password)) {
             return AjaxResult.error(MessageSource.M("ADD_UPDATE_PASSWORD_ERROR_OLD"));
         }
-        if (SecurityUtils.matchesPassword(newPassword, password)) {
+        if (SecurityUtils.matchesPassword(req.getNewPassword(), password)) {
             return AjaxResult.error(MessageSource.M("ADD_UPDATE_PASSWORD_ERROR_SAME"));
         }
-        if (userService.resetUserPwd(username, SecurityUtils.encryptPassword(newPassword)) > 0) {
+        if (userService.resetUserPwd(username, SecurityUtils.encryptPassword(req.getNewPassword())) > 0) {
             // 更新缓存用户密码
             LoginUser loginUser = SecurityUtils.getLoginUser();
-            loginUser.getSysUser().setPassword(SecurityUtils.encryptPassword(newPassword));
+            loginUser.getSysUser().setPassword(SecurityUtils.encryptPassword(req.getNewPassword()));
             tokenService.setLoginUser(loginUser);
             return AjaxResult.success(MessageSource.M("OPERATE_SUCCEED"));
         }
