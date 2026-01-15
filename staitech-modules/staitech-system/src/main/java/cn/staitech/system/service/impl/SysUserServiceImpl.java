@@ -454,6 +454,7 @@ public class SysUserServiceImpl implements ISysUserService {
 
         req.setOperationObjectValue(Constants.USER_CODE, user.getUserId()+"");
         req.setOperationObjectValue(Constants.USER_NAME, user.getUserName());
+        req.setPassword("***");
         return R.ok(rows);
     }
 

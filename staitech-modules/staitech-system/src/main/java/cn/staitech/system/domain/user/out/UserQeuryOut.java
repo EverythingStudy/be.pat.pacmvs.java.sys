@@ -50,4 +50,8 @@ public class UserQeuryOut {
     @IgnoreLogField
     private Long roleId;
 
+    /** 密码 */
+    @ApiModelProperty(value = "密码")
+    private String password;
+
 }
