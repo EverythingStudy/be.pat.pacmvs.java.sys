@@ -1,5 +1,6 @@
 package cn.staitech.system.domain.user.out;
 
+import cn.staitech.common.core.annotation.Excel;
 import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
 import cn.staitech.system.api.domain.SysRole;
 import cn.staitech.system.api.domain.SysUser;
@@ -16,6 +17,10 @@ public class UserQeuryOut {
     @ApiModelProperty("角色")
     private List<Long> roleIds;
 
+    /** 帐号状态（0正常 1停用） */
+    @ApiModelProperty(value = "帐号状态（0正常 1停用）")
+    @Excel(name = "帐号状态", readConverterExp = "0=正常,1=停用")
+    private String status;
 
     /**
      * 用户账号
