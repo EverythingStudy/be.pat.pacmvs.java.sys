@@ -17,7 +17,7 @@ public class OrganizationSelectResVo {
     @ApiModelProperty(value = "机构编号")
     private String organizationCode;
 
-   private Integer organizationNumber;
+    private Integer organizationNumber;
 
     @ApiModelProperty(value = "机构名称")
     private String organizationName;
@@ -61,6 +61,10 @@ public class OrganizationSelectResVo {
     @ApiModelProperty(hidden = true)
     private String statusName;
 
-
+    /**
+     * 返回数据加密信息：接口上有注解@EncryptResponse才会进行加密处理
+     */
+    @ApiModelProperty("返回数据加密信息")
+    private String encrypt;
 
 }

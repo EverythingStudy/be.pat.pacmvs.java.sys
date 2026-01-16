@@ -1,10 +1,12 @@
 package cn.staitech.system.controller;
 
 
+import cn.staitech.common.core.domain.PageResponse;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.sft.logaudit.annotation.EncryptResponse;
 import cn.staitech.system.domain.user.in.DeleteOrganizationReq;
+import cn.staitech.system.domain.vo.LogAuditPageQueryResp;
 import cn.staitech.system.domain.vo.organization.*;
 import cn.staitech.system.service.SysOrganizationService;
 import cn.staitech.system.utils.MessageSource;
@@ -58,7 +60,8 @@ public class SysOrganizationController {
     @RequiresPermissions("system:organization:query")
     @ApiOperation(value = "查询机构信息")
     @PostMapping("/selectList")
-    public R<PageMaster<OrganizationSelectResVo>> selectList(@Validated @RequestBody OrganizationSelectVo req) {
+    @EncryptResponse
+    public R<PageResponse<OrganizationSelectResVo>> selectList(@Validated @RequestBody OrganizationSelectVo req) {
         PageHelper.startPage(req.getPageNum(), req.getPageSize()).setReasonable(true);
         List<OrganizationSelectResVo> organizationList = organizationService.selectList(req);
         if (!CollectionUtils.isEmpty(organizationList)) {
@@ -67,8 +70,8 @@ public class SysOrganizationController {
             });
 
         }
-        PageMaster<OrganizationSelectResVo> pageMaster = new PageMaster<>(organizationList);
-        return R.ok(pageMaster);
+        PageResponse<OrganizationSelectResVo> resp = PageResponse.buildPageResponse(organizationList);
+        return R.ok(resp);
     }
 
     @ApiOperation(value = "添加机构信息",tags = "I18n")
