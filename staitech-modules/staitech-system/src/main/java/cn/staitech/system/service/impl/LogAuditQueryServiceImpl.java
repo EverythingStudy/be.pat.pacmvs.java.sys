@@ -148,17 +148,30 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
                     }
                 }
                 if (resp.getModuleId() != null) {
-                    SysMenu menu = this.menuMapper.selectById(resp.getModuleId());
-                    if (menu != null) {
-                        resp.setModuleName(menu.getMenuName());
-                        resp.setModuleNameEn(menu.getMenuNameEn());
+                    if (resp.getModuleId() == -1) {
+                        resp.setModuleName("个人中心");
+                        resp.setModuleNameEn("User Center");
+                    } else {
+                        SysMenu menu = this.menuMapper.selectById(resp.getModuleId());
+                        if (menu != null) {
+                            resp.setModuleName(menu.getMenuName());
+                            resp.setModuleNameEn(menu.getMenuNameEn());
+                        }
                     }
                 }
                 if (resp.getPageId() != null) {
-                    SysMenu menu = this.menuMapper.selectById(resp.getPageId());
-                    if (menu != null) {
-                        resp.setPageName(menu.getMenuName());
-                        resp.setPageNameEn(menu.getMenuNameEn());
+                    if (resp.getPageId() == 0) {
+                        resp.setPageName("Viewer");
+                        resp.setPageNameEn("Viewer");
+                    } else if (resp.getPageId() == -2) {
+                        resp.setPageName("密码管理");
+                        resp.setPageNameEn("Password Management");
+                    } else {
+                        SysMenu menu = this.menuMapper.selectById(resp.getPageId());
+                        if (menu != null) {
+                            resp.setPageName(menu.getMenuName());
+                            resp.setPageNameEn(menu.getMenuNameEn());
+                        }
                     }
                 }
                 if (resp.getOperationTypeId() != null) {
