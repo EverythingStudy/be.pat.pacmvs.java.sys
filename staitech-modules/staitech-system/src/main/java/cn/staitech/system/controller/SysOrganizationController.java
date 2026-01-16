@@ -5,6 +5,7 @@ import cn.staitech.common.core.domain.PageResponse;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.security.annotation.RequiresPermissions;
 import cn.staitech.sft.logaudit.annotation.EncryptResponse;
+import cn.staitech.sft.logaudit.annotation.LogAudit;
 import cn.staitech.system.domain.user.in.DeleteOrganizationReq;
 import cn.staitech.system.domain.vo.LogAuditPageQueryResp;
 import cn.staitech.system.domain.vo.organization.*;
@@ -77,6 +78,7 @@ public class SysOrganizationController {
     @ApiOperation(value = "添加机构信息",tags = "I18n")
     @RequiresPermissions("system:organization:add")
     @PostMapping("/insert")
+    @LogAudit
     public R<String> insert(@Validated @RequestBody OrganizationInsertVo req) {
         organizationService.insert(req);
         return R.ok(null, MessageSource.M("OPERATE_SUCCEED"));
@@ -92,6 +94,7 @@ public class SysOrganizationController {
     @ApiOperation(value = "删除机构信息",tags = "I18n")
     @RequiresPermissions("system:organization:remove")
     @PostMapping("/delete")
+    @LogAudit
     @ApiImplicitParams({@ApiImplicitParam(name = "organizationId", value = "机构id", required = true, dataType = "Long", paramType = "query")})
     public R<String> delete(@RequestBody DeleteOrganizationReq req) throws ParseException {
         organizationService.delete(req.getOrganizationId());
@@ -101,6 +104,7 @@ public class SysOrganizationController {
     @ApiOperation(value = "修改机构信息",tags = "I18n")
     @RequiresPermissions("system:organization:edit")
     @PostMapping("/update")
+    @LogAudit
     public R<String> update(@Validated @RequestBody OrganizationUpdateVo req) {
         organizationService.update(req);
         return R.ok(null, MessageSource.M("OPERATE_SUCCEED"));
@@ -110,6 +114,7 @@ public class SysOrganizationController {
     @ApiOperation(value = "修改机构信息")
     @RequiresPermissions("system:organization:status")
     @PostMapping("/updateStatus")
+    @LogAudit
     public R<String> updateStatus(@Validated @RequestBody OrganizationUpdateStatusVo req) {
         organizationService.updateStatus(req);
         return R.ok(null, MessageSource.M("OPERATE_SUCCEED"));

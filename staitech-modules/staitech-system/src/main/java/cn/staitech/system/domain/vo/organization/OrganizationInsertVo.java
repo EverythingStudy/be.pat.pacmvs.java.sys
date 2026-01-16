@@ -1,5 +1,6 @@
 package cn.staitech.system.domain.vo.organization;
 
+import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
 import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModelProperty;
@@ -8,6 +9,7 @@ import lombok.Data;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
+import java.util.Date;
 
 /**
  * @author gjt.
@@ -36,5 +38,19 @@ public class OrganizationInsertVo extends LogAuditBaseReq {
     @ApiModelProperty(value = "到期时间", required = true)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private String expirationTime;
+
+
+    @ApiModelProperty("帐号状态(0正常开启 1禁用)")
+    private String statusNameLog;
+
+    @ApiModelProperty("当前用户数")
+    private Integer authorizationMemberUsedLog;
+
+    @ApiModelProperty("创建时间")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private String createTimeLog;
+
+    @ApiModelProperty(value = "机构编号")
+    private String organizationCodeLog;
 
 }

@@ -1,8 +1,10 @@
 package cn.staitech.system.service.impl;
 
 
+import cn.hutool.core.date.DateUtil;
 import cn.staitech.common.core.constant.Constants;
 import cn.staitech.common.core.exception.ServiceException;
+import cn.staitech.common.core.utils.DateUtils;
 import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.system.domain.SysOrganization;
 import cn.staitech.system.domain.SysOrganizationAuthorization;
@@ -27,6 +29,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
+import static cn.staitech.common.core.utils.SysRoleUtil.getOrganizationCode;
 import static cn.staitech.system.enums.OrganizationEnum.DEL_FLAG_2;
 
 /**
@@ -96,6 +99,8 @@ public class SysOrganizationServiceImpl implements SysOrganizationService {
         //查询编号
         Integer organizationCode = organizationMapper.selectOrganizationCode();
         organization.setOrganizationNumber(organizationCode + 1);
+        Date date = new Date();
+        organization.setCreateTime(date);
         int res = organizationMapper.insert(organization);
         if (res > 0) {
             SysOrganizationAuthorization organizationAuthorization = new SysOrganizationAuthorization();
@@ -105,8 +110,10 @@ public class SysOrganizationServiceImpl implements SysOrganizationService {
             // 机构添加成功后，创建机构下的初始化文件
             createInitFile(organization.getOrganizationId());
         }
-        req.setOperationObjectValue(Constants.ORGANIZATION_NUMBER, organizationList.getOrganizationNumber()+"");
-        req.setOperationObjectValue(Constants.ORGANIZATION_NAME, organization.getOrganizationName());
+        req.setStatusNameLog(OrganizationStatusEnum.status_0.label());
+        req.setOrganizationCodeLog(getOrganizationCode(organization.getOrganizationNumber()));
+        req.setCreateTimeLog(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS,date));
+        req.setAuthorizationMemberUsedLog(0);
         return res;
     }
 

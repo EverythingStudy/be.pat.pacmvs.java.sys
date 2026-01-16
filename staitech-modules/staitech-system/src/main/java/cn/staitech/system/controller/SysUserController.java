@@ -254,10 +254,11 @@ public class SysUserController extends BaseController {
     /**
      * 修改密码
      */
-    @ApiOperation(value = "修改密码2.0", notes = "密码修改-wudi")
+    @ApiOperation(value = "修改密码2.0", notes = "密码修改-wudi", tags = "I18n")
     //@RequiresPermissions("system:user:resetpwd")
     @Log(title = "修改密码", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PostMapping("/updatePwd")
+    @LogAudit
     public R updatePwd(@RequestBody @Validated PassWordUpdateIn req) {
         return userService.updatePwd(req);
     }
