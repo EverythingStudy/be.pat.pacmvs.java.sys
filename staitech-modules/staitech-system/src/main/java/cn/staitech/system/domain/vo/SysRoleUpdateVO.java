@@ -68,6 +68,7 @@ public class SysRoleUpdateVO extends LogAuditBaseReq<RoleInfoOut> implements Ser
      */
     @ApiModelProperty(value = "功能权限", required = true)
     @LogFieldDBConvert(mapper = SysMenuMapper.class, convertField = LogFieldConvertConstants.MENU_NAME)
+    @IgnoreLogField
     private Long[] menuIds;
 
     /**
@@ -75,9 +76,11 @@ public class SysRoleUpdateVO extends LogAuditBaseReq<RoleInfoOut> implements Ser
      */
     @ApiModelProperty(value = "角色描述")
     @Size(min = 0, max = 500, message = "{SysRoleInsertVO.remark.length}")
+    @IgnoreLogField
     private String remark;
 
     @ApiModelProperty(value = "系统管理级别：1：是0：否")
     @LogFieldEnumConvert(enumClass = RoleLevel.class, valueField = LogFieldConvertConstants.CODE, convertField = LogFieldConvertConstants.INFO)
+    @IgnoreLogField
     private Integer roleLevel;
 }

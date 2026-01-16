@@ -59,6 +59,7 @@ public class SysRoleInsertVO extends LogAuditBaseReq implements Serializable {
      */
     @ApiModelProperty(value = "功能权限", required = true)
     @LogFieldDBConvert(mapper = SysMenuMapper.class, convertField = LogFieldConvertConstants.MENU_NAME)
+    @IgnoreLogField
     private Long[] menuIds;
 
 

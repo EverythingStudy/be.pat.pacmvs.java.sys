@@ -1,6 +1,8 @@
 package cn.staitech.system.domain;
 
-import cn.staitech.common.core.web.domain.BaseEntity;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -11,6 +13,7 @@ import java.util.Map;
 /**
  * @author gjt
  */
+@TableName("sys_organization")
 @Data
 public class SysOrganization {
 
@@ -18,6 +21,7 @@ public class SysOrganization {
      * 机构id
      */
     @ApiModelProperty(value = "机构id")
+    @TableId(value = "organization_id", type = IdType.AUTO)
     private Long organizationId;
 
     /**

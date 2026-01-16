@@ -1,12 +1,13 @@
 package cn.staitech.system.domain.user.in;
 
+import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import javax.validation.constraints.NotNull;
 
 @Data
-public class PassWordUpdateIn {
+public class PassWordUpdateIn extends LogAuditBaseReq {
     @ApiModelProperty(value = "旧密码：真实字符串")
     @NotNull(message = "{PassWordUpdateIn.oldPassword.notNull}")
     private String oldPassword;

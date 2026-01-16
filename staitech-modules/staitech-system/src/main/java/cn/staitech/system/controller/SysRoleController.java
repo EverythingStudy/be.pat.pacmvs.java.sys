@@ -106,8 +106,8 @@ public class SysRoleController extends BaseController {
         }
         int i = roleService.insertRole(sysRole);
 
-        role.setOperationObjectValue(Constants.ROLE_CODE, sysRole.getRoleSort());
-        role.setOperationObjectValue(Constants.ROLE_NAME, sysRole.getRoleName());
+//        role.setOperationObjectValue(Constants.ROLE_CODE, sysRole.getRoleSort());
+//        role.setOperationObjectValue(Constants.ROLE_NAME, sysRole.getRoleName());
         return R.ok(i,MessageSource.M("OPERATE_SUCCEED"));
     }
 
@@ -135,8 +135,8 @@ public class SysRoleController extends BaseController {
         if (!roleService.checkRoleKeyUnique(sysRole)) {
             throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_CODE_HAD")));
         }
-        role.setOperationObjectValue(Constants.ROLE_CODE, sysRole.getRoleSort());
-        role.setOperationObjectValue(Constants.ROLE_NAME, sysRole.getRoleName());
+//        role.setOperationObjectValue(Constants.ROLE_CODE, sysRole.getRoleSort());
+//        role.setOperationObjectValue(Constants.ROLE_NAME, sysRole.getRoleName());
         return R.ok(roleService.updateRole(sysRole), MessageSource.M("OPERATE_SUCCEED"));
     }
 

@@ -48,5 +48,6 @@ public class LogFieldConvertConstants {
     public static final String ROLE_NAME = "roleName";
     public static final String USER_NAME = "userName";
     public static final String MENU_NAME = "menuName";
+    public static final String ORGANIZATION_NAME="organizationName";
 
 }

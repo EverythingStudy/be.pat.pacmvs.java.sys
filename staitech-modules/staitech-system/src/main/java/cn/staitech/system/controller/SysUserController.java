@@ -178,6 +178,7 @@ public class SysUserController extends BaseController {
             resp.setUserInfo(sysUser);
             BeanUtils.copyProperties(resp.getUserInfo(), resp);
         }
+        resp.setPassword("***");//日志记录用没啥实际意义不参与持久化
         return R.ok(resp);
     }
 
@@ -212,17 +213,11 @@ public class SysUserController extends BaseController {
     @RequiresPermissions("system:user:remove")
     @Log(title = "删除", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.DELETE)
     @PostMapping("/delete")
-    @LogAudit
+    @LogAudit(deleteBusiness = true)
     public R remove(@RequestBody DeleteUserReq req) {
         if (ArrayUtils.contains(req.getUserIds(), SecurityUtils.getUserId())) {
             return R.fail(MessageSource.M("USER_DELETE_ERROR"));
         }
-        StringBuffer str = new StringBuffer();
-        for (Long userId : req.getUserIds()) {
-            SysUser sysUser = userMapper.selectById(userId);
-            str.append("用户编号：" + sysUser.getUserCode() + "，用户名称：" + sysUser.getUserName());
-        }
-        req.setOperationObjectValue(Constants.USER_CODE, str.toString());
         return R.ok(userService.deleteUserByIds(req.getUserIds()));
     }
 
@@ -234,8 +229,8 @@ public class SysUserController extends BaseController {
     @ApiOperation(value = "重置密码(修改账号密码状态)", tags = "I18n")
     @RequiresPermissions("system:user:resetpwd")
     @Log(title = "重置密码", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
-    @PutMapping("/resetPwd")
-    @LogAudit
+    @PostMapping("/resetPwd")
+    @LogAudit(compareField = false)
     public R resetPwd(@RequestBody ResetPwdIn req) {
         try {
             return userService.resetPwd(req.getUserId());
@@ -262,7 +257,7 @@ public class SysUserController extends BaseController {
     @ApiOperation(value = "修改密码2.0", notes = "密码修改-wudi")
     //@RequiresPermissions("system:user:resetpwd")
     @Log(title = "修改密码", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
-    @PutMapping("/updatePwd")
+    @PostMapping("/updatePwd")
     public R updatePwd(@RequestBody @Validated PassWordUpdateIn req) {
         return userService.updatePwd(req);
     }
