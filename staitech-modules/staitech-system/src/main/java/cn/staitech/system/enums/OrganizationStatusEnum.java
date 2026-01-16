@@ -15,7 +15,7 @@ public enum OrganizationStatusEnum {
     private String label;
     private String labelEn;
 
-    OrganizationStatusEnum(long code, String info, String labelEn) {
+    OrganizationStatusEnum(long value, String label, String labelEn) {
         this.label = label;
         this.value = value;
         this.labelEn = labelEn;
