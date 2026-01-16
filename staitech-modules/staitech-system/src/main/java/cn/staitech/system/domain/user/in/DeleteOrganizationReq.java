@@ -1,8 +1,11 @@
 package cn.staitech.system.domain.user.in;
 
 import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
+import cn.staitech.sft.logaudit.annotation.LogFieldEnumConvert;
 import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
 import cn.staitech.system.domain.vo.organization.OrganizationSelectResVo;
+import cn.staitech.system.enums.OrganizationStatusEnum;
+import cn.staitech.system.utils.LogFieldConvertConstants;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -38,6 +41,7 @@ public class DeleteOrganizationReq extends LogAuditBaseReq<OrganizationSelectRes
 
 
     @ApiModelProperty(value = "帐号状态(0正常开启 1禁用)")
+    @LogFieldEnumConvert(enumClass = OrganizationStatusEnum.class, valueField = LogFieldConvertConstants.VALUE, convertField = LogFieldConvertConstants.LABEL)
     private Long status;
 
 }
