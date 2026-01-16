@@ -77,6 +77,7 @@ public class SysOrganizationServiceImpl implements SysOrganizationService {
         if (organizationBys != null) {
             organizationBys.setStatusName(OrganizationStatusEnum.getOrganizationByValue(organizationBys.getStatus()));
         }
+        organizationBys.setOrganizationCode(getOrganizationCode(organizationBys.getOrganizationNumber()));
         return organizationBys;
     }
 
