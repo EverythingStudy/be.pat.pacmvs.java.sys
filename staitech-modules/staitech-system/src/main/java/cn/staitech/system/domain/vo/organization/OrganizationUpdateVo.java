@@ -1,5 +1,6 @@
 package cn.staitech.system.domain.vo.organization;
 
+import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
 import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModelProperty;
@@ -21,6 +22,7 @@ public class OrganizationUpdateVo extends LogAuditBaseReq<OrganizationSelectResV
     private Long organizationId;
 
     @ApiModelProperty(value = "状态", required = true)
+    @IgnoreLogField
     private Long status;
 
     @NotNull(message = "{OrganizationInsertVo.organizationName.notNull}")

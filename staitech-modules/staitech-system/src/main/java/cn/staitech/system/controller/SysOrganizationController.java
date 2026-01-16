@@ -61,7 +61,6 @@ public class SysOrganizationController {
     @RequiresPermissions("system:organization:query")
     @ApiOperation(value = "查询机构信息")
     @PostMapping("/selectList")
-    @EncryptResponse
     public R<PageResponse<OrganizationSelectResVo>> selectList(@Validated @RequestBody OrganizationSelectVo req) {
         PageHelper.startPage(req.getPageNum(), req.getPageSize()).setReasonable(true);
         List<OrganizationSelectResVo> organizationList = organizationService.selectList(req);
