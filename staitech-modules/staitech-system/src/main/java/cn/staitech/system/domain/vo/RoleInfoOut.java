@@ -1,5 +1,6 @@
 package cn.staitech.system.domain.vo;
 
+import cn.staitech.common.core.annotation.Excel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -14,6 +15,10 @@ import java.util.List;
 @AllArgsConstructor
 @Data
 public class RoleInfoOut {
+    @ApiModelProperty(value = "角色状态（0正常 1停用）")
+    @Excel(name = "角色状态", readConverterExp = "0=正常,1=停用")
+    private String status;
+
     @ApiModelProperty("模块id")
     private Long moduleId;
 
