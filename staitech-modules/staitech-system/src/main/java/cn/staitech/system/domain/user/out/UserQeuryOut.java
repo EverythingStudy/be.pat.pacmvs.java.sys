@@ -15,10 +15,13 @@ import java.util.List;
 @Data
 public class UserQeuryOut {
     @ApiModelProperty("角色列表数据")
+    @IgnoreLogField
     private List<SysRole> roles;
     @ApiModelProperty("用户数据")
+    @IgnoreLogField
     private SysUser userInfo;
     @ApiModelProperty("角色")
+    @IgnoreLogField
     private List<Long> roleIds;
 
     /** 帐号状态（0正常 1停用） */
@@ -36,8 +39,8 @@ public class UserQeuryOut {
     @ApiModelProperty(value = "姓名")
     private String nickName;
 
+
     @LogFieldEnumConvert(enumClass = GenderEnum.class, valueField = LogFieldConvertConstants.CODE, convertField = LogFieldConvertConstants.INFO)
-    @ApiModelProperty(value = "用户性别", notes = "0=男,1=女")
     private String sex;
 
     @ApiModelProperty(value = "手机号码")

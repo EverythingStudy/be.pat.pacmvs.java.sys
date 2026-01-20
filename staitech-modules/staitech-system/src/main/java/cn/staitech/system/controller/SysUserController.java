@@ -176,7 +176,7 @@ public class SysUserController extends BaseController {
             List<Long> longs = userService.selectRoleByUser(userId);
             sysUser.setRoleIds(longs.stream().toArray(Long[]::new));
             resp.setUserInfo(sysUser);
-            BeanUtils.copyProperties(resp.getUserInfo(), resp);
+            BeanUtils.copyProperties(sysUser, resp);
         }
         resp.setPassword("***");//日志记录用没啥实际意义不参与持久化
         return R.ok(resp);
