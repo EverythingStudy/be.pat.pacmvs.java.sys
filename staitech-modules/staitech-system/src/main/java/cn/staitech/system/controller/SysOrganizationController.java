@@ -93,7 +93,7 @@ public class SysOrganizationController {
     @ApiOperation(value = "删除机构信息",tags = "I18n")
     @RequiresPermissions("system:organization:remove")
     @PostMapping("/delete")
-    @LogAudit(deleteBusiness = false)
+    @LogAudit(deleteBusiness = true)
     @ApiImplicitParams({@ApiImplicitParam(name = "organizationId", value = "机构id", required = true, dataType = "Long", paramType = "query")})
     public R<String> delete(@RequestBody DeleteOrganizationReq req) throws ParseException {
         organizationService.delete(req.getOrganizationId());
