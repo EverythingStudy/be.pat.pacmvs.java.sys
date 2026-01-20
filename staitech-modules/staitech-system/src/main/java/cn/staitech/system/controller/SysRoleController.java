@@ -165,7 +165,7 @@ public class SysRoleController extends BaseController {
     @RequiresPermissions("system:role:remove")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.DELETE)
     @PostMapping("/del")
-    @LogAudit
+    @LogAudit(deleteBusiness = true)
     public R<Integer> remove(@RequestBody DelRoleReq req) {
         return R.ok(roleService.deleteRoleById(req.getRoleId()), MessageSource.M("OPERATE_SUCCEED"));
     }

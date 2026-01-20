@@ -10,8 +10,6 @@ import cn.staitech.system.utils.LogFieldConvertConstants;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Size;
 
 @Data
 public class DelRoleReq extends LogAuditBaseReq<RoleInfoOut> {
@@ -30,8 +28,6 @@ public class DelRoleReq extends LogAuditBaseReq<RoleInfoOut> {
      * 权限标识
      */
     @ApiModelProperty(value = "权限标识(必填，只允许输入字母和数字)", required = true)
-    @NotBlank(message = "权限标识不能为空")
-    @Size(min = 0, max = 100, message = "权限标识长度不能超过100个字符")
     private String roleKey;
     /**
      * 角色级别
@@ -43,6 +39,5 @@ public class DelRoleReq extends LogAuditBaseReq<RoleInfoOut> {
      * 角色描述
      */
     @ApiModelProperty(value = "角色描述")
-    @Size(min = 0, max = 50, message = "角色描述长度过长")
     private String remark;
 }

@@ -22,6 +22,6 @@ public class RoleChangeStatusReq extends LogAuditBaseReq<RoleInfoOut> {
 
     @ApiModelProperty(value = "角色状态（0正常 1停用）")
     @Excel(name = "角色状态", readConverterExp = "0=正常,1=停用")
-    @LogFieldEnumConvert(enumClass = RoleStatus.class, valueField = LogFieldConvertConstants.CODE, convertField = LogFieldConvertConstants.MSG)
+    @LogFieldEnumConvert(enumClass = RoleStatus.class, valueField = LogFieldConvertConstants.CODE, convertField = LogFieldConvertConstants.INFO)
     private String status;
 }
