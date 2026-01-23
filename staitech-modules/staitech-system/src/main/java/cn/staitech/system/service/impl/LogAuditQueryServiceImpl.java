@@ -20,7 +20,6 @@ import cn.staitech.system.service.LogAuditQueryService;
 import com.alibaba.excel.EasyExcel;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.github.pagehelper.PageHelper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -130,7 +129,11 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
 
     @Override
     public PageResponse<LogAuditPageQueryResp> selectAll(LogAuditPageQueryReq req) {
-        PageHelper.startPage(req.getPageNum(), req.getPageSize());
+        // 查询总数量
+        long total = this.baseMapper.count(req);
+        // 分页查询
+        Integer offset = (req.getPageNum() - 1) * req.getPageSize();
+        req.setOffset(offset);
         List<LogAuditPageQueryResp> result = this.baseMapper.selectAll(req);
         if (!CollectionUtils.isEmpty(result)) {
             for (LogAuditPageQueryResp resp : result) {
@@ -194,7 +197,14 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
                 }
             }
         }
-        return PageResponse.buildPageResponse(result);
+        PageResponse<LogAuditPageQueryResp> resp = new PageResponse<>();
+        resp.setPageNum(req.getPageNum());
+        resp.setPageSize(req.getPageSize());
+        resp.setTotal(total);
+        resp.setList(result);
+        long totalPages = (total + req.getPageSize() - 1) / req.getPageSize();
+        resp.setPages(totalPages);
+        return resp;
     }
 
     @Override

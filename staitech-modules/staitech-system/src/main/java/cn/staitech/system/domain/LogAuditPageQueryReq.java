@@ -65,4 +65,8 @@ public class LogAuditPageQueryReq extends PageRequest {
      * 机构ID
      */
     private Long organizationId;
+    /**
+     * 分页下标
+     */
+    private Integer offset;
 }

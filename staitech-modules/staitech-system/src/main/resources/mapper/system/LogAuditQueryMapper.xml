@@ -146,5 +146,78 @@
             <include refid="whereConditions"/>
         </if>
         ORDER BY a.log_audit_id DESC
+        LIMIT #{pageSize} OFFSET #{offset}
+    </select>
+    <select id="count" resultType="java.lang.Long">
+        <if test="operationObject != null and operationObject != ''">
+            WITH candidate_ids AS (
+            SELECT
+            log_audit_id
+            FROM
+            sys_log_audit
+            <include refid="whereConditions"/>
+            AND ( operation_objects :: TEXT LIKE concat('%', #{operationObject}, '%') OR change_data :: TEXT LIKE concat('%', #{operationObject}, '%') )
+            )
+        </if>
+
+        SELECT
+            count(a.log_audit_id)
+        FROM
+        sys_log_audit a
+
+        <if test="operationObject != null and operationObject != ''">
+            JOIN
+            (
+            WITH RECURSIVE change_data_cte AS (
+            SELECT
+            a.log_audit_id,
+            change_field,
+            operation_objects
+            FROM
+            sys_log_audit a JOIN candidate_ids b ON a.log_audit_id = b.log_audit_id,
+            jsonb_array_elements ( change_data -> 'changeFields' ) AS change_field
+            WHERE
+            change_data ->> 'changeFields' IS NOT NULL
+            AND jsonb_array_length ( change_data -> 'changeFields' ) > 0
+            UNION ALL
+            SELECT
+            log_audit_id,
+            child_change_field AS change_field,
+            child -> 'operationObjects' AS operation_objects
+            FROM
+            change_data_cte,
+            jsonb_array_elements ( change_field -> 'children' ) AS child,
+            jsonb_array_elements ( child -> 'changeFields' ) AS child_change_field
+            WHERE
+            change_field ->> 'children' IS NOT NULL
+            ) SELECT DISTINCT
+            log_audit_id
+            FROM
+            change_data_cte,
+            jsonb_array_elements ( operation_objects ) AS operation_object
+            WHERE
+            operation_object ->> 'name' LIKE concat('%', #{operationObject}, '%')
+            OR operation_object ->> 'nameEn' LIKE concat('%', #{operationObject}, '%')
+            OR operation_object ->> 'value' LIKE concat('%', #{operationObject}, '%')
+            OR operation_object ->> 'valueEn' LIKE concat('%', #{operationObject}, '%')
+            UNION ALL
+            SELECT DISTINCT
+            a.log_audit_id
+            FROM
+            sys_log_audit a JOIN candidate_ids b ON a.log_audit_id = b.log_audit_id,
+            jsonb_array_elements ( operation_objects ) AS operation_object
+            WHERE
+            ( change_data ->> 'changeFields' IS NULL OR jsonb_array_length ( change_data -> 'changeFields' ) = 0 )
+            AND ( operation_object ->> 'name' LIKE concat('%', #{operationObject}, '%')
+            OR operation_object ->> 'nameEn' LIKE concat('%', #{operationObject}, '%')
+            OR operation_object ->> 'value' LIKE concat('%', #{operationObject}, '%')
+            OR operation_object ->> 'valueEn' LIKE concat('%', #{operationObject}, '%') )
+            ) cte
+            ON a.log_audit_id = cte.log_audit_id
+        </if>
+
+        <if test="operationObject == null or operationObject == ''">
+            <include refid="whereConditions"/>
+        </if>
     </select>
 </mapper>

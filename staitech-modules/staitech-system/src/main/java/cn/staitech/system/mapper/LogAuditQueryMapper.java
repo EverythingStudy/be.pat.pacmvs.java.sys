@@ -18,4 +18,6 @@ import java.util.List;
 public interface LogAuditQueryMapper extends BaseMapper<LogAuditObj> {
 
     List<LogAuditPageQueryResp> selectAll(LogAuditPageQueryReq req);
+
+    long count(LogAuditPageQueryReq req);
 }
