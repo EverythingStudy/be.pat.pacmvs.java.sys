@@ -1,5 +1,6 @@
 package cn.staitech.common.core.domain;
 
+import com.github.pagehelper.Page;
 import io.swagger.annotations.ApiModelProperty;
 
 import java.util.List;
@@ -78,5 +79,18 @@ public class PageResponse<T> {
 
     public void setPages(long pages) {
         this.pages = pages;
+    }
+
+    public static <T> PageResponse<T> buildPageResponse(List<T> list) {
+        PageResponse<T> resp = new PageResponse<>();
+        if (list instanceof Page) {
+            Page<T> page = (Page<T>) list;
+            resp.setPageNum(page.getPageNum());
+            resp.setPageSize(page.getPageSize());
+            resp.setTotal(page.getTotal());
+            resp.setList(list);
+            resp.setPages(page.getPages());
+        }
+        return resp;
     }
 }
