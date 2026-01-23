@@ -515,11 +515,12 @@ public class SysRoleServiceImpl implements ISysRoleService {
     public R<RoleInfoOut> getInfoById(Long roleId) {
         log.info("根据id获得角色详情接口开始：");
         SysRole sysRole = roleMapper.selectRoleById(roleId);
-        if(ObjectUtil.isEmpty(sysRole)){
 
-        }
         RoleInfoOut resp = new RoleInfoOut();
         BeanUtils.copyProperties(sysRole, resp);
+        if(!ObjectUtil.isEmpty(sysRole)){
+            resp.setRoleLevelName(ROLE_LEVEL.get(sysRole.getRoleLevel()));
+        }
         List<SysMenu> menuList = menuMapper.getMenuList(roleId);
         List<Long> retData = new ArrayList<>();
         if(CollectionUtils.isNotEmpty(menuList)){

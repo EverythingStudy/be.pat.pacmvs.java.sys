@@ -13,7 +13,6 @@ import cn.staitech.common.core.web.page.TableDataInfo;
 import cn.staitech.common.log.annotation.Log;
 import cn.staitech.common.log.enums.BusinessType;
 import cn.staitech.common.security.annotation.RequiresPermissions;
-import cn.staitech.common.security.utils.SecurityUtils;
 import cn.staitech.sft.logaudit.annotation.EncryptResponse;
 import cn.staitech.sft.logaudit.annotation.LogAudit;
 import cn.staitech.system.api.domain.SysRole;
@@ -27,12 +26,10 @@ import cn.staitech.system.domain.vo.SysRoleQueryVO;
 import cn.staitech.system.domain.vo.SysRoleUpdateVO;
 import cn.staitech.system.service.ISysRoleService;
 import cn.staitech.system.service.ISysUserService;
-import cn.staitech.system.utils.LanguageUtils;
 import cn.staitech.system.utils.MessageSource;
 import cn.staitech.system.utils.PageMaster;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import springfox.documentation.annotations.ApiIgnore;
@@ -148,7 +145,7 @@ public class SysRoleController extends BaseController {
     @RequiresPermissions("system:role:status")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/changeStatus")
-    @LogAudit
+    @LogAudit(compareField = true)
     public R<Integer> changeStatus(@RequestBody RoleChangeStatusReq req) {
         SysRole role = roleService.selectRoleById(req.getRoleId());
         req.setOperationObjectValue(Constants.ROLE_CODE, role.getRoleSort());
@@ -165,10 +162,8 @@ public class SysRoleController extends BaseController {
     @RequiresPermissions("system:role:remove")
     @Log(title = "系统管理", menu = "系统管理", subMenu = "角色管理", businessType = BusinessType.DELETE)
     @PostMapping("/del")
+    @LogAudit(deleteBusiness = true)
     public R<Integer> remove(@RequestBody DelRoleReq req) {
-        SysRole role = roleService.selectRoleById(req.getRoleId());
-        req.setOperationObjectValue(Constants.ROLE_CODE, role.getRoleSort());
-        req.setOperationObjectValue(Constants.ROLE_NAME, role.getRoleName());
         return R.ok(roleService.deleteRoleById(req.getRoleId()), MessageSource.M("OPERATE_SUCCEED"));
     }
 

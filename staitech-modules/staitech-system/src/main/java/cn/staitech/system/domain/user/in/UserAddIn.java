@@ -4,7 +4,10 @@ import cn.staitech.common.core.annotation.Excel;
 import cn.staitech.common.core.web.domain.BaseEntity;
 import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
 import cn.staitech.sft.logaudit.annotation.LogFieldDBConvert;
+import cn.staitech.sft.logaudit.annotation.LogFieldEnumConvert;
 import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
+import cn.staitech.system.enums.GenderEnum;
+import cn.staitech.system.enums.OrganizationStatusEnum;
 import cn.staitech.system.mapper.SysOrganizationMapper;
 import cn.staitech.system.mapper.SysRoleMapper;
 import cn.staitech.system.utils.LogFieldConvertConstants;
@@ -86,6 +89,7 @@ public class UserAddIn extends LogAuditBaseReq {
     @ApiModelProperty(value = "用户性别", notes = "0=男,1=女")
     @Excel(name = "用户性别", readConverterExp = "0=男,1=女,2=未知")
     @NotNull(message = "{UserAddIn.sex.notNull}")
+    @LogFieldEnumConvert(enumClass = GenderEnum.class, valueField = LogFieldConvertConstants.CODE, convertField = LogFieldConvertConstants.INFO)
     private String sex;
 
     /**

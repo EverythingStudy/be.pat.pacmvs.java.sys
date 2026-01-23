@@ -1,5 +1,12 @@
 package cn.staitech.system.domain.vo;
 
+import cn.staitech.common.core.annotation.Excel;
+import cn.staitech.common.core.enums.RoleStatus;
+import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
+import cn.staitech.sft.logaudit.annotation.LogFieldDBConvert;
+import cn.staitech.sft.logaudit.annotation.LogFieldEnumConvert;
+import cn.staitech.system.mapper.SysMenuMapper;
+import cn.staitech.system.utils.LogFieldConvertConstants;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -14,13 +21,20 @@ import java.util.List;
 @AllArgsConstructor
 @Data
 public class RoleInfoOut {
+    @ApiModelProperty(value = "角色状态（0正常 1停用）")
+    @Excel(name = "角色状态", readConverterExp = "0=正常,1=停用")
+    @LogFieldEnumConvert(enumClass = RoleStatus.class, valueField = LogFieldConvertConstants.CODE, convertField = LogFieldConvertConstants.INFO)
+    private String status;
+
     @ApiModelProperty("模块id")
+    @IgnoreLogField
     private Long moduleId;
 
     /**
      * 角色ID
      */
     @ApiModelProperty(value = "角色ID")
+    @IgnoreLogField
     private Long roleId;
 
     /**
@@ -49,6 +63,7 @@ public class RoleInfoOut {
      * 角色级别
      */
     @ApiModelProperty(value = "角色级别")
+    @IgnoreLogField
     private Integer roleLevel;
 
     /**
@@ -60,6 +75,7 @@ public class RoleInfoOut {
     /**
      * 功能权限
      */
+    @LogFieldDBConvert(mapper = SysMenuMapper.class, convertField = LogFieldConvertConstants.MENU_NAME)
     @ApiModelProperty(value = "功能权限", required = true)
     private List<Long> menuIds;
 

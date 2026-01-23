@@ -176,7 +176,7 @@ public class SysUserController extends BaseController {
             List<Long> longs = userService.selectRoleByUser(userId);
             sysUser.setRoleIds(longs.stream().toArray(Long[]::new));
             resp.setUserInfo(sysUser);
-            BeanUtils.copyProperties(resp.getUserInfo(), resp);
+            BeanUtils.copyProperties(sysUser, resp);
         }
         resp.setPassword("***");//日志记录用没啥实际意义不参与持久化
         return R.ok(resp);
@@ -254,10 +254,11 @@ public class SysUserController extends BaseController {
     /**
      * 修改密码
      */
-    @ApiOperation(value = "修改密码2.0", notes = "密码修改-wudi")
+    @ApiOperation(value = "修改密码2.0", notes = "密码修改-wudi", tags = "I18n")
     //@RequiresPermissions("system:user:resetpwd")
     @Log(title = "修改密码", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PostMapping("/updatePwd")
+    @LogAudit
     public R updatePwd(@RequestBody @Validated PassWordUpdateIn req) {
         return userService.updatePwd(req);
     }

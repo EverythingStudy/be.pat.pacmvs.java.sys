@@ -7,15 +7,20 @@ import org.apache.commons.lang3.StringUtils;
  * @data 2023/5/30 11:14
  */
 public enum OrganizationStatusEnum {
-    status_0(0L,"启用"),
-    status_1(1L,"禁用");
+
+    status_0(0L,"启用","normal"),
+    status_1(1L,"停用","disabled");
 
     private Long value;
     private String label;
-    OrganizationStatusEnum(Long value, String label) {
+    private String labelEn;
+
+    OrganizationStatusEnum(long value, String label, String labelEn) {
         this.label = label;
         this.value = value;
+        this.labelEn = labelEn;
     }
+
     public static String getOrganizationByValue(Long value) {
 
         if (value == null) {
@@ -36,5 +41,9 @@ public enum OrganizationStatusEnum {
 
     public String label() {
         return label;
+    }
+
+    public String getLabelEn() {
+        return labelEn;
     }
 }

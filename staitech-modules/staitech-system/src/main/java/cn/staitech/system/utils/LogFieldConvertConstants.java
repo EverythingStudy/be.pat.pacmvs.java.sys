@@ -27,6 +27,7 @@ public class LogFieldConvertConstants {
      * msg
      */
     public static final String MSG = "msg";
+    public static final String VALUE = "value";
     /**
      * msg
      */
@@ -36,6 +37,7 @@ public class LogFieldConvertConstants {
      * info
      */
     public static final String INFO = "info";
+    public static final String LABEL = "label";
     /**
      * equipmentName
      */
@@ -51,3 +53,4 @@ public class LogFieldConvertConstants {
     public static final String ORGANIZATION_NAME="organizationName";
 
 }
+

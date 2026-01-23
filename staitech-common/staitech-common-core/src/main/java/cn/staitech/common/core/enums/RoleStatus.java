@@ -11,32 +11,40 @@ import org.apache.commons.lang3.StringUtils;
  * @Date ：2023/5/29 星期一 17:36
  */
 public enum RoleStatus {
-    OK(0, "启用"),
-    DISABLE(1, "禁用");
+    OK("0", "启用","normal"),
+    DISABLE("1", "禁用","disabled");
 
-    private final int code;
+    private final String code;
     private final String info;
+    private String infoEn;
 
-    RoleStatus(int code, String info) {
+    RoleStatus(String code, String info ,String infoEn) {
         this.code = code;
         this.info = info;
+        this.infoEn = infoEn;
     }
 
-    public static String getInfoByCode(Integer code) {
+
+    public static String getInfoByCode(String code) {
         if (code == null) {
             return StringUtils.EMPTY;
         }
         for (RoleStatus item : RoleStatus.values()) {
-            if (item.code == code) {
+            if (item.code.equals(code)) {
                 return item.info;
             }
         }
         return StringUtils.EMPTY;
     }
 
-    public int getCode() {
+    public String getInfoEn() {
+        return infoEn;
+    }
+
+    public String getCode() {
         return code;
     }
+
     public String getInfo() {
         return info;
     }
