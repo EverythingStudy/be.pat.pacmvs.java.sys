@@ -115,7 +115,7 @@ public enum OperationTypeEnum {
     /**
      * 删除测量
      */
-    MODIFY_MEASUREMENT_28(28, "删除测量", "Delete Measurement"),
+    DELETE_MEASUREMENT_28(28, "删除测量", "Delete Measurement"),
     /**
      * 下载
      */
