@@ -11,7 +11,7 @@ UPDATE `pathmedics`.`sys_menu` SET `menu_name_en` = 'Roles' WHERE `menu_id` = 6;
 UPDATE `pathmedics`.`sys_menu` SET `menu_name_en` = 'Facilities' WHERE `menu_id` = 8;
 UPDATE `pathmedics`.`sys_menu` SET `menu_name_en` = 'Digital Viewing' WHERE `menu_id` = 651;
 UPDATE `pathmedics`.`sys_menu` SET `menu_name_en` = 'Projects' WHERE `menu_id` = 652;
-UPDATE `pathmedics`.`sys_menu` SET `menu_name_en` = 'Image Config' WHERE `menu_id` = 654;
+UPDATE `pathmedics`.`sys_menu` SET `menu_name_en` = 'Image Config.' WHERE `menu_id` = 654;
 UPDATE `pathmedics`.`sys_menu` SET `menu_name_en` = 'User Config' WHERE `menu_id` = 663;
 UPDATE `pathmedics`.`sys_menu` SET `menu_name_en` = 'Recycle Bin' WHERE `menu_id` = 670;
 UPDATE `pathmedics`.`sys_menu` SET `menu_name_en` = 'Images' WHERE `menu_id` = 681;
