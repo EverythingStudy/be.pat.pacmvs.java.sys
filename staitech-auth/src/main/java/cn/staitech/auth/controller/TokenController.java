@@ -103,7 +103,7 @@ public class TokenController {
     public R<?> logout(HttpServletRequest request) {
 
         String token = SecurityUtils.getToken(request);
-        LoginUser loginUser = SecurityUtils.getLoginUser();
+        LoginUser loginUser = tokenService.getLoginUser(request);
         if (StringUtils.isNotEmpty(token)) {
             String username = JwtUtils.getUserName(token);
             // 删除用户缓存记录
