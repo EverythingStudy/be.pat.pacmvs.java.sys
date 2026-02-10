@@ -67,6 +67,8 @@ public interface SysRoleMapper extends BaseMapper<SysRole> {
      */
     SysRole checkRoleNameUnique(String roleName);
 
+    SysRole checkRoleNameEnUnique(String roleNameEn);
+
     /**
      * 校验角色权限是否唯一
      *
@@ -108,4 +110,6 @@ public interface SysRoleMapper extends BaseMapper<SysRole> {
     int deleteRoleByIds(Long[] roleIds);
 
     List<Long> selectRoleByUser(Long userId);
+
+
 }

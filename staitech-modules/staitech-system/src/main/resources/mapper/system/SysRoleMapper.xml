@@ -116,6 +116,7 @@
         insert into sys_role(
         <if test="roleId != null and roleId != 0">role_id,</if>
         <if test="roleName != null and roleName != ''">role_name,</if>
+        <if test="roleNameEn != null and roleNameEn != ''">role_name_en,</if>
         <if test="roleKey != null and roleKey != ''">role_key,</if>
         <if test="roleSort != null and roleSort != ''">role_sort,</if>
         <if test="roleLevel != null and roleLevel != ''">role_level,</if>
@@ -127,6 +128,7 @@
         )values(
         <if test="roleId != null and roleId != 0">#{roleId},</if>
         <if test="roleName != null and roleName != ''">#{roleName},</if>
+        <if test="roleNameEn != null and roleNameEn != ''">#{roleNameEn},</if>
         <if test="roleKey != null and roleKey != ''">#{roleKey},</if>
         <if test="roleSort != null and roleSort != ''">#{roleSort},</if>
         <if test="roleLevel != null and roleLevel != ''">#{roleLevel},</if>
@@ -142,6 +144,7 @@
         update sys_role
         <set>
             <if test="roleName != null and roleName != ''">role_name = #{roleName},</if>
+            <if test="roleNameEn != null and roleNameEn != ''">role_name_en = #{roleNameEn},</if>
             <if test="roleKey != null and roleKey != ''">role_key = #{roleKey},</if>
             <if test="remark != null">remark = #{remark},</if>
             <if test="roleLevel != null">role_level = #{roleLevel},</if>
@@ -168,6 +171,12 @@
         select role_id
         from sys_user_role
         where user_id = #{userId}
+    </select>
+    <select id="checkRoleNameEnUnique" parameterType="String" resultMap="SysRoleResult">
+        <include refid="selectRoleVo"/>
+        where r.role_name_en=#{roleName}
+        and r.del_flag = '0'
+        limit 1
     </select>
 
 </mapper> 

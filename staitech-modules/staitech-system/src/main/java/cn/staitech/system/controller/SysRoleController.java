@@ -26,6 +26,7 @@ import cn.staitech.system.domain.vo.SysRoleQueryVO;
 import cn.staitech.system.domain.vo.SysRoleUpdateVO;
 import cn.staitech.system.service.ISysRoleService;
 import cn.staitech.system.service.ISysUserService;
+import cn.staitech.system.utils.LanguageUtils;
 import cn.staitech.system.utils.MessageSource;
 import cn.staitech.system.utils.PageMaster;
 import io.swagger.annotations.Api;
@@ -123,17 +124,16 @@ public class SysRoleController extends BaseController {
         SysRole sysRole = new SysRole();
         BeanUtils.copyProperties(role, sysRole);
         SysRole roleById = roleService.selectRoleById(sysRole.getRoleId());
+        String roleNameI18n = LanguageUtils.isEn() ? role.getRoleNameEn() : role.getRoleName();
         if (ObjectUtil.isNull(roleById)) {
-            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("ERROR_NO_DATA")));
+            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(roleNameI18n).concat("'").concat(MessageSource.M("ERROR_NO_DATA")));
         }
         if (!roleService.checkRoleNameUnique(sysRole)) {
-            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_HAD")));
+            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(roleNameI18n).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_HAD")));
         }
         if (!roleService.checkRoleKeyUnique(sysRole)) {
-            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_CODE_HAD")));
+            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(roleNameI18n).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_CODE_HAD")));
         }
-//        role.setOperationObjectValue(Constants.ROLE_CODE, sysRole.getRoleSort());
-//        role.setOperationObjectValue(Constants.ROLE_NAME, sysRole.getRoleName());
         return R.ok(roleService.updateRole(sysRole), MessageSource.M("OPERATE_SUCCEED"));
     }
 
@@ -148,8 +148,9 @@ public class SysRoleController extends BaseController {
     @LogAudit(compareField = true)
     public R<Integer> changeStatus(@RequestBody RoleChangeStatusReq req) {
         SysRole role = roleService.selectRoleById(req.getRoleId());
+        String roleNameI18n = LanguageUtils.isEn() ? role.getRoleNameEn() : role.getRoleName();
         req.setOperationObjectValue(Constants.ROLE_CODE, role.getRoleSort());
-        req.setOperationObjectValue(Constants.ROLE_NAME, role.getRoleName());
+        req.setOperationObjectValue(Constants.ROLE_NAME, roleNameI18n);
         return R.ok(roleService.updateRoleStatus(req.getRoleId()), MessageSource.M("OPERATE_SUCCEED"));
     }
 

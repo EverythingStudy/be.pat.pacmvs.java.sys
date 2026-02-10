@@ -179,7 +179,12 @@ public class SysRoleServiceImpl implements ISysRoleService {
     @Override
     public boolean checkRoleNameUnique(SysRole role) {
         Long roleId = StringUtils.isNull(role.getRoleId()) ? -1L : role.getRoleId();
-        SysRole info = roleMapper.checkRoleNameUnique(role.getRoleName());
+        SysRole info = null;
+        if (LanguageUtils.isEn()) {
+            info = roleMapper.checkRoleNameEnUnique(role.getRoleNameEn());
+        } else {
+            info = roleMapper.checkRoleNameUnique(role.getRoleName());
+        }
         if (StringUtils.isNotNull(info) && info.getRoleId().longValue() != roleId.longValue()) {
             return FALSE;
         }
@@ -251,11 +256,13 @@ public class SysRoleServiceImpl implements ISysRoleService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public int insertRole(SysRole role) {
-        if (!role.getRoleName().matches(VERIFY_CHINESE)) {
-            throw new ServiceException(MessageSource.M("ADD_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("ADD_SYS_ROLE_ERROR")));
-        }
-        if (!role.getRoleKey().matches(VERIFY_LETTER_NUMBER)) {
-            throw new ServiceException(MessageSource.M("ADD_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("ADD_SYS_ROLE_ERROR_VAL")));
+        if(!LanguageUtils.isEn()) {
+            if (!role.getRoleName().matches(VERIFY_CHINESE)) {
+                throw new ServiceException(MessageSource.M("ADD_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("ADD_SYS_ROLE_ERROR")));
+            }
+            if (!role.getRoleKey().matches(VERIFY_LETTER_NUMBER)) {
+                throw new ServiceException(MessageSource.M("ADD_SYS_ROLE").concat("'").concat(role.getRoleName()).concat("'").concat(MessageSource.M("ADD_SYS_ROLE_ERROR_VAL")));
+            }
         }
 
         // 设置角色编号

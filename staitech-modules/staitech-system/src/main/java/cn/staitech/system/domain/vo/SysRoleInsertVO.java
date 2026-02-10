@@ -41,6 +41,8 @@ public class SysRoleInsertVO extends LogAuditBaseReq implements Serializable {
     @Size(min = 0, max = 500, message = "{SysRoleInsertVO.roleName.length}")
     private String roleName;
 
+    private String roleNameEn;
+
     /**
      * 权限标识
      */

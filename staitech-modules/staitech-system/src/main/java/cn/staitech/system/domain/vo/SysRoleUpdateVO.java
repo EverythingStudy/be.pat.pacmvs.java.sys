@@ -54,6 +54,8 @@ public class SysRoleUpdateVO extends LogAuditBaseReq<RoleInfoOut> implements Ser
     @Size(min = 0, max = 500, message = "{SysRoleInsertVO.roleName.length}")
     private String roleName;
 
+    private String roleNameEn;
+
     /**
      * 权限标识
      */
