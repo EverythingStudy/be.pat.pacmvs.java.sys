@@ -154,6 +154,9 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
                     if (resp.getModuleId() == -1) {
                         resp.setModuleName("个人中心");
                         resp.setModuleNameEn("User Center");
+                    } else if (resp.getModuleId() == -3) {
+                        resp.setModuleName("首页");
+                        resp.setModuleNameEn("Home Page");
                     } else {
                         SysMenu menu = this.menuMapper.selectById(resp.getModuleId());
                         if (menu != null) {
@@ -169,6 +172,9 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
                     } else if (resp.getPageId() == -2) {
                         resp.setPageName("密码管理");
                         resp.setPageNameEn("Password Management");
+                    } else if (resp.getPageId() == -3) {
+                        resp.setPageName("首页");
+                        resp.setPageNameEn("Home Page");
                     } else {
                         SysMenu menu = this.menuMapper.selectById(resp.getPageId());
                         if (menu != null) {
