@@ -657,8 +657,6 @@ public class SysUserServiceImpl implements ISysUserService {
             }
 
         }
-        req.setOperationObjectValue(Constants.USER_CODE, user.getUserCode()+"");
-        req.setOperationObjectValue(Constants.USER_NAME, user.getUserName());
         return R.ok();
     }
 

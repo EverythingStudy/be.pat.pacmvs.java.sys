@@ -105,7 +105,7 @@
             <if test="phoneNumber != null and phoneNumber != ''">
                 AND o.phone_number like concat('%', #{phoneNumber}, '%')
             </if>
-            <if test="status != null and status != 0">
+            <if test="status != null">
                 AND o.status like concat('%', #{status}, '%')
             </if>
             <if test="createTimeParams != null">
