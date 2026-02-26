@@ -5,6 +5,7 @@ import cn.staitech.common.core.constant.Constants;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.core.exception.ServiceException;
 import cn.staitech.common.core.utils.PageUtils;
+import cn.staitech.common.core.utils.StringUtils;
 import cn.staitech.common.core.utils.bean.BeanUtils;
 import cn.staitech.common.core.utils.poi.ExcelUtil;
 import cn.staitech.common.core.web.controller.BaseController;
@@ -29,6 +30,7 @@ import cn.staitech.system.service.ISysUserService;
 import cn.staitech.system.utils.LanguageUtils;
 import cn.staitech.system.utils.MessageSource;
 import cn.staitech.system.utils.PageMaster;
+import cn.staitech.system.utils.StringValidator;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
@@ -94,6 +96,9 @@ public class SysRoleController extends BaseController {
     @PostMapping("/add")
     @LogAudit
     public R<Integer> add(@Validated @RequestBody SysRoleInsertVO role) {
+        if(StringUtils.isEmpty(role.getRoleName()) || StringUtils.isEmpty(role.getRoleNameEn())) {
+            throw new ServiceException(MessageSource.M("SysRole.roleName.NotBlank"));
+        }
         SysRole sysRole = new SysRole();
         BeanUtils.copyProperties(role, sysRole);
         if (!roleService.checkRoleNameUnique(sysRole)) {

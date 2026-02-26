@@ -3,8 +3,8 @@ package cn.staitech.system.enums;
 public enum GenderEnum {
 
 
-    male("0", "男", "male"),
-    woman("1", "女", "woman");
+    male("0", "男", "Male"),
+    woman("1", "女", "Female");
 
     private final String code;
     private final String info;

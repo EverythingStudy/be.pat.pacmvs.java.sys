@@ -50,8 +50,6 @@ public class SysRoleUpdateVO extends LogAuditBaseReq<RoleInfoOut> implements Ser
      */
     @ApiModelProperty(value = "角色名称(必填，只允许输入汉字，限制15个字)", required = true)
     @Excel(name = "角色名称")
-    @NotBlank(message = "{SysRoleInsertVO.roleName.notNull}")
-    @Size(min = 0, max = 500, message = "{SysRoleInsertVO.roleName.length}")
     private String roleName;
 
     private String roleNameEn;

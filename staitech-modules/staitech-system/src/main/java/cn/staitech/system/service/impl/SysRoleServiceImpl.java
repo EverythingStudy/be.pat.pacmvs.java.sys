@@ -21,6 +21,7 @@ import cn.staitech.system.service.ISysMenuService;
 import cn.staitech.system.service.ISysRoleService;
 import cn.staitech.system.utils.LanguageUtils;
 import cn.staitech.system.utils.MessageSource;
+import cn.staitech.system.utils.StringValidator;
 import cn.staitech.system.utils.SysRoleUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
@@ -75,8 +76,13 @@ public class SysRoleServiceImpl implements ISysRoleService {
     public List<SysRole> selectRoleList(SysRoleQueryVO role) {
         List<SysRole> roleList = roleMapper.selectRoleList(role);
         roleList.forEach(o -> {
-            o.setRoleLevelName(ROLE_LEVEL.get(o.getRoleLevel()));
-            o.setStatusName(ROLE_STATUS.get(o.getStatus()));
+            if(LanguageUtils.isEn()) {
+                o.setRoleLevelName(ROLE_LEVEL_EN.get(o.getRoleLevel()));
+                o.setStatusName(ROLE_STATUS_EN.get(o.getStatus()));
+            } else {
+                o.setRoleLevelName(ROLE_LEVEL.get(o.getRoleLevel()));
+                o.setStatusName(ROLE_STATUS.get(o.getStatus()));
+            }
         });
         return roleList;
     }
@@ -178,11 +184,20 @@ public class SysRoleServiceImpl implements ISysRoleService {
      */
     @Override
     public boolean checkRoleNameUnique(SysRole role) {
+        //中文和英文校验逻辑分开，防止中文和英文同名冲突 中文前端给的15 英文50
         Long roleId = StringUtils.isNull(role.getRoleId()) ? -1L : role.getRoleId();
         SysRole info = null;
         if (LanguageUtils.isEn()) {
+            boolean validForVarchar = StringValidator.isValidForVarchar(role.getRoleNameEn(), 50);
+            if (!validForVarchar) {
+                throw new ServiceException(MessageSource.M("SysRole.roleName.Size"));
+            }
             info = roleMapper.checkRoleNameEnUnique(role.getRoleNameEn());
         } else {
+            boolean validForVarchar = StringValidator.isValidForVarchar(role.getRoleName(), 15);
+            if (!validForVarchar) {
+                throw new ServiceException(MessageSource.M("SysRole.roleName.Size"));
+            }
             info = roleMapper.checkRoleNameUnique(role.getRoleName());
         }
         if (StringUtils.isNotNull(info) && info.getRoleId().longValue() != roleId.longValue()) {

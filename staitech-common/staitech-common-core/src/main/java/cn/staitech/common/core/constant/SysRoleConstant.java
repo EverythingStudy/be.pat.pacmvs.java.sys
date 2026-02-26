@@ -20,10 +20,23 @@ public class SysRoleConstant {
             .build();
 
     /**
+     * 角色级别：0系统级别，1专题级别
+     */
+    public static final Map<Integer, String> ROLE_LEVEL_EN = new ImmutableMap.Builder<Integer, String>()
+            .put(0, "Local Level")
+            .put(1, "Facility Admin")
+            .build();
+
+    /**
      * 角色状态名称（0启用 1禁用）
      */
     public static final Map<String, String> ROLE_STATUS = new ImmutableMap.Builder<String, String>()
             .put("0", "启用")
             .put("1", "禁用")
+            .build();
+
+    public static final Map<String, String> ROLE_STATUS_EN = new ImmutableMap.Builder<String, String>()
+            .put("0", "Enable")
+            .put("1", "Disable")
             .build();
 }
