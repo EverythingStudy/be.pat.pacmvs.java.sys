@@ -189,7 +189,7 @@ public class SysUserController extends BaseController {
     @RequiresPermissions("system:user:add")
     @Log(title = "新增", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.INSERT)
     @PostMapping
-    @LogAudit
+    @LogAudit(compareField = true)
     public R add(@Validated @RequestBody UserAddIn user) throws Exception {
         return userService.insertUserExt(user);
     }

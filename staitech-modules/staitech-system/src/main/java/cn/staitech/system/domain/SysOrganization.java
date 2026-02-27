@@ -1,6 +1,7 @@
 package cn.staitech.system.domain;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -58,6 +59,7 @@ public class SysOrganization {
     private Long delFlag;
 
     @ApiModelProperty(value = "创建时间")
+    @TableField(exist = false)
     private Map<String, Object> createTimeParams;
 
     @ApiModelProperty("创建时间")
