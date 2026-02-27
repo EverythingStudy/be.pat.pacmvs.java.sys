@@ -92,6 +92,12 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
         resp.setMenuName("个人中心");
         resp.setMenuNameEn("User Center");
         resps.add(resp);
+
+        MenuResp resp3 = new MenuResp();
+        resp3.setMenuId(-3L);
+        resp3.setMenuName("首页");
+        resp3.setMenuNameEn("Home Page");
+        resps.add(resp3);
         return resps;
     }
 
@@ -124,6 +130,12 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
         resp1.setMenuName("密码管理");
         resp1.setMenuNameEn("Password Management");
         resps.add(resp1);
+
+        MenuResp resp3 = new MenuResp();
+        resp3.setMenuId(-3L);
+        resp3.setMenuName("首页");
+        resp3.setMenuNameEn("Home Page");
+        resps.add(resp3);
         return resps;
     }
 
