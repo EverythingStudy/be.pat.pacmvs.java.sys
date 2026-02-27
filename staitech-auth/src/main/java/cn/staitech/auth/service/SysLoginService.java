@@ -242,8 +242,8 @@ public class SysLoginService {
 			 throw new ServiceException(MessageSource.M("ACCOUNT_DISABLED",new Object[]{username},language));
 		 }
 		 if (!SecurityUtils.matchesPassword(password, user.getPassword())) {
-			 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("USER_ACCOUNT_IS_LOCKED_CONTACT_THE_ADMINISTRATOR",language));
-			 throw new ServiceException(MessageSource.M("USER_ACCOUNT_IS_LOCKED_CONTACT_THE_ADMINISTRATOR",language));
+			 recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("PASSWORD_ERROR",language));
+			 throw new ServiceException(MessageSource.M("PASSWORD_ERROR",language));
 		 }
 		 recordLogininfor(username, Constants.LOGIN_SUCCESS, "登录成功");
 		 return userInfo;

@@ -108,9 +108,8 @@ public class SysRoleController extends BaseController {
             throw new ServiceException(MessageSource.M("SYS_ROLE_CODE_HAD"));
         }
         int i = roleService.insertRole(sysRole);
-
-//        role.setOperationObjectValue(Constants.ROLE_CODE, sysRole.getRoleSort());
-//        role.setOperationObjectValue(Constants.ROLE_NAME, sysRole.getRoleName());
+        //新增的时候需要记录角色编号
+        role.setOperationObjectValue(Constants.ROLE_CODE, sysRole.getRoleSort());
         return R.ok(i,MessageSource.M("OPERATE_SUCCEED"));
     }
 
