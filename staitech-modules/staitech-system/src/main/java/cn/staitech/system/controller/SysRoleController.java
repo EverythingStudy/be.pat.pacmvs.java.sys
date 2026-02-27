@@ -109,7 +109,8 @@ public class SysRoleController extends BaseController {
         }
         int i = roleService.insertRole(sysRole);
         //新增的时候需要记录角色编号
-        role.setOperationObjectValue(Constants.ROLE_CODE, sysRole.getRoleSort());
+        role.setOperationObjectValue("roleSort", sysRole.getRoleSort());
+        role.setOperationObjectValueEn("Role ID", sysRole.getRoleSort());
         return R.ok(i,MessageSource.M("OPERATE_SUCCEED"));
     }
 

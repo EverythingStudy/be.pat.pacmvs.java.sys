@@ -47,7 +47,6 @@ public class UserQeuryOut {
     private String phonenumber;
 
     @ApiModelProperty(value = "机构id")
-    @IgnoreLogField
     private Long organizationId;
 
     private String organizationName;
