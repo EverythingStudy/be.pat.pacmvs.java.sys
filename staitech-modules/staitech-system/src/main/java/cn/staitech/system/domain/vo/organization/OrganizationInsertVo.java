@@ -1,7 +1,9 @@
 package cn.staitech.system.domain.vo.organization;
 
-import cn.staitech.sft.logaudit.annotation.IgnoreLogField;
+import cn.staitech.sft.logaudit.annotation.LogFieldEnumConvert;
 import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
+import cn.staitech.system.enums.OrganizationStatusEnum;
+import cn.staitech.system.utils.LogFieldConvertConstants;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -9,7 +11,6 @@ import lombok.Data;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
-import java.util.Date;
 
 /**
  * @author gjt.
@@ -41,7 +42,8 @@ public class OrganizationInsertVo extends LogAuditBaseReq {
 
 
     @ApiModelProperty("帐号状态(0正常开启 1禁用)")
-    private String statusNameLog;
+    @LogFieldEnumConvert(enumClass = OrganizationStatusEnum.class, valueField = LogFieldConvertConstants.VALUE, convertField = LogFieldConvertConstants.LABEL)
+    private Long statusNameLog;
 
     @ApiModelProperty("当前用户数")
     private Integer authorizationMemberUsedLog;

@@ -111,7 +111,7 @@ public class SysOrganizationServiceImpl implements SysOrganizationService {
             // 机构添加成功后，创建机构下的初始化文件
             createInitFile(organization.getOrganizationId());
         }
-        req.setStatusNameLog(OrganizationStatusEnum.status_0.label());
+        req.setStatusNameLog(OrganizationStatusEnum.status_0.value());
         req.setOrganizationCode(getOrganizationCode(organization.getOrganizationNumber()));
         req.setCreateTimeLog(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS,date));
         req.setAuthorizationMemberUsedLog(0);
