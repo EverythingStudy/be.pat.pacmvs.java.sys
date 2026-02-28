@@ -19,6 +19,7 @@ public class OrganizationUpdateVo extends LogAuditBaseReq<OrganizationSelectResV
 
     @NotNull(message = "{OrganizationUpdateStatusVo.organizationId.notNull}")
     @ApiModelProperty(value = "机构id", required = true)
+    @IgnoreLogField
     private Long organizationId;
 
     @ApiModelProperty(value = "状态", required = true)

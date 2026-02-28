@@ -112,7 +112,7 @@ public class SysOrganizationServiceImpl implements SysOrganizationService {
             createInitFile(organization.getOrganizationId());
         }
         req.setStatusNameLog(OrganizationStatusEnum.status_0.label());
-        req.setOrganizationCodeLog(getOrganizationCode(organization.getOrganizationNumber()));
+        req.setOrganizationCode(getOrganizationCode(organization.getOrganizationNumber()));
         req.setCreateTimeLog(DateUtils.parseDateToStr(DateUtils.YYYY_MM_DD_HH_MM_SS,date));
         req.setAuthorizationMemberUsedLog(0);
         return res;

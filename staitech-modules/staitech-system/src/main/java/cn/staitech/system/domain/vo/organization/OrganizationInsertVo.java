@@ -51,6 +51,6 @@ public class OrganizationInsertVo extends LogAuditBaseReq {
     private String createTimeLog;
 
     @ApiModelProperty(value = "机构编号")
-    private String organizationCodeLog;
+    private String organizationCode;
 
 }

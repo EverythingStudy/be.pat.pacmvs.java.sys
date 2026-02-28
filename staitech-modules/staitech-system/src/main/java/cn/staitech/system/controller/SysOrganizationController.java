@@ -80,6 +80,8 @@ public class SysOrganizationController {
     @LogAudit
     public R<String> insert(@Validated @RequestBody OrganizationInsertVo req) {
         organizationService.insert(req);
+        req.setOperationObjectValue("organizationCode", req.getOrganizationCode());
+        req.setOperationObjectValueEn("organizationCode", req.getOrganizationCode());
         return R.ok(null, MessageSource.M("OPERATE_SUCCEED"));
     }
 
