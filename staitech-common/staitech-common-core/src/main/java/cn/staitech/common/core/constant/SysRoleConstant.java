@@ -24,7 +24,7 @@ public class SysRoleConstant {
      */
     public static final Map<Integer, String> ROLE_LEVEL_EN = new ImmutableMap.Builder<Integer, String>()
             .put(0, "Local Level")
-            .put(1, "Facility Admin")
+            .put(1, "Global Level")
             .build();
 
     /**
