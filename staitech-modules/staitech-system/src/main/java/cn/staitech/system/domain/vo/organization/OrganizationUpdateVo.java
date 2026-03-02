@@ -27,7 +27,7 @@ public class OrganizationUpdateVo extends LogAuditBaseReq<OrganizationSelectResV
     private Long status;
 
     @NotNull(message = "{OrganizationInsertVo.organizationName.notNull}")
-    @Pattern(regexp = "^[\\u4e00-\\u9fa5a-zA-Z\\d]{1,20}$",message = "{OrganizationInsertVo.organizationName.pattern}")
+    @Pattern(regexp = "^[\\u4e00-\\u9fa5a-zA-Z\\d]{1,50}$",message = "{OrganizationInsertVo.organizationName.pattern}")
     @ApiModelProperty(value = "机构名称", required = true)
     @Size(max = 500,message = "organizationName overlength")
     private String organizationName;
