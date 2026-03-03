@@ -120,3 +120,12 @@ INSERT INTO sys_menu (`menu_id`, `menu_name`, `menu_name_en`, `order_num`, `path
 
 ALTER TABLE `sys_role`
     MODIFY COLUMN `role_name_en` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '角色名称英文' AFTER `role_name`;
+
+
+UPDATE sys_role SET `role_name_en` = 'Images Manager' WHERE `role_id` = 22;
+UPDATE sys_role SET `role_name_en` = 'Digital Viewing' WHERE `role_id` = 23;
+UPDATE sys_role SET `role_name_en` = 'System Manager' WHERE `role_id` = 24;
+UPDATE sys_role SET `role_name_en` = 'Facility Manager' WHERE `role_id` = 25;
+UPDATE sys_role SET `role_name_en` = 'AI-assisted Viewing' WHERE `role_id` = 26;
+UPDATE sys_role SET `role_name_en` = 'Archivist' WHERE `role_id` = 27;
+UPDATE sys_role SET `role_name_en` = 'QA' WHERE `role_id` = 28;
