@@ -134,10 +134,10 @@ public class SysRoleController extends BaseController {
             throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(roleNameI18n).concat("'").concat(MessageSource.M("ERROR_NO_DATA")));
         }
         if (!roleService.checkRoleNameUnique(sysRole)) {
-            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(roleNameI18n).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_HAD")));
+            throw new ServiceException(MessageSource.M("SYS_ROLE_HAD"));
         }
         if (!roleService.checkRoleKeyUnique(sysRole)) {
-            throw new ServiceException(MessageSource.M("UPDATE_SYS_ROLE").concat("'").concat(roleNameI18n).concat("'").concat(MessageSource.M("SYS_ROLE_ERROR_CODE_HAD")));
+            throw new ServiceException(MessageSource.M("SYS_ROLE_CODE_HAD"));
         }
         return R.ok(roleService.updateRole(sysRole), MessageSource.M("OPERATE_SUCCEED"));
     }
