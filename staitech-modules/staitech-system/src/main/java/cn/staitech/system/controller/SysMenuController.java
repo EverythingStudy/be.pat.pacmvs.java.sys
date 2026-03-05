@@ -204,7 +204,7 @@ public class SysMenuController extends BaseController {
         for (SysMenu menu : menus){
             if (menu.getMenuId().equals(652L)){
                 if (menu.getChildren() != null && menu.getChildren().size() > 0){
-                    menu.setChildren(menu.getChildren().stream().filter(child -> child.getMenuId().equals(655L)).collect(Collectors.toList()));
+                    menu.setChildren(menu.getChildren().stream().filter(child -> child.getMenuId().equals(655L) || child.getMenuId().equals(719L)).collect(Collectors.toList()));
                 }
             }else{
                 if (menu.getChildren() != null && menu.getChildren().size() > 0){
