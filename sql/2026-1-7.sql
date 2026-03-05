@@ -129,3 +129,7 @@ UPDATE sys_role SET `role_name_en` = 'Facility Manager' WHERE `role_id` = 25;
 UPDATE sys_role SET `role_name_en` = 'AI-assisted Viewing' WHERE `role_id` = 26;
 UPDATE sys_role SET `role_name_en` = 'Archivist' WHERE `role_id` = 27;
 UPDATE sys_role SET `role_name_en` = 'QA' WHERE `role_id` = 28;
+
+
+update sys_menu set menu_name='批量删除' where menu_id=62;
+update sys_menu set menu_name_en='Remove' where menu_id=672;
