@@ -364,6 +364,18 @@ public class SysRoleServiceImpl implements ISysRoleService {
         // 新增用户与角色管理
         List<SysRoleMenu> list = new ArrayList<>();
         getMenuList( role);
+
+        if(role.getRoleName().equals(SysRoleUtils.INTELL_ADMIN)){
+
+            // 1. 转为 List (注意：Arrays.asList 返回的列表长度固定，不能直接 add/remove，需 new ArrayList)
+            List<Long> menuIdList = new ArrayList<>(Arrays.asList(role.getMenuIds()));
+
+            // 2. 动态修改 (增删改)
+            menuIdList.add(710L);       // 添加
+            menuIdList.add(711L);
+
+            role.setMenuIds(menuIdList.toArray(new Long[0]));//而外加两个 新增蜡块 批量删除
+        }
         for (Long menuId : role.getMenuIds()) {
             SysRoleMenu sysRoleMenu = new SysRoleMenu();
             sysRoleMenu.setRoleId(role.getRoleId());
