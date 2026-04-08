@@ -237,7 +237,7 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
             List<Object> data = new ArrayList<>();
             if (!CollectionUtils.isEmpty(list.getList())) {
                 for (LogAuditPageQueryResp resp : list.getList()) {
-                    if ("en".equals(language)) {
+                    if ("en-us".equals(language)) {
                         List<LogAuditExcelEnVO> enExcel = this.buildEnExcel(resp);
                         data.addAll(enExcel);
                     } else {
@@ -245,7 +245,7 @@ public class LogAuditQueryServiceImpl extends ServiceImpl<LogAuditQueryMapper, L
                         data.addAll(excel);
                     }
                 }
-                if ("en".equals(language)) {
+                if ("en-us".equals(language)) {
                     EasyExcel.write(response.getOutputStream(), LogAuditExcelEnVO.class).sheet().doWrite(data);
                 } else {
                     EasyExcel.write(response.getOutputStream(), LogAuditExcelVO.class).sheet().doWrite(data);
