@@ -365,7 +365,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
         List<SysRoleMenu> list = new ArrayList<>();
         getMenuList( role);
 
-        if(role.getRoleName().equals(SysRoleUtils.INTELL_ADMIN)){
+        if(role.getRoleKey().equals(SysRoleUtils.INTELL_ADMIN)){
 
             // 1. 转为 List (注意：Arrays.asList 返回的列表长度固定，不能直接 add/remove，需 new ArrayList)
             List<Long> menuIdList = new ArrayList<>(Arrays.asList(role.getMenuIds()));
@@ -420,7 +420,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
                             continue;
                         }
                         //如果新增的角色是数字阅片，则去掉709节点
-                        if(child.getMenuId().equals(709L) && (role.getRoleName().equals(SysRoleUtils.NUMBER_ADMIN) || role.getRoleName().equals(SysRoleUtils.IS_ORG_ADMIN))){
+                        if(child.getMenuId().equals(709L) && (role.getRoleKey().equals(SysRoleUtils.NUMBER_ADMIN) || role.getRoleKey().equals(SysRoleUtils.IS_ORG_ADMIN))){
                             continue;
                         }
                         getMenuList(children, child.getMenuId(), result, role);
