@@ -36,6 +36,7 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,6 +44,8 @@ import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
 import javax.validation.Validator;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -674,14 +677,23 @@ public class SysUserServiceImpl implements ISysUserService {
         user.setUserId(req.getUserId());
         checkUserAllowed(user);
         user.setStatus(req.getStatus());
-        user.setUpdateBy(SecurityUtils.getUserId());
         SysUser sysUser = userMapper.selectById(req.getUserId());
-        if (sysUser.getStatus().equals("0")){
-            user.setPwdErrorCount(0);
-            user.setLockTime(null);
-            user.setLockReason(null);
-            user.setLastPwdErrorTime(null);
+        try {
+            if (SecurityUtils.getUserId() != null){
+                user.setUpdateBy(SecurityUtils.getUserId());
+            }
+        }catch (NullPointerException e){
+            user.setUpdateBy(1L);
+            MDC.put("trace_id", UUID.randomUUID().toString());
+//            MDC.put("user_id", String.valueOf(req.getUserId()));
+            MDC.put("organization_id", sysUser.getOrganizationId().toString());
+            try {
+                MDC.put("ip", InetAddress.getLocalHost().getHostAddress());
+            } catch (UnknownHostException unknownHostException) {
+                log.error("获取ip异常:", unknownHostException);
+            }
         }
+
         int i = userMapper.updateUser(user);
         //禁用时登陆人退出
         if ("1".equals(req.getStatus())) {

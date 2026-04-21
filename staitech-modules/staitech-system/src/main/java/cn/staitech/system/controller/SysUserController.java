@@ -35,6 +35,7 @@ import io.swagger.annotations.ApiOperationSupport;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
+import org.slf4j.MDC;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -42,8 +43,11 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
@@ -254,8 +258,8 @@ public class SysUserController extends BaseController {
      * 状态修改
      */
     @ApiOperation(value = "状态修改2.0", notes = "状态修改-wudi", tags = "I18n")
-    @RequiresPermissions("system:user:status")
-    @Log(title = "状态修改", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
+//    @RequiresPermissions("system:user:status")
+//    @Log(title = "状态修改", menu = "系统管理", subMenu = "用户管理", businessType = BusinessType.UPDATE)
     @PutMapping("/changeStatus")
     @LogAudit
     public R changeStatus(@RequestBody ChangeStatusIn req) {
