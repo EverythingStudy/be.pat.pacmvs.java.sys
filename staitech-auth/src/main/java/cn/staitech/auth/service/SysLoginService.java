@@ -271,7 +271,8 @@ public class SysLoginService {
             String encrypt = userResult.getEncrypt();
             remoteUserService.changeStatus(buildChangeStatusIn(user.getUserId(), user.getUserName(), language, encrypt));
             throw new ServiceException(MessageSource.M("LOGIN_FAIL_COUNT_EXCEEDED", new Object[]{authConfigProperties.getPasswordRetryTimes()}, language));
-
+        }else if(Objects.equals(user.getPwdErrorCount(), authConfigProperties.getPasswordRetryTimes())){
+            throw new ServiceException(MessageSource.M("LOGIN_FAIL_COUNT_EXCEEDED", new Object[]{authConfigProperties.getPasswordRetryTimes()}, language));
         } else {
             log.info("用户：{}， 密码错误次数：{}", user.getUserName(), user.getPwdErrorCount() + 1);
             throw new ServiceException(MessageSource.M("INCORRECT_CREDENTIALS_ATTEMPTS_REMAINING",
