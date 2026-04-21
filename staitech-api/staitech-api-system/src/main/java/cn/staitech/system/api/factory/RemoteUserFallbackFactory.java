@@ -1,5 +1,6 @@
 package cn.staitech.system.api.factory;
 
+import cn.staitech.system.api.domain.biz.ChangeStatusIn;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.cloud.openfeign.FallbackFactory;
@@ -55,6 +56,11 @@ public class RemoteUserFallbackFactory implements FallbackFactory<RemoteUserServ
 			public R<OrganizationRes> getOrganizationById(String organizationId, String source) {
 				return R.fail("获取机构失败:" + throwable.getMessage());
 			}
+
+            @Override
+            public R changeStatus(ChangeStatusIn req) {
+                return R.fail("修改用户状态:" + throwable.getMessage());
+            }
         };
     }
 }

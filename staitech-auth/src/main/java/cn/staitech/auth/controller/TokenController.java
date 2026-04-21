@@ -1,5 +1,6 @@
 package cn.staitech.auth.controller;
 
+import cn.staitech.auth.config.AuthConfigProperties;
 import cn.staitech.auth.form.LoginBody;
 import cn.staitech.auth.form.RegisterBody;
 import cn.staitech.auth.form.out.LoginOut;
@@ -10,6 +11,7 @@ import cn.staitech.auth.util.MessageSource;
 import cn.staitech.common.core.domain.R;
 import cn.staitech.common.core.utils.JwtUtils;
 import cn.staitech.common.core.utils.ServletUtils;
+import cn.staitech.common.core.utils.SpringUtils;
 import cn.staitech.common.core.utils.StringUtils;
 import cn.staitech.common.core.utils.ip.IpUtils;
 import cn.staitech.common.security.auth.AuthUtil;
@@ -20,11 +22,14 @@ import cn.staitech.sft.logaudit.req.LogAuditBaseReq;
 import cn.staitech.sft.logaudit.service.LogAuditService;
 import cn.staitech.system.api.model.LoginUser;
 import io.swagger.annotations.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.constraints.NotNull;
 import java.util.Date;
@@ -38,6 +43,7 @@ import java.util.Map;
 @RestController
 @Api(value = "登录/登出", tags = "登录/登出")
 public class TokenController {
+    private static final Logger log = LoggerFactory.getLogger(TokenController.class);
     @Autowired
     private TokenService tokenService;
 
@@ -45,17 +51,19 @@ public class TokenController {
     private SysLoginService sysLoginService;
     @Autowired
     private LogAuditService logAuditService;
+    @Resource
+    private AuthConfigProperties authConfig;
 
     @ApiOperation(value = "用户名称密码校验", notes = "用户名称密码校验-gjt")
     @PostMapping("userLoginVerify")
     public R<String> userLoginVerify(@RequestBody LoginBody form, HttpServletRequest request) {
         // 用户登录
-        boolean res = sysLoginService.userLoginVerify(form.getUsername(), form.getPassword(),request);
+        boolean res = sysLoginService.userLoginVerify(form.getUsername(), form.getPassword(), request);
         String language = LanguageUtils.getLanguage(request);
         if (res) {
-            return R.ok(MessageSource.M("VERIFICATION_PASSED",language));
+            return R.ok(MessageSource.M("VERIFICATION_PASSED", language));
         } else {
-            return R.fail(MessageSource.M("VERIFICATION_FAILED",language));
+            return R.fail(MessageSource.M("VERIFICATION_FAILED", language));
         }
     }
 
@@ -63,7 +71,7 @@ public class TokenController {
     @PostMapping("/login")
     public R<LoginOut> login(@RequestBody LoginBody form, HttpServletRequest request) {
         // 用户登录
-        LoginUser userInfo = sysLoginService.login(form.getUsername(), form.getPassword(),request);
+        LoginUser userInfo = sysLoginService.login(form.getUsername(), form.getPassword(), request);
         userInfo.setLanguage(form.getLanguage());
         // 获取登录token
         LoginOut resp = new LoginOut();
@@ -77,8 +85,19 @@ public class TokenController {
         logAuditObj.setLogType(1);
         // 入库
         this.logAuditService.save(logAuditObj);
+
+        // 检查密码是否过期
+        if (authConfig != null) {
+            log.info("检查密码是否过期配置 authConfig:{}", authConfig);
+            sysLoginService.checkPasswordExpired(
+                    userInfo.getSysUser(),
+                    authConfig.getForcePasswordChangePeriod(),
+                    resp
+            );
+        }
         return R.ok(resp);
     }
+
     private LogAuditObj buildLogAuditObj(LoginUser userInfo, Date logDate) {
         LogAuditObj logAuditObj = new LogAuditObj();
         Long organizationId = userInfo.getSysUser().getOrganizationId();
@@ -99,6 +118,7 @@ public class TokenController {
 
         return logAuditObj;
     }
+
     @DeleteMapping("logout")
     public R<?> logout(HttpServletRequest request) {
 
@@ -146,9 +166,9 @@ public class TokenController {
     public R<PublicKeyGetOut> getPublicKey(@RequestParam("userName") String userName) {
 
         String pattern = "^[a-zA-Z0-9]+$";
-        if(userName.matches(pattern)){
+        if (userName.matches(pattern)) {
             return R.ok(sysLoginService.getPublicKey(userName));
-        }else{
+        } else {
             return R.fail("USERNAME_ERROR_FORMART");
         }
 

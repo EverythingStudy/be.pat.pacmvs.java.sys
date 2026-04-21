@@ -264,7 +264,8 @@
     <update id="resetUserPwd" parameterType="cn.staitech.system.api.domain.SysUser">
         update sys_user
         set password    = #{password},
-            login_status= '1'
+            login_status= '1',
+            pwd_update_date = sysdate()
         where user_name = #{userName}
     </update>
 

@@ -141,6 +141,10 @@ public class SysUser extends BaseEntity {
     @Excel(name = "最后登录时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss", type = Excel.Type.EXPORT)
     private Date loginDate;
 
+    /** 密码最后修改时间 */
+    @ApiModelProperty(value = "密码最后修改时间")
+    private Date pwdUpdateDate;
+
 
     /** 角色对象 */
     @TableField(exist = false)
@@ -459,6 +463,14 @@ public class SysUser extends BaseEntity {
 
     public void setOrganizationNumber(Integer organizationNumber) {
         this.organizationNumber = organizationNumber;
+    }
+
+    public Date getPwdUpdateDate() {
+        return pwdUpdateDate;
+    }
+
+    public void setPwdUpdateDate(Date pwdUpdateDate) {
+        this.pwdUpdateDate = pwdUpdateDate;
     }
 
     @Override

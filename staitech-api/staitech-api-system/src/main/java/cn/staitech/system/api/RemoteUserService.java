@@ -1,13 +1,9 @@
 package cn.staitech.system.api;
 
+import cn.staitech.system.api.domain.biz.ChangeStatusIn;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import cn.staitech.common.core.constant.SecurityConstants;
 import cn.staitech.common.core.constant.ServiceNameConstants;
@@ -65,4 +61,7 @@ public interface RemoteUserService
     
     @GetMapping("/user/getOrganizationById")
     public R<OrganizationRes> getOrganizationById(@RequestParam("organizationId") String organizationId, @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
+
+    @PutMapping("/user/changeStatus")
+    public R changeStatus(@RequestBody ChangeStatusIn req) ;
 }
