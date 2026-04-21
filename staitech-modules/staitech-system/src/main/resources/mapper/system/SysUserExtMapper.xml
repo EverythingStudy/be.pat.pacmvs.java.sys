@@ -35,7 +35,7 @@
         user_id
         , user_code, role_id, organization_id, user_name, nick_name, user_type, dept,
         email, phonenumber, sex, password, status, del_flag, login_status, login_ip, login_date,
-        create_by, create_time, update_by, update_time
+        create_by, create_time, update_by, update_time,pwd_update_date
     </sql>
 
     <sql id="Base_Column_List2">
