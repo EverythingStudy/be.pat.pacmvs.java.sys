@@ -32,10 +32,10 @@
     </resultMap>
 
     <sql id="Base_Column_List">
-        user_id
-        , user_code, role_id, organization_id, user_name, nick_name, user_type, dept,
+        user_id, user_code, role_id, organization_id, user_name, nick_name, user_type, dept,
         email, phonenumber, sex, password, status, del_flag, login_status, login_ip, login_date,
-        create_by, create_time, update_by, update_time,pwd_update_date
+        create_by, create_time, update_by, update_time,pwd_update_date,lock_reason,lock_time,pwd_error_count
+        ,last_pwd_error_time
     </sql>
 
     <sql id="Base_Column_List2">
@@ -249,9 +249,26 @@
             <if test="roleId != null">role_id = #{roleId},</if>
             <if test="organizationId != null">organization_id = #{organizationId},</if>
             <if test="dept != null">dept = #{dept},</if>
+            <if test="lockReason != null">lock_reason = #{lockReason},</if>
+            <if test="lockTime != null">lock_time = #{lockTime},</if>
+            <if test="pwdErrorCount != null">pwd_error_count = #{pwdErrorCount},</if>
+            <if test="lastPwdErrorTime != null">last_pwd_error_time = #{lastPwdErrorTime},</if>
             update_time = sysdate()
         </set>
         where user_id = #{userId}
+    </update>
+
+    <update id="updateLoginFailInfo" parameterType="cn.staitech.system.api.domain.SysUser">
+        update sys_user
+        <set>
+            <if test="pwdErrorCount != null">pwd_error_count = #{pwdErrorCount},</if>
+            <if test="lastPwdErrorTime != null">last_pwd_error_time = #{lastPwdErrorTime},</if>
+            <if test="lockReason != null">lock_reason = #{lockReason},</if>
+            <if test="lockTime != null">lock_time = #{lockTime},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            update_time = sysdate()
+        </set>
+        where user_name = #{userName}
     </update>
 
     <update id="updateUserLoginStatus" parameterType="cn.staitech.system.api.domain.SysUser">

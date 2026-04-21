@@ -210,6 +210,15 @@ public interface ISysUserService {
     public R updateUserExt(UserUpdateIn user);
 
     /**
+     * 更新用户登录失败信息
+     *
+     * @param username 用户名
+     * @param failCount 失败次数
+     * @param maxRetryTimes 最大重试次数
+     */
+    void updateUserLoginFailInfo(String username, int failCount, int maxRetryTimes);
+
+    /**
      * 密码修改
      *
      * @param req

@@ -77,6 +77,17 @@ public class SysUserController extends BaseController {
     private SysUserMapper userMapper;
 
     /**
+     * 更新用户登录失败信息（内部调用）
+     */
+    @PutMapping("/updateLoginFailInfo")
+    public R updateUserLoginFailInfo(@RequestParam("username") String username,
+                                     @RequestParam("failCount") int failCount,
+                                     @RequestParam("maxRetryTimes") int maxRetryTimes) {
+        userService.updateUserLoginFailInfo(username, failCount, maxRetryTimes);
+        return R.ok();
+    }
+
+    /**
      * 获取用户列表
      *
      * @param req

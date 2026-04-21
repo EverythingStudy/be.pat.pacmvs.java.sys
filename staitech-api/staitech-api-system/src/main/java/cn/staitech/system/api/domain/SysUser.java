@@ -145,6 +145,21 @@ public class SysUser extends BaseEntity {
     @ApiModelProperty(value = "密码最后修改时间")
     private Date pwdUpdateDate;
 
+    /** 锁定原因代码 */
+    @ApiModelProperty(value = "锁定原因代码（如：PASSWORD_RETRY_EXCEEDED）")
+    private String lockReason;
+
+    /** 锁定时间 */
+    @ApiModelProperty(value = "锁定时间")
+    private Date lockTime;
+
+    /** 密码连续错误次数 */
+    @ApiModelProperty(value = "密码连续错误次数")
+    private Integer pwdErrorCount;
+
+    /** 最后一次密码错误时间 */
+    @ApiModelProperty(value = "最后一次密码错误时间")
+    private Date lastPwdErrorTime;
 
     /** 角色对象 */
     @TableField(exist = false)
@@ -469,8 +484,36 @@ public class SysUser extends BaseEntity {
         return pwdUpdateDate;
     }
 
-    public void setPwdUpdateDate(Date pwdUpdateDate) {
-        this.pwdUpdateDate = pwdUpdateDate;
+    public String getLockReason() {
+        return lockReason;
+    }
+
+    public void setLockReason(String lockReason) {
+        this.lockReason = lockReason;
+    }
+
+    public Date getLockTime() {
+        return lockTime;
+    }
+
+    public void setLockTime(Date lockTime) {
+        this.lockTime = lockTime;
+    }
+
+    public Integer getPwdErrorCount() {
+        return pwdErrorCount;
+    }
+
+    public void setPwdErrorCount(Integer pwdErrorCount) {
+        this.pwdErrorCount = pwdErrorCount;
+    }
+
+    public Date getLastPwdErrorTime() {
+        return lastPwdErrorTime;
+    }
+
+    public void setLastPwdErrorTime(Date lastPwdErrorTime) {
+        this.lastPwdErrorTime = lastPwdErrorTime;
     }
 
     @Override
@@ -492,6 +535,11 @@ public class SysUser extends BaseEntity {
                 .append("loginStatus", getLoginStatus())
                 .append("loginIp", getLoginIp())
                 .append("loginDate", getLoginDate())
+                .append("pwdUpdateDate", getPwdUpdateDate())
+                .append("lockReason", getLockReason())
+                .append("lockTime", getLockTime())
+                .append("pwdErrorCount", getPwdErrorCount())
+                .append("lastPwdErrorTime", getLastPwdErrorTime())
                 .append("createBy", getCreateBy())
                 .append("createTime", getCreateTime())
                 .append("updateBy", getUpdateBy())

@@ -1,10 +1,10 @@
 package cn.staitech.system.api;
 
+import cn.staitech.sft.logaudit.annotation.EncryptResponse;
 import cn.staitech.system.api.domain.biz.ChangeStatusIn;
-import io.swagger.annotations.ApiOperation;
+import cn.staitech.system.api.domain.biz.UserQeuryOut;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
-
 import cn.staitech.common.core.constant.SecurityConstants;
 import cn.staitech.common.core.constant.ServiceNameConstants;
 import cn.staitech.common.core.domain.R;
@@ -13,7 +13,6 @@ import cn.staitech.system.api.factory.RemoteUserFallbackFactory;
 import cn.staitech.system.api.model.LoginUser;
 import cn.staitech.system.api.model.OrganizationAuthorization;
 import cn.staitech.system.api.model.OrganizationRes;
-
 import java.util.List;
 
 /**
@@ -64,4 +63,12 @@ public interface RemoteUserService
 
     @PutMapping("/user/changeStatus")
     public R changeStatus(@RequestBody ChangeStatusIn req) ;
+
+    @PutMapping("/user/updateLoginFailInfo")
+    R updateUserLoginFailInfo(@RequestParam("username") String username,
+                                     @RequestParam("failCount") int failCount,
+                                     @RequestParam("maxRetryTimes") int maxRetryTimes);
+    @GetMapping(value = {"{userId}"})
+    @EncryptResponse
+    R<UserQeuryOut> getInfo(@PathVariable(value = "userId", required = false) Long userId);
 }

@@ -59,6 +59,14 @@ public interface SysUserExtMapper {
     int updateUserLoginStatus(SysUser user);
 
     /**
+     * 更新登录失败信息
+     *
+     * @param user 用户信息
+     * @return 结果
+     */
+    int updateLoginFailInfo(SysUser user);
+
+    /**
      * 重置用户密码
      *
      * @param userName 用户名

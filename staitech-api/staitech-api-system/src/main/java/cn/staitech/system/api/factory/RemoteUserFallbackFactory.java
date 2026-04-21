@@ -1,6 +1,7 @@
 package cn.staitech.system.api.factory;
 
 import cn.staitech.system.api.domain.biz.ChangeStatusIn;
+import cn.staitech.system.api.domain.biz.UserQeuryOut;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.cloud.openfeign.FallbackFactory;
@@ -60,6 +61,18 @@ public class RemoteUserFallbackFactory implements FallbackFactory<RemoteUserServ
             @Override
             public R changeStatus(ChangeStatusIn req) {
                 return R.fail("修改用户状态:" + throwable.getMessage());
+            }
+
+            @Override
+            public R updateUserLoginFailInfo(String username, int failCount, int maxRetryTimes) {
+                log.error("更新用户登录失败信息降级: username={}, failCount={}", username, failCount);
+                return R.fail("更新用户登录失败:" + throwable.getMessage());
+            }
+
+            @Override
+            public R<UserQeuryOut> getInfo(Long userId) {
+                log.error("获取用户信息降级: userId={}", userId);
+                return R.fail("获取用户失败:" + throwable.getMessage());
             }
         };
     }

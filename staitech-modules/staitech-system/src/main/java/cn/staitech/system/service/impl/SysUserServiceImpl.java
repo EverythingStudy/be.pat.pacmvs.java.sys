@@ -560,6 +560,37 @@ public class SysUserServiceImpl implements ISysUserService {
     }
 
     /**
+     * 更新用户登录失败信息
+     *
+     * @param username 用户名
+     * @param failCount 失败次数
+     * @param maxRetryTimes 最大重试次数
+     */
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void updateUserLoginFailInfo(String username, int failCount, int maxRetryTimes) {
+        SysUser user = new SysUser();
+        user.setUserName(username);
+        user.setLastPwdErrorTime(new Date());
+        if (failCount >= maxRetryTimes) {
+            // 达到最大失败次数，锁定账户
+            user.setPwdErrorCount(maxRetryTimes);
+//            user.setStatus("1"); // 禁用状态
+            user.setLockReason(cn.staitech.system.api.AccountLockReason.PASSWORD_RETRY_EXCEEDED.getCode());
+            user.setLockTime(new Date());
+        } else {
+            // 记录失败次数
+            user.setPwdErrorCount(failCount);
+        }
+        if (failCount == 0){
+            user.setLastPwdErrorTime(null);
+            user.setLockTime(null);
+            user.setLockReason(null);
+        }
+        sysUserExtMapper.updateLoginFailInfo(user);
+    }
+
+    /**
      * 密码修改
      *
      * @param req
@@ -645,7 +676,12 @@ public class SysUserServiceImpl implements ISysUserService {
         user.setStatus(req.getStatus());
         user.setUpdateBy(SecurityUtils.getUserId());
         SysUser sysUser = userMapper.selectById(req.getUserId());
-
+        if (sysUser.getStatus().equals("0")){
+            user.setPwdErrorCount(0);
+            user.setLockTime(null);
+            user.setLockReason(null);
+            user.setLastPwdErrorTime(null);
+        }
         int i = userMapper.updateUser(user);
         //禁用时登陆人退出
         if ("1".equals(req.getStatus())) {

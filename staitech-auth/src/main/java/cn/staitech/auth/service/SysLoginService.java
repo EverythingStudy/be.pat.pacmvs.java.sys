@@ -1,5 +1,6 @@
 package cn.staitech.auth.service;
 
+import cn.staitech.auth.config.AuthConfigProperties;
 import cn.staitech.auth.elasticsearchRepositories.LoginInfoLogESRepository;
 import cn.staitech.auth.form.out.LoginOut;
 import cn.staitech.auth.form.out.PublicKeyGetOut;
@@ -9,7 +10,14 @@ import cn.staitech.common.core.utils.DateUtils;
 import cn.staitech.common.core.utils.RSAUtils;
 import cn.staitech.common.redis.service.RedisService;
 import cn.staitech.common.security.service.TokenService;
+import cn.staitech.sft.logaudit.req.FieldMapperReq;
+import cn.staitech.sft.logaudit.req.LogAuditParams;
+import cn.staitech.sft.logaudit.req.OperationObjectReq;
+import cn.staitech.system.api.AccountLockReason;
+import cn.staitech.system.api.domain.biz.ChangeStatusIn;
+import cn.staitech.system.api.domain.biz.UserQeuryOut;
 import cn.staitech.system.api.domain.document.SysLoginInfoDoc;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
@@ -35,10 +43,7 @@ import cn.staitech.system.api.model.LoginUser;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.security.KeyPair;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 import static cn.staitech.common.core.constant.UserConstants.RSA_KEYS;
 
@@ -47,6 +52,7 @@ import static cn.staitech.common.core.constant.UserConstants.RSA_KEYS;
  *
  * @author staitech
  */
+@Slf4j
 @Component
 public class SysLoginService {
 
@@ -67,6 +73,9 @@ public class SysLoginService {
 
     @Autowired
     private HttpServletRequest request;
+
+    @Resource
+    private AuthConfigProperties authConfigProperties;
 
     public Boolean userLoginVerify(String username, String pwd, HttpServletRequest request) {
         String language = LanguageUtils.getLanguage(request);
@@ -125,8 +134,7 @@ public class SysLoginService {
             throw new ServiceException(MessageSource.M("ACCOUNT_DISABLED", new Object[]{username}, language));
         }
         if (!SecurityUtils.matchesPassword(password, user.getPassword())) {
-            recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("PASSWORD_ERROR", language));
-            throw new ServiceException(MessageSource.M("PASSWORD_ERROR", language));
+            handlePasswordError(user, language);
         }
         return true;
     }
@@ -246,11 +254,29 @@ public class SysLoginService {
             throw new ServiceException(MessageSource.M("ACCOUNT_DISABLED", new Object[]{username}, language));
         }
         if (!SecurityUtils.matchesPassword(password, user.getPassword())) {
-            recordLogininfor(username, Constants.LOGIN_FAIL, MessageSource.M("PASSWORD_ERROR", language));
-            throw new ServiceException(MessageSource.M("PASSWORD_ERROR", language));
+            handlePasswordError(user, language);
         }
         recordLogininfor(username, Constants.LOGIN_SUCCESS, "登录成功");
+        remoteUserService.updateUserLoginFailInfo(user.getUserName(), 0,
+                authConfigProperties.getPasswordRetryTimes());
         return userInfo;
+    }
+
+    private void handlePasswordError(SysUser user,String  language){
+        recordLogininfor(user.getUserName(), Constants.LOGIN_FAIL, MessageSource.M("PASSWORD_ERROR", language));
+        remoteUserService.updateUserLoginFailInfo(user.getUserName(), user.getPwdErrorCount() + 1, authConfigProperties.getPasswordRetryTimes());
+        if (user.getPwdErrorCount() == authConfigProperties.getPasswordRetryTimes() - 1) {
+            log.info("用户：{}，密码错误次数达到最大限制", user.getUserName());
+            R<UserQeuryOut> userResult = remoteUserService.getInfo(user.getUserId());
+            String encrypt = userResult.getEncrypt();
+            remoteUserService.changeStatus(buildChangeStatusIn(user.getUserId(), user.getUserName(), language, encrypt));
+            throw new ServiceException(MessageSource.M("LOGIN_FAIL_COUNT_EXCEEDED", new Object[]{authConfigProperties.getPasswordRetryTimes()}, language));
+
+        } else {
+            log.info("用户：{}， 密码错误次数：{}", user.getUserName(), user.getPwdErrorCount() + 1);
+            throw new ServiceException(MessageSource.M("INCORRECT_CREDENTIALS_ATTEMPTS_REMAINING",
+                    new Object[]{authConfigProperties.getPasswordRetryTimes() - 1 - user.getPwdErrorCount()}, language));
+        }
     }
 
     public void logout(String loginName) {
@@ -355,9 +381,130 @@ public class SysLoginService {
             if (daysUsed >= forceChangePeriod) {
                 resp.setPasswordExpired(true);
                 String language = LanguageUtils.getLanguage(request);
-                resp.setPasswordExpiredMessage(MessageSource.M("PASSWORD_EXPIRED", language));
+                resp.setPasswordExpiredMessage(MessageSource.M("PASSWORD_EXPIRED_MESSAGE", language));
             }
         }
+    }
+
+    public ChangeStatusIn buildChangeStatusIn(Long userId, String username, String language, String encrypt) {
+        ChangeStatusIn changeStatusIn = new ChangeStatusIn();
+
+        // 设置 ChangeStatusIn 自身属性
+        changeStatusIn.setUserId(userId);
+        changeStatusIn.setStatus("1");
+
+        // 构建 LogAuditParams
+        LogAuditParams logAuditParams = new LogAuditParams();
+//        logAuditParams.setPageName("用户管理");
+        logAuditParams.setPageId(5L);
+//        logAuditParams.setModuleName("系统管理");
+        logAuditParams.setModuleId(1L);
+        logAuditParams.setOperationTypeId(6);
+        logAuditParams.setLogType(1);
+        logAuditParams.setReason(MessageSource.M("LOGIN_FAIL_COUNT_EXCEEDED",
+                new Object[]{authConfigProperties.getPasswordRetryTimes()}, language));
+        logAuditParams.setEncrypt(encrypt);
+
+        // 构建 FieldMappers
+        List<FieldMapperReq> fieldMappers = new ArrayList<>();
+
+        FieldMapperReq userCodeDescMapper = new FieldMapperReq();
+        userCodeDescMapper.setField("userCodeDesc");
+        userCodeDescMapper.setFieldName("用户编号");
+        userCodeDescMapper.setFieldNameEn("User ID");
+        fieldMappers.add(userCodeDescMapper);
+
+        FieldMapperReq userNameMapper = new FieldMapperReq();
+        userNameMapper.setField("userName");
+        userNameMapper.setFieldName("用户名称");
+        userNameMapper.setFieldNameEn("User Account");
+        fieldMappers.add(userNameMapper);
+
+        FieldMapperReq deptMapper = new FieldMapperReq();
+        deptMapper.setField("dept");
+        deptMapper.setFieldName("部门");
+        deptMapper.setFieldNameEn("Department");
+        fieldMappers.add(deptMapper);
+
+        FieldMapperReq nickNameMapper = new FieldMapperReq();
+        nickNameMapper.setField("nickName");
+        nickNameMapper.setFieldName("姓名");
+        nickNameMapper.setFieldNameEn("User Name");
+        fieldMappers.add(nickNameMapper);
+
+        FieldMapperReq sexMapper = new FieldMapperReq();
+        sexMapper.setField("sex");
+        sexMapper.setFieldName("性别");
+        sexMapper.setFieldNameEn("Gender");
+        fieldMappers.add(sexMapper);
+
+        FieldMapperReq phonenumberMapper = new FieldMapperReq();
+        phonenumberMapper.setField("phonenumber");
+        phonenumberMapper.setFieldName("手机号码");
+        phonenumberMapper.setFieldNameEn("Phone Number");
+        fieldMappers.add(phonenumberMapper);
+
+        FieldMapperReq rolesMapper = new FieldMapperReq();
+        rolesMapper.setField("roles");
+        rolesMapper.setFieldName("系统角色");
+        rolesMapper.setFieldNameEn("Role");
+        fieldMappers.add(rolesMapper);
+
+        FieldMapperReq organizationNameMapper = new FieldMapperReq();
+        organizationNameMapper.setField("organizationName");
+        organizationNameMapper.setFieldName("所属机构");
+        organizationNameMapper.setFieldNameEn("Facility");
+        fieldMappers.add(organizationNameMapper);
+
+        FieldMapperReq statusMapper = new FieldMapperReq();
+        statusMapper.setField("status");
+        statusMapper.setFieldName("状态");
+        statusMapper.setFieldNameEn("Status");
+        fieldMappers.add(statusMapper);
+
+        FieldMapperReq createTimeMapper = new FieldMapperReq();
+        createTimeMapper.setField("createTime");
+        createTimeMapper.setFieldName("创建时间");
+        createTimeMapper.setFieldNameEn("Creation Time");
+        fieldMappers.add(createTimeMapper);
+
+        FieldMapperReq operationMapper = new FieldMapperReq();
+        operationMapper.setField("operation");
+        operationMapper.setFieldName("操作");
+        operationMapper.setFieldNameEn("Operation");
+        fieldMappers.add(operationMapper);
+
+        FieldMapperReq userIdMapper = new FieldMapperReq();
+        userIdMapper.setField("userId");
+        userIdMapper.setFieldName("用户编号");
+        userIdMapper.setFieldNameEn("User ID");
+        fieldMappers.add(userIdMapper);
+
+        logAuditParams.setFieldMappers(fieldMappers);
+
+        // 构建 OperationObjects
+        List<OperationObjectReq> operationObjects = new ArrayList<>();
+
+        OperationObjectReq userIdObj = new OperationObjectReq();
+        userIdObj.setName("用户编号");
+        userIdObj.setNameEn("User ID");
+        userIdObj.setField("userId");
+        userIdObj.setValue(String.valueOf(userId));
+        operationObjects.add(userIdObj);
+
+        OperationObjectReq userNameObj = new OperationObjectReq();
+        userNameObj.setName("用户名称");
+        userNameObj.setNameEn("User Account");
+        userNameObj.setField("userName");
+        userNameObj.setValue(username);
+        operationObjects.add(userNameObj);
+
+        logAuditParams.setOperationObjects(operationObjects);
+
+        // 设置到 ChangeStatusIn
+        changeStatusIn.setLogAuditParams(logAuditParams);
+
+        return changeStatusIn;
     }
 
 }
