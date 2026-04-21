@@ -68,7 +68,7 @@ public interface RemoteUserService
     R updateUserLoginFailInfo(@RequestParam("username") String username,
                                      @RequestParam("failCount") int failCount,
                                      @RequestParam("maxRetryTimes") int maxRetryTimes);
-    @GetMapping(value = {"{userId}"})
+    @GetMapping(value = {"/user/{userId}"})
     @EncryptResponse
     R<UserQeuryOut> getInfo(@PathVariable(value = "userId", required = false) Long userId);
 }
