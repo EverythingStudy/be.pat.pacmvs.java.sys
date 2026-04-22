@@ -2,12 +2,6 @@
 server: 
   port: 9002
 
-auth-config:
-  # 密码重试次数
-  password-retry-times: 5
-  # 强制密码修改期限
-  force-password-change-period: 90
-
 # Spring
 spring:
   messages:
