@@ -257,8 +257,6 @@ public class SysLoginService {
             handlePasswordError(user, language);
         }
         recordLogininfor(username, Constants.LOGIN_SUCCESS, "登录成功");
-        remoteUserService.updateUserLoginFailInfo(user.getUserName(), 0,
-                authConfigProperties.getPasswordRetryTimes());
         return userInfo;
     }
 
