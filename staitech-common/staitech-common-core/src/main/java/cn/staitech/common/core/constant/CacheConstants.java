@@ -8,14 +8,14 @@ package cn.staitech.common.core.constant;
 public class CacheConstants
 {
     /**
-     * 缓存有效期，默认240（分钟）
+     * 缓存有效期，默认30（分钟）
      */
-    public final static long EXPIRATION = 240;//720;
+    public final static long EXPIRATION = 30;
 
     /**
-     * 缓存刷新时间，默认120（分钟）
+     * 缓存刷新时间，默认15（分钟）
      */
-    public final static long REFRESH_TIME = 120;
+    public final static long REFRESH_TIME = 15;
 
     /**
      * 权限缓存前缀
